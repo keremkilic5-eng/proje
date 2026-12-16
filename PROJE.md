@@ -1,45 +1,157 @@
-# PROJE.md · Düşeş planı
+# PROJE.md — Oyun Kulübü Sitesi
 
-Beş adımlık plan. Her adımın sonunda site tarayıcıda açılıp denendi.
+Ajan: Önce `AGENTS.md` dosyasını oku. Yapım planındaki adımları sırayla, her seferinde yalnızca bir tane yap.
 
-## 1. Fikir: kimin hangi sorusunu çözüyoruz?
+## Fikir
 
-- **Kim:** Işık Üniversitesinde oyun kulübünü merak eden öğrenci ve kulübün düzenli üyesi.
-- **Sorular:** “Sıradaki masa ne zaman, nerede?” ve masaya oturunca “Ne oynasak?”
-- **Konsept:** Site bir kural kitabı. Bölümler zar yüzleriyle numaralı; kenar notları, errata, kurulum diyagramı.
-- **Ad:** Düşeş (tavlada 6-6). Önerilen ad; tek bir veri dosyasından değişir.
+Işık Üniversitesi oyun kulübünün sitesi, oyun hamurundan yapılmış küçük bir retro uzay evreninde açılan kısa bir film gibi çalışır. Ziyaretçi kaydırdıkça kulübün dünyasının ışıkları yanar, kulübü tanır, Bug Avı'nı oynar ve kulübe katılır.
 
-## 2. İmza etkileşim: zar masası
+## Kimin için
 
-- Kişi sayısı (piyonlar), vakit ve ağırlık seçilir; uyan oyun sayısı deste olarak görünür.
-- Zar dört yoldan atılır: düğme, Z tuşu, sürükleyip fırlatma, telefonu sallama.
-- İki zarın 36 sonucu uyan oyunlara eşlenir; kart desteden dönerek düşer. 6-6 gelirse düşeş damgası.
-- Boş sonuçta site neyi gevşetince kaç oyun açılacağını söyler.
+Kulübe katılmayı düşünen Işık Üniversitesi öğrencileri ve kulübün etkinliklerini merak edenler.
 
-## 3. Sayfalar ve içerik
+## His
 
-| Bölüm | Sayfa | İçerik |
+Gece, sıcak, oyuncu, el yapımı. Karanlık bir sinema salonunda oyuncak bir evrenin ışıklarının yanması.
+
+## İmza etkileşimi
+
+**Bug Avı:** Oyun hamurundan bir böcek 30 saniye boyunca ekranda rastgele yerlere atlar; ziyaretçi tıkladıkça puan toplar, süre bitince puanı ve en iyi puanı görür. Bilgisayar tarihindeki ilk "bug"ın gerçek bir güve olmasına (1947, Harvard Mark II) selam verir.
+
+## Bölümler
+
+1. **Açılış (film):** Tam ekran, kaydırdıkça ileri-geri oynayan açılış videosu. Üzerinde sırayla üç kısa yazı belirir: kulübün adı, tek cümlelik tanım, aşağı kaydırma çağrısı.
+2. **Kulüp:** Çok büyük bir başlık, en fazla iki cümle, yanında Tıkır.
+3. **Oyun geceleri:** Ekrana sabitlenen bölümde üç sahne sırayla değişir (kart-1, kart-2, kart-3). Her sahnede büyük görsel, kısa başlık, tek cümle.
+4. **Bug Avı:** Gece görselinin önünde oyun alanı.
+5. **Katıl:** KATIL harfleri hamur gibi düşer, sürüklenip fırlatılabilir; altında iletişim bağlantıları.
+6. **Alt bilgi:** Kulübün adı, Işık Üniversitesi ve "Bu sitedeki görseller yapay zekâ ile üretildi." notu.
+
+## Diğer etkileşimler
+
+- Üstte 4 px sarı ilerleme çubuğu; sağ altta küçük Tıkır kaydırdıkça hafifçe sallanır, sayfanın sonunda bir kez zıplar.
+- Tıkır'a üç kez tıklanınca bir tur döner ve kısa bir mesaj üç saniye görünür.
+- Site tarzında, Tıkır'lı bir 404 sayfası.
+- Sabit, sade menü: Kulüp, Oyun geceleri, Bug Avı, Katıl. Menüden bölümlere yumuşak geçiş.
+
+## Görsel dil
+
+- Tarz: Sinematik / 3D. Siyah zemin, kırık beyaz yazı, dev başlıklar, az metin.
+- Görsel stili (her görsel promptunun sonundaki stil cümlesi): **"Oyun hamurundan stop motion sahne; parmak izi dokusu, canlı kırmızı, sarı, mavi, düz stüdyo ışığı."**
+- Konu: oyun hamurundan retro bilim kurgu oyun evreni.
+- Renkler ve yazı tipleri: `AGENTS.md` içinde.
+
+## Üretilecek görseller
+
+Görseller Google Flow'da (Image modu) üretilir; promptlar `GORSEL-PROMPTLARI.md` içinde. Hepsi `resimler/` ve `videolar/` klasörlerine şu adlarla kaydedilir:
+
+| Dosya | Oran | Sitedeki işlevi ve yeri |
 |---|---|---|
-| 1 | Masa (`index.html`) | Yaşayan durum kartı, zar masası, sıradaki turlar, haftanın seçkisi, masa kuralları, kurulum özeti |
-| 2 | Dolap (`dolap.html`) | 20 oyun, arama ve süzgeçler, kural kartı, ayraçlar |
-| 3 | Takvim (`takvim.html`) | Tur sayacı, sıradaki ve oynanan turlar, takvime ekleme |
-| 4 | Katıl (`katil.html`) | Kurulum, haber listesi formu, errata, iletişim |
-| – | `404.html` | Kayıp parça |
+| `resimler/maskot` | 1:1 | Tıkır: Kulüp bölümü, sağ alt köşe, 404 sayfası, favicon |
+| `resimler/kapak` | 16:9 | Açılış videosunun ilk karesi ve posteri; hareket azaltmada açılış görseli; paylaşım kartının kaynağı |
+| `resimler/kapak-gece` | 16:9 | Bug Avı bölümünün arka planı |
+| `resimler/kart-1` | 1:1 | Oyun geceleri, sahne 1: turnuva |
+| `resimler/kart-2` | 1:1 | Oyun geceleri, sahne 2: masa oyunu gecesi |
+| `resimler/kart-3` | 1:1 | Oyun geceleri, sahne 3: game jam |
+| `resimler/bocek` | 1:1 | Bug Avı'ndaki böcek |
+| `videolar/video.mp4` | 16:9, 8 sn | Kaydırmalı açılış videosu |
 
-Bütün kayıtlar `veri/` klasöründe; örnek olanlar `demo: true` ile damgalı.
+Uzantılar indirildiği gibi kalır; ajan önce klasörü listeleyip gerçek adları kullanır.
 
-## 4. Görsel dil
+## Teknolojiler
 
-- Tarz cümlesi: kâğıt üstüne mürekkeple çizilmiş, kalın konturlu, düz renkli kural kitabı çizimi; yalnızca dokunulabilen oyun nesneleri gölge atar.
-- Üç ana renk okey taşlarından: kırmızı `#B3261E`, mavi `#1F4A94`, sarı `#E7A51C`; mürekkep `#1A1714`, kâğıt `#F2EBDD`, zar tepsisi için çuha `#1E5440`.
-- Yazı: Archivo (dar ve kalın başlık, normal metin), Caveat (kalem notu).
-- Maskot: Zarif, köşesi kırık zar; dört hâl.
-- En az beş kendi görselimiz: logo, favicon, maskot (2), kurulum diyagramı, dolap çizimi, paylaşım kartı, ana ekran simgesi.
+- **GSAP + ScrollTrigger:** Açılış videosunu kaydırmaya bağlar, bölümleri belirtir, Oyun geceleri sahnelerini sabitler.
+- **Lenis:** Kaydırmayı yumuşatır, böylece video ve sahneler film gibi akar.
+- **Matter.js:** KATIL harflerine fizik verir; ziyaretçi harfleri tutup fırlatabilir.
 
-## 5. Kalite ve yayın
+---
 
-- 390 px telefon genişliğinde kontrol, metin en az 16 px, dokunma hedefleri en az 44 px.
-- Tek `h1`, `lang="tr"`, alt metinler, kontrast en az 4.5:1, klavyeyle gezinti, hareket azaltma.
-- Paylaşım kartı (Open Graph, 1200 × 630, 300 KB altı), favicon, 404 sayfası.
-- GitHub Pages: depo adı `proje`; bağlantı gizli sekmede denenir.
-- README raporu ders şablonundaki başlıklarla; sergiye proje adı, bağlantı, tek cümle ve ziyaretçi sorusu.
+## Yapım planı
+
+Her adım tek bir iş yapar. İlk üç adım bitince site en küçük çalışan hâliyle hazırdır.
+
+- [x] **Adım 1: Yeni iskelet, görseller ve renkler (Hafta 9 ve 10)**
+  - Klasörü listele. Eski `index.html`, `style.css`, `script.js` ve eski sayfaları `eski/` klasörüne taşı (silme). `resimler/` ve `videolar/` klasörlerine dokunma.
+  - Yeni `index.html`, `style.css`, `script.js` yaz. `<html lang="tr">`, tek `h1` (kulübün adı), başlıklar sırayla iner.
+  - Bölümleri yukarıdaki sırayla kur; her bölüm en az ekran yüksekliğinde, siyah zemin, dev başlık, az yazı. Görselleri yerlerine koy, her birine içeriği anlatan bir `alt` metni yaz. Tıkır'ı Kulüp bölümünde başlığın yanına yerleştir.
+  - Kapak görselinden üç ana renk seç, `AGENTS.md`'deki hex kodlarını ve CSS değişkenlerini bunlara göre güncelle; kontrastı kontrol et.
+  - Maskotu favicon yap. Sabit menüyü ve alt bilgideki yapay zekâ notunu ekle.
+  - Yazıları yazmadan önce bana şunları sor ve yalnızca cevaplarımı kullan: kulübün adı, tek cümlelik tanımı, ne zaman ve nerede buluşulduğu, üç etkinlik türü için birer cümle, iletişim bağlantıları (Instagram, Discord, e-posta vb.).
+  - Bu adımda animasyon ve kütüphane yok.
+
+- [x] **Adım 2: Kaydırdıkça oynayan açılış videosu (Hafta 8 ve 10)**
+  - Not: Bu bilgisayarda ffmpeg yok. Geri sarmada her atlama 90 ms'ye kadar sürdüğü için video tarayıcıda 90 kareye ayrıldı (`kareler/`, toplam 4,1 MB); geniş ekranda kareler tuvale çizilir, kareler yüklenemezse `video.currentTime` yöntemi devreye girer.
+  - Video akıcı değilse önce şu komutu öner, onayımla çalıştır: `ffmpeg -i videolar/video.mp4 -vf scale=1280:-2 -g 1 -crf 26 -an -movflags +faststart videolar/video-akici.mp4` (dosya 20 MB'ı aşarsa `-crf 30`). Varsa `video-akici.mp4` kullanılır.
+  - Açılış bölümü `400vh`; içinde `position: sticky; top: 0; height: 100vh` kapsayıcı; video `object-fit: cover` ile kaplar.
+  - `<video>`: `muted`, `playsinline`, `preload="auto"`, `poster` kapak görseli; `autoplay` ve `loop` yok.
+  - GSAP 3.15 ve ScrollTrigger jsDelivr'den eklenir, `gsap.registerPlugin(ScrollTrigger)`.
+  - `readyState >= 1` ise hemen, değilse `loadedmetadata` sonrasında ScrollTrigger kur: trigger açılış bölümü, `start: "top top"`, `end: "bottom bottom"`, `scrub: true`, `onUpdate` içinde `video.currentTime = self.progress * video.duration`. `pin` kullanılmaz.
+  - Video üzerinde üç yazı sırayla belirip kaybolur (kulüp adı → tek cümle → "kaydır").
+  - Lenis'i ekle ve ScrollTrigger ile eşle (`lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`).
+  - 768 px'in altında kaydırmaya bağlama yok: video sessiz, döngüde kendiliğinden oynar.
+  - `prefers-reduced-motion: reduce` ise video yerine yalnızca kapak görseli, Lenis başlamaz.
+  - Kontrol: aşağı kaydırınca video ileri, yukarı kaydırınca geri gider.
+
+- [x] **Adım 3: İmza etkileşimi, Bug Avı (Hafta 7, "Böceği yakala")**
+  - Oyun alanı, Bug Avı bölümünde `kapak-gece` görselinin önünde, kenarları belli bir "ekran" gibi durur.
+  - "Başla" düğmesi (en az 44 px). Basınca 30 saniyelik sayaç başlar.
+  - `resimler/bocek` görseli her saniye oyun alanında rastgele bir yere atlar (alanın dışına taşmaz). Böceğe tıklanınca/dokununca puan 1 artar, böcek hemen başka yere atlar ve kısa bir "ezilme" tepkisi verir.
+  - Puan ve kalan süre Space Mono ile, sarı renkte görünür.
+  - Süre bitince puan gösterilir; en iyi puan `localStorage`'da saklanır ve "En iyi" olarak yazılır; "Tekrar oyna" düğmesi çıkar.
+  - Böcek bir `<button>`'dur, `alt` metni ve klavye odağı vardır.
+  - Hareket azaltmada böcek animasyonsuz yer değiştirir; oyun yine oynanır.
+  - Kodun her bölümü Türkçe yorumla açıklanır.
+
+- [x] **Adım 4: Sinematik hareket, sabitlenen sahneler, ilerleme çubuğu (Hafta 9 tarz 08 ve Hafta 10 hızlı bitirenler 1–2)**
+  - Bütün bölüm başlıkları ve görselleri kaydırdıkça yumuşakça belirir (opacity 0 → 1, aşağıdan hafifçe yukarı). Yazılar, görseller ve bölüm sırası değişmez; yalnızca görünüm değişir.
+  - Oyun geceleri bölümü ekrana sabitlenir (`pin`); üç sahne sırayla değişir: görsel solarak gider, yenisi büyüyerek gelir, metin aşağıdan kayar. Yanda hangi sahnede olunduğunu gösteren üç nokta.
+  - Dar ekranda (768 px altı) ve hareket azaltmada sabitleme yok: üç sahne alt alta normal bloklar olur.
+  - Üstte 4 px sarı ilerleme çubuğu. Sağ altta küçük Tıkır kaydırdıkça hafifçe sallanır, sayfanın sonunda bir kez zıplar.
+  - Açılış videosunun çalışma biçimine dokunma.
+
+- [x] **Adım 5: Katıl bölümü, maskot sürprizi, 404 (Hafta 12 Matter.js ve Hafta 11 hızlı bitirenler)**
+  - Not: İletişim bağlantısı verilmediği için Katıl bölümünde bağlantı yok; uydurulmadı. Bilgi gelince harflerin altına eklenecek. Harfleri sürükleme Matter'ın faresi yerine pointer olaylarıyla yapıldı, bu yüzden tekerlek dinleyicisi hiç eklenmiyor. Ek: alan odaktayken ok tuşlarıyla Tıkır sürülür (bruno-simon.com esinlemesi).
+  - Matter.js jsDelivr'den eklenir. Katıl bölümü ekrana girince (bir kez) K-A-T-I-L harfleri yukarıdan düşer, birbirine çarpar, zemine oturur. Harfler HTML'dir (Bricolage Grotesque, kalın, kırmızı/sarı/mavi), Matter.js cisimlerinin konumunu takip eder. Fareyle ve dokunarak tutulup fırlatılabilir. Matter'ın fare tekerleği dinleyicisini kaldır ki sayfa kaydırması bozulmasın. Pencere boyutu değişince duvarlar güncellenir.
+  - Hareket azaltmada harfler düşmez, sabit durur.
+  - Harflerin altında iletişim bağlantıları (Adım 1'de verdiğim bilgilerle), büyük ve kolay tıklanır.
+  - Tıkır'a (köşedeki ya da Kulüp bölümündeki) üç kez tıklanınca bir tur döner, kısa bir mesaj belirir ve üç saniye sonra kaybolur. Mesaj metnini bana sor. Hareket azaltmada dönme yok, yalnızca mesaj.
+  - Klasörün köküne `404.html`: site tarzında, Tıkır'lı, "Aradığınız sayfa burada değil." cümlesi ve ana sayfaya bağlantı. Yollar tam site adresiyle yazılır (adresi bana sor).
+
+---
+
+## Yayına hazırlık (Hafta 11)
+
+Yapım planı bittikten sonra, sırayla:
+
+1. **Yayına al:** GitHub'da herkese açık depo, Upload files, Commit changes, Settings > Pages > `main`. `eski/` klasörünü yükleme. Ölçümler yalnızca yayındaki adreste yapılır.
+2. **Ölç:** DevTools telefon görünümü (Ctrl+Shift+M) ve Lighthouse mobil: Performans, Erişilebilirlik, En iyi uygulamalar, SEO puanlarını not et.
+3. **İyileştir (ajana):** 390 px'te yatay kaydırma yok, yazılar en az 16 px, menü küçük ekranda kullanılabilir, düğme ve bağlantılar en az 44 px; görseller en çok 1600 px genişlikte, JPG kalite 82 (yerleşik araçlarla: PowerShell System.Drawing ya da sips), asıl dosyalar `yedek/` klasörüne; kod, `AGENTS.md` ve favicon yolları güncellenir; her `img`'de `width` ve `height`, ilk ekran dışındakilerde `loading="lazy"`; bir `title` ve 150 karakteri geçmeyen `meta description`; alt metinler içeriği anlatır, tek `h1`. Kaydırmalı video bölümüne dokunulmaz.
+4. **Paylaşım kartı:** Kapaktan ortadan kırpılmış 1200×630, 300 KB'tan küçük `resimler/paylasim.jpg`. `head`'in başına `og:title`, en fazla 80 karakterlik `og:description`, `og:url` (adresi bana sor), `og:image` (https ile başlayan tam adres), `og:type` = website, `twitter:card` = summary_large_image.
+5. **Güncelle ve sına:** Dosyaları yeniden yükle, Ctrl+F5, Lighthouse'u tekrar çalıştır (en az bir puan yükselmeli), linki WhatsApp'ta kendine gönder (kart çıkmazsa sonuna `?v=2`).
+6. **Tasarım eleştirisi (Hafta 12, Seviye 5):** Ekran görüntüleriyle ChatGPT ya da Gemini'ye ayrı bir sohbette sanat yönetmeni eleştirisi yaptır. En önemli beş sorundan seçtiklerini ajana tek tek uygulat.
+
+## Yayın öncesi kontrol (Hafta 12, Seviye 6)
+
+- [x] Yeni bir ziyaretçi ilk ekranda sitenin bir oyun kulübü olduğunu anlıyor.
+- [x] Bug Avı çalışıyor ve hatırlanıyor.
+- [x] Bütün görseller aynı hamur evreninden ve hepsi benim ürettiklerim.
+- [x] Yazılar arka planın üstünde rahat okunuyor.
+- [x] Pencere telefon genişliğine daraltılarak denendi.
+- [x] Bütün düğmeler ve bağlantılar çalışıyor.
+- [ ] Animasyonlar yormuyor; hareket azaltmada duruyorlar.
+- [ ] Görseller ve video gereğinden büyük değil; Lighthouse ile kontrol edildi.
+- [ ] GSAP, Lenis ve Matter.js'in sitede ne yaptığını birer cümleyle söyleyebiliyorum.
+- [ ] Bir arkadaşım siteyi kullandı ve geri bildirim verdi.
+- [ ] Link gizli pencerede açılıyor, paylaşım kartı var, proje sergiye eklendi.
+
+## Rapor (Hafta 12, Seviye 7)
+
+Ajan, yayından sonra deponun köküne `README.md` yazar; bilmediği her şeyi bana sorar, hiçbir yer boş ya da "[BURAYI SİZ YAZIN]" olarak kalmaz. Bölümler: Başlık, Link, Hazırlayan · Fikir · İmza etkileşimi · Görsel dil (tarz, hex renkler, yazı tipleri, görsellerin Flow'da nasıl üretildiği) · Teknolojiler ve kütüphaneler · Yapay zekâ ile nasıl çalıştım (araçlar, en işe yarayan üç prompt, ajanın bir hatası ve düzeltmem, en önemli tasarım değişikliği, kabul etmediğim bir öneri) · Zorluklar ve öğrendiklerim · Kaynaklar ve lisanslar (GSAP, Lenis, Matter.js, Google Fonts, Google Flow).
+
+## Sonra
+
+Şimdilik yapılmayacaklar; zaman kalırsa buradan alınır:
+
+- Tıkır'ın kısa bir videosu (Flow, Video > Frames, maskot görseliyle) ve Kulüp bölümünde kullanılması.
+- Açılış videosunu kare dizisine çevirip canvas'ta oynatmak (Hafta 10 hızlı bitirenler 4). Yapıldı, Adım 2'deki nota bak.
+- Turnuva sonuçları için ikinci sayfa ve sayfalar arası view transition (Hafta 11).
