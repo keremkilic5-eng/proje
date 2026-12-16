@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <title>Kurulum: yukarıdan bakılan oyun masası</title>
+  <desc>Yeşil çuhalı masanın ortasında açık bir tavla tahtası, solda okey ıstakası, sağda iskambil destesi, önde iki zar, skor kâğıdı ve kalem. Masanın önünde boş bir sandalye. Sarı yuvarlak işaretler 1 takvim yaprağını, 2 boş sandalyeyi, 3 zarları gösterir.</desc>
+  <defs>
+    <pattern id="kafes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#FAF6EE"/>
+      <path d="M0 0v9M0 0h9" stroke="#B3261E" stroke-width="2"/>
+    </pattern>
+    <pattern id="gunler" width="11" height="11" patternUnits="userSpaceOnUse" x="171" y="86">
+      <rect width="9" height="8" rx="1" fill="#E6DCC8"/>
+    </pattern>
+  </defs>
+
+  <!-- Masa -->
+  <rect x="48" y="46" width="720" height="460" rx="40" fill="#1A1714" opacity=".18"/>
+  <rect x="40" y="36" width="720" height="460" rx="40" fill="#1E5440" stroke="#1A1714" stroke-width="4"/>
+  <rect x="58" y="54" width="684" height="424" rx="28" fill="none" stroke="#F2EBDD" stroke-opacity=".3" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+  <!-- Takvim yaprağı (1) -->
+  <g transform="rotate(-7 204 100)">
+    <rect x="168" y="69" width="80" height="72" rx="4" fill="#1A1714" opacity=".3"/>
+    <rect x="164" y="64" width="80" height="72" rx="4" fill="#FAF6EE" stroke="#1A1714" stroke-width="2.5"/>
+    <path d="M164 80V68a4 4 0 0 1 4-4h72a4 4 0 0 1 4 4v12z" fill="#B3261E" stroke="#1A1714" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="182" cy="64" r="4" fill="#FAF6EE" stroke="#1A1714" stroke-width="2.5"/>
+    <circle cx="226" cy="64" r="4" fill="#FAF6EE" stroke="#1A1714" stroke-width="2.5"/>
+    <rect x="171" y="86" width="66" height="44" fill="url(#gunler)"/>
+    <ellipse cx="208.5" cy="101" rx="9" ry="7.5" fill="none" stroke="#B3261E" stroke-width="2.6" transform="rotate(-12 208.5 101)"/>
+  </g>
+
+  <!-- Okey ıstakası ve taşlar -->
+  <rect x="90" y="119" width="64" height="300" rx="7" fill="#1A1714" opacity=".3"/>
+  <rect x="84" y="112" width="64" height="300" rx="7" fill="#E6DCC8" stroke="#1A1714" stroke-width="3"/>
+  <path d="M116 118v288" stroke="#1A1714" stroke-opacity=".45" stroke-width="1.5"/>
+  <g stroke="#1A1714" stroke-width="1.5" fill="#FAF6EE">
+    <rect x="88" y="122" width="24" height="28" rx="3"/><rect x="88" y="153" width="24" height="28" rx="3"/><rect x="88" y="184" width="24" height="28" rx="3"/>
+    <rect x="88" y="246" width="24" height="28" rx="3"/><rect x="88" y="277" width="24" height="28" rx="3"/><rect x="88" y="308" width="24" height="28" rx="3"/>
+    <rect x="88" y="370" width="24" height="28" rx="3"/>
+    <rect x="120" y="122" width="24" height="28" rx="3"/><rect x="120" y="153" width="24" height="28" rx="3"/>
+    <rect x="120" y="215" width="24" height="28" rx="3"/><rect x="120" y="246" width="24" height="28" rx="3"/>
+    <rect x="120" y="308" width="24" height="28" rx="3"/><rect x="120" y="339" width="24" height="28" rx="3"/><rect x="120" y="370" width="24" height="28" rx="3"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+    <g fill="#B3261E"><text x="100" y="141">7</text><text x="100" y="172">8</text><text x="100" y="203">9</text></g>
+    <g fill="#1F4A94"><text x="100" y="265">3</text><text x="100" y="389" font-size="13">11</text><text x="132" y="327">5</text><text x="132" y="358">6</text><text x="132" y="389">7</text></g>
+    <g fill="#1A1714"><text x="100" y="296">3</text><text x="132" y="141">1</text><text x="132" y="172">2</text></g>
+    <g fill="#A8700C"><text x="100" y="327">3</text><text x="132" y="234" font-size="13">12</text><text x="132" y="265" font-size="13">13</text></g>
+  </g>
+  <g transform="rotate(-10 202 214)">
+    <rect x="193" y="204" width="24" height="28" rx="3" fill="#1A1714" opacity=".3"/>
+    <rect x="190" y="200" width="24" height="28" rx="3" fill="#EDE2CC" stroke="#1A1714" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(14 190 314)">
+    <rect x="181" y="304" width="24" height="28" rx="3" fill="#1A1714" opacity=".3"/>
+    <rect x="178" y="300" width="24" height="28" rx="3" fill="#FAF6EE" stroke="#1A1714" stroke-width="1.5"/>
+    <text x="190" y="319" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#B3261E">4</text>
+  </g>
+
+  <!-- Tavla tahtası -->
+  <rect x="257" y="148" width="300" height="210" rx="8" fill="#1A1714" opacity=".32"/>
+  <rect x="250" y="140" width="300" height="210" rx="8" fill="#8F1D16" stroke="#1A1714" stroke-width="3"/>
+  <rect x="262" y="152" width="128" height="186" fill="#FAF6EE" stroke="#1A1714" stroke-width="2"/>
+  <rect x="410" y="152" width="128" height="186" fill="#FAF6EE" stroke="#1A1714" stroke-width="2"/>
+  <g fill="#E7A51C" stroke="#1A1714" stroke-width="1.5"><rect x="394" y="176" width="12" height="16" rx="2"/><rect x="394" y="298" width="12" height="16" rx="2"/></g>
+  <g fill="#B3261E">
+    <path d="M262 152h21.33l-10.66 76zM304.67 152H326l-10.67 76zM347.33 152h21.34L358 228z"/>
+    <path d="M410 152h21.33l-10.66 76zM452.67 152H474l-10.67 76zM495.33 152h21.34L506 228z"/>
+    <path d="M283.33 338h21.34L294 262zM326 338h21.33l-10.66-76zM368.67 338H390l-10.67-76z"/>
+    <path d="M431.33 338h21.34L442 262zM474 338h21.33l-10.66-76zM516.67 338H538l-10.67-76z"/>
+  </g>
+  <g fill="#1A1714" fill-opacity=".82">
+    <path d="M283.33 152h21.34L294 228zM326 152h21.33l-10.66 76zM368.67 152H390l-10.67 76z"/>
+    <path d="M431.33 152h21.34L442 228zM474 152h21.33l-10.66 76zM516.67 152H538l-10.67 76z"/>
+    <path d="M262 338h21.33l-10.66-76zM304.67 338H326l-10.67-76zM347.33 338h21.34L358 262z"/>
+    <path d="M410 338h21.33l-10.66-76zM452.67 338H474l-10.67-76zM495.33 338h21.34L506 262z"/>
+  </g>
+  <g stroke="#1A1714" stroke-width="2">
+    <g fill="#B3261E">
+      <circle cx="272.67" cy="327.5" r="9.5"/><circle cx="272.67" cy="308.5" r="9.5"/><circle cx="272.67" cy="289.5" r="9.5"/><circle cx="272.67" cy="270.5" r="9.5"/><circle cx="272.67" cy="251.5" r="9.5"/>
+      <circle cx="420.67" cy="327.5" r="9.5"/><circle cx="420.67" cy="308.5" r="9.5"/><circle cx="420.67" cy="289.5" r="9.5"/>
+      <circle cx="272.67" cy="162.5" r="9.5"/><circle cx="272.67" cy="181.5" r="9.5"/>
+    </g>
+    <g fill="#FAF6EE">
+      <circle cx="527.33" cy="162.5" r="9.5"/><circle cx="527.33" cy="181.5" r="9.5"/><circle cx="527.33" cy="200.5" r="9.5"/><circle cx="527.33" cy="219.5" r="9.5"/><circle cx="527.33" cy="238.5" r="9.5"/>
+      <circle cx="358" cy="162.5" r="9.5"/><circle cx="358" cy="181.5" r="9.5"/><circle cx="358" cy="200.5" r="9.5"/>
+      <circle cx="527.33" cy="327.5" r="9.5"/><circle cx="527.33" cy="308.5" r="9.5"/>
+    </g>
+  </g>
+
+  <!-- İskambil destesi -->
+  <rect x="616" y="160" width="70" height="98" rx="7" fill="#1A1714" opacity=".3"/>
+  <rect x="612" y="156" width="70" height="98" rx="7" fill="#FAF6EE" stroke="#1A1714" stroke-width="2"/>
+  <rect x="609" y="153" width="70" height="98" rx="7" fill="#FAF6EE" stroke="#1A1714" stroke-width="2"/>
+  <rect x="606" y="150" width="70" height="98" rx="7" fill="url(#kafes)" stroke="#1A1714" stroke-width="2.5"/>
+  <rect x="612" y="156" width="58" height="86" rx="4" fill="none" stroke="#FAF6EE" stroke-width="3"/>
+  <g transform="rotate(10 639 329)">
+    <rect x="608" y="285" width="70" height="98" rx="7" fill="#1A1714" opacity=".3"/>
+    <rect x="604" y="280" width="70" height="98" rx="7" fill="#FAF6EE" stroke="#1A1714" stroke-width="2.5"/>
+    <text x="616" y="302" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle" fill="#B3261E">7</text>
+    <path d="M616 308l5 7-5 7-5-7z" fill="#B3261E"/>
+    <path d="M639 312l13 17-13 17-13-17z" fill="#B3261E"/>
+    <path d="M662 336l5 7-5 7-5-7z" fill="#B3261E"/>
+  </g>
+
+  <!-- Zarlar (3): düşeş -->
+  <g transform="rotate(-14 318 420)">
+    <rect x="302" y="406" width="40" height="40" rx="8" fill="#1A1714" opacity=".35"/>
+    <rect x="298" y="400" width="40" height="40" rx="8" fill="#FAF6EE" stroke="#1A1714" stroke-width="3"/>
+    <g fill="#1A1714"><circle cx="308" cy="410" r="3.6"/><circle cx="308" cy="420" r="3.6"/><circle cx="308" cy="430" r="3.6"/><circle cx="328" cy="410" r="3.6"/><circle cx="328" cy="420" r="3.6"/><circle cx="328" cy="430" r="3.6"/></g>
+  </g>
+  <g transform="rotate(20 372 432)">
+    <rect x="356" y="418" width="40" height="40" rx="8" fill="#1A1714" opacity=".35"/>
+    <rect x="352" y="412" width="40" height="40" rx="8" fill="#B3261E" stroke="#1A1714" stroke-width="3"/>
+    <g fill="#FAF6EE"><circle cx="362" cy="422" r="3.6"/><circle cx="362" cy="432" r="3.6"/><circle cx="362" cy="442" r="3.6"/><circle cx="382" cy="422" r="3.6"/><circle cx="382" cy="432" r="3.6"/><circle cx="382" cy="442" r="3.6"/></g>
+  </g>
+
+  <!-- Skor kâğıdı ve kalem -->
+  <g transform="rotate(5 522 424)">
+    <rect x="474" y="385" width="104" height="88" rx="3" fill="#1A1714" opacity=".3"/>
+    <rect x="470" y="380" width="104" height="88" rx="3" fill="#FAF6EE" stroke="#1A1714" stroke-width="2.5"/>
+    <path d="M478 396h88" stroke="#1A1714" stroke-width="2"/>
+    <path d="M478 412h88M478 428h88M478 444h88M478 460h88" stroke="#1A1714" stroke-opacity=".3" stroke-width="1.2"/>
+    <path d="M522 386v78" stroke="#B3261E" stroke-width="1.5"/>
+    <g stroke="#1A1714" stroke-width="2" stroke-linecap="round" fill="none">
+      <path d="M486 400v9M491 400v9M496 400v9M501 400v9M482 408l23-7"/>
+      <path d="M486 416v9M491 416v9M496 416v9"/>
+      <path d="M530 406q6-6 12 0t12 0"/>
+      <path d="M530 422q6-6 12 0"/>
+    </g>
+    <path d="M530 437l4 4 9-9" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(-28 580 440)">
+    <rect x="534" y="438" width="92" height="12" rx="2" fill="#1A1714" opacity=".3"/>
+    <rect x="532" y="434" width="92" height="12" rx="2" fill="#E7A51C" stroke="#1A1714" stroke-width="2"/>
+    <path d="M624 434l16 6-16 6z" fill="#E6DCC8" stroke="#1A1714" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M636 438.5l4 1.5-4 1.5z" fill="#1A1714"/>
+    <rect x="522" y="434" width="12" height="12" rx="2" fill="#B3261E" stroke="#1A1714" stroke-width="2"/>
+  </g>
+
+  <!-- Boş sandalye (2): senin yerin -->
+  <rect x="362" y="504" width="76" height="32" rx="9" fill="#E6DCC8" stroke="#1A1714" stroke-width="3"/>
+  <rect x="356" y="536" width="88" height="16" rx="8" fill="#B3261E" stroke="#1A1714" stroke-width="3"/>
+
+  <!-- Kurulum işaretleri -->
+  <g fill="none" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round">
+    <path d="M138 78l26 10" stroke="#F2EBDD"/>
+    <path d="M462 528h-20" stroke="#1A1714"/>
+    <path d="M276 452l20-14" stroke="#F2EBDD"/>
+  </g>
+  <g stroke="#1A1714" stroke-width="3" fill="#E7A51C">
+    <circle cx="120" cy="72" r="17"/>
+    <circle cx="480" cy="528" r="17"/>
+    <circle cx="262" cy="462" r="17"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#1A1714">
+    <text x="120" y="79">1</text>
+    <text x="480" y="535">2</text>
+    <text x="262" y="469">3</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="360" height="360">
+  <title>Zarif</title>
+  <desc>Düşeş kulübünün maskotu Zarif: alt köşesi kırık, gülümseyen fildişi bir zar. Üst yüzünde iki, yan yüzünde üç nokta var.</desc>
+  <ellipse cx="58" cy="111" rx="38" ry="5" fill="#1A1714" opacity=".16"/>
+  <g stroke="#1A1714" stroke-width="3" stroke-linejoin="round">
+    <path d="M22 38 37 24h61L84 38z" fill="#EDE2CC"/>
+    <path d="M84 38l14-14v64l-14 15z" fill="#DCCDB1"/>
+    <path d="M30 38h42c7 0 12 5 12 12v40l-9 13H30c-7 0-12-5-12-12V50c0-7 5-12 12-12z" fill="#FAF6EE"/>
+  </g>
+  <g fill="#1A1714"><ellipse cx="50" cy="31" rx="4.2" ry="2.3"/><ellipse cx="73" cy="31" rx="4.2" ry="2.3"/><ellipse cx="91" cy="44" rx="2.1" ry="3.3"/><ellipse cx="91" cy="64" rx="2.1" ry="3.3"/><ellipse cx="91" cy="84" rx="2.1" ry="3.3"/></g>
+  <g fill="#B3261E" opacity=".28"><ellipse cx="31" cy="78" rx="5" ry="3"/><ellipse cx="71" cy="78" rx="5" ry="3"/></g>
+  <g fill="#1A1714"><circle cx="40" cy="65" r="4.8"/><circle cx="62" cy="65" r="4.8"/></g>
+  <g fill="#FAF6EE"><circle cx="41.6" cy="63.4" r="1.4"/><circle cx="63.6" cy="63.4" r="1.4"/></g>
+  <path d="M44 81q7 6 14 0" fill="none" stroke="#1A1714" stroke-width="3" stroke-linecap="round"/>
+</svg>
