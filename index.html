@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Düşeş · Işık Üniversitesi Oyun Kulübü</title>
+<meta name="description" content="Işık Üniversitesi oyun kulübü Düşeş: sıradaki masa, oyun dolabı ve ne oynayacağınıza karar veren iki zar.">
+<meta property="og:title" content="Düşeş · Işık Üniversitesi Oyun Kulübü">
+<meta property="og:description" content="Kaç kişisiniz, ne kadar vaktiniz var? Zarı atın, oyunu masa seçsin.">
+<meta property="og:url" content="https://keremkilic5-eng.github.io/proje/">
+<meta property="og:image" content="https://keremkilic5-eng.github.io/proje/resimler/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2EBDD">
+<link rel="icon" href="resimler/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="resimler/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/sistem.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+<script>/* Tarayıcı sayfa geçişini atlarsa konsola hata düşmesin */['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){if(v[k])v[k].catch(function(){});});});});</script>
+<script src="veri/kulup.js" defer></script>
+<script src="veri/oyunlar.js" defer></script>
+<script src="veri/etkinlikler.js" defer></script>
+<script src="js/cekirdek.js" defer></script>
+<script src="js/bilesenler.js" defer></script>
+<script src="js/masa.js" defer></script>
+</head>
+<body data-sayfa="masa">
+<a class="atla" href="#icerik">İçeriğe atla</a>
+
+<header class="ust">
+  <div class="ust__ic">
+    <a class="logo" href="index.html" aria-label="Düşeş, ana sayfa">
+      <img class="logo__zarlar" src="resimler/logo-zarlar.svg" alt="" width="48" height="28">
+      <span class="logo__ad" aria-hidden="true">DÜŞEŞ</span>
+      <span class="logo__surum" aria-hidden="true">Prototip</span>
+    </a>
+    <nav class="icindekiler" aria-label="İçindekiler">
+      <ol class="icindekiler__liste">
+        <li><a class="icindekiler__bag" href="index.html" aria-current="page"><span class="icindekiler__no yuz" data-n="1" aria-hidden="true"><i></i></span>Masa</a></li>
+        <li><a class="icindekiler__bag" href="dolap.html"><span class="icindekiler__no yuz" data-n="2" aria-hidden="true"><i></i><i></i></span>Dolap</a></li>
+        <li><a class="icindekiler__bag" href="takvim.html"><span class="icindekiler__no yuz" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>Takvim</a></li>
+        <li><a class="icindekiler__bag" href="katil.html"><span class="icindekiler__no yuz" data-n="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Katıl</a></li>
+      </ol>
+    </nav>
+    <div class="araclar">
+      <button class="arac" type="button" data-skor-ac aria-haspopup="dialog" aria-keyshortcuts="S"><span class="arac__etiket">Skor</span><span class="arac__sayi" data-skor-sayi>0/8</span><span class="gorunmez"> görev tamam, skor kâğıdını aç</span></button>
+      <button class="arac" type="button" data-ses aria-pressed="false" aria-keyshortcuts="M"><svg aria-hidden="true"><use href="#i-sessiz"></use></svg><span class="gorunmez">Ses</span></button>
+      <button class="arac arac--soru" type="button" data-yardim-ac aria-haspopup="dialog" aria-keyshortcuts="?"><span aria-hidden="true">?</span><span class="gorunmez">Yardım kartı ve kısayollar</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+
+  <!-- 1. Açılış: kimlik, yaşayan durum kartı ve masa -->
+  <section class="acilis sayfa" aria-labelledby="kulup-adi">
+    <div class="acilis__sol">
+      <div class="acilis__kimlik">
+        <p class="ust-yazi">Işık Üniversitesi Oyun Kulübü</p>
+        <h1 class="dev acilis__ad" id="kulup-adi">Düşeş<span class="gorunmez">: Işık Üniversitesi Oyun Kulübü</span></h1>
+        <p class="lede">Kulübün kural kitabı. Sıradaki masa, oyun dolabı ve kararsız kalanlar için iki zar.</p>
+      </div>
+
+      <article class="durum-karti" data-durum-karti aria-labelledby="durum-baslik">
+        <p class="ust-yazi" id="durum-baslik">Sıradaki masa</p>
+        <p class="durum-karti__metin">Takvimin tamamı <a href="takvim.html">Takvim</a> sayfasında.</p>
+      </article>
+    </div>
+
+    <section class="masa" id="masa" aria-labelledby="masa-baslik">
+      <header class="masa__bas">
+        <p class="bolum-no">§ 1.1 · Zarın işi</p>
+        <h2 class="baslik-2" id="masa-baslik">Ne oynasak?</h2>
+        <p class="masa__aciklama">Kaç kişi olduğunuzu ve ne kadar vaktiniz olduğunu söyleyin. Gerisi zarın işi.</p>
+      </header>
+
+      <form class="masa__ayarlar" action="dolap.html" method="get" data-masa-form>
+        <fieldset class="tas-grubu">
+          <legend class="tas-grubu__baslik"><span class="yuz" data-n="1" aria-hidden="true"><i></i></span>Masada kaç kişi var?</legend>
+          <div class="kisi">
+            <div class="adimlayici">
+              <button type="button" data-kisi-degis="-1" aria-label="Bir kişi eksilt">−</button>
+              <input id="masa-kisi" name="kisi" type="number" inputmode="numeric" min="1" max="20" value="4" aria-label="Kişi sayısı" data-kisi>
+              <button type="button" data-kisi-degis="1" aria-label="Bir kişi ekle">+</button>
+            </div>
+            <div class="piyonlar" data-piyonlar aria-hidden="true"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="tas-grubu">
+          <legend class="tas-grubu__baslik"><span class="yuz" data-n="2" aria-hidden="true"><i></i><i></i></span>Ne kadar vaktiniz var?</legend>
+          <div class="taslar">
+            <label class="tas"><input type="radio" name="sure" value="15"><span class="tas__yuz">15 dk</span></label>
+            <label class="tas"><input type="radio" name="sure" value="30"><span class="tas__yuz">30 dk</span></label>
+            <label class="tas"><input type="radio" name="sure" value="45"><span class="tas__yuz">45 dk</span></label>
+            <label class="tas"><input type="radio" name="sure" value="60" checked><span class="tas__yuz">1 saat</span></label>
+            <label class="tas"><input type="radio" name="sure" value="90"><span class="tas__yuz">1,5 saat</span></label>
+            <label class="tas"><input type="radio" name="sure" value="0"><span class="tas__yuz">Acelemiz yok</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="tas-grubu">
+          <legend class="tas-grubu__baslik"><span class="yuz" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>Kafalar ne durumda?</legend>
+          <div class="taslar">
+            <label class="tas"><input type="radio" name="agirlik" value="hafif"><span class="tas__yuz">Hafif</span></label>
+            <label class="tas"><input type="radio" name="agirlik" value="orta"><span class="tas__yuz">Orta</span></label>
+            <label class="tas"><input type="radio" name="agirlik" value="agir"><span class="tas__yuz">Ağır</span></label>
+            <label class="tas"><input type="radio" name="agirlik" value="" checked><span class="tas__yuz">Fark etmez</span></label>
+          </div>
+        </fieldset>
+
+        <noscript>
+          <p class="kucuk">Zar atmak için JavaScript gerekiyor. Seçtiklerine uyan oyunları dolapta görebilirsin.</p>
+          <button class="dugme" type="submit">Dolapta göster</button>
+        </noscript>
+      </form>
+
+      <div class="masa__oyun" data-masa-oyun>
+        <div class="tepsi" data-tepsi>
+          <p class="tepsi__ipucu el-yazisi" aria-hidden="true">zarları tut, fırlat</p>
+        </div>
+        <div class="kart-alani">
+          <div class="deste" data-deste aria-hidden="true"></div>
+          <div class="sonuc" data-sonuc></div>
+        </div>
+        <div class="masa__maskot" data-masa-maskot aria-hidden="true"></div>
+      </div>
+
+      <div class="masa__eylem">
+        <button class="dugme dugme--ana dugme--buyuk" type="button" data-zar-at disabled><span class="dugme__yazi">Zarı at</span><kbd class="dugme__tus" aria-hidden="true">Z</kbd></button>
+        <p class="masa__sayac" data-uyan aria-live="polite"></p>
+        <a class="capraz" href="dolap.html" data-uyan-bag>Hepsini dolapta gör</a>
+        <label class="anahtar masa__salla" data-salla-kutusu hidden><input type="checkbox" data-salla><span class="anahtar__ray"></span>Telefonu sallayarak at</label>
+      </div>
+      <p class="gorunmez" data-zar-duyuru aria-live="assertive"></p>
+    </section>
+  </section>
+
+  <!-- 1.2 Takvimden -->
+  <section class="bolum sayfa" aria-labelledby="takvimden-baslik">
+    <header class="bolum__bas">
+      <p class="bolum-no">§ 1.2 · Takvimden</p>
+      <h2 class="baslik-1" id="takvimden-baslik">Sıradaki turlar</h2>
+      <span class="damga" title="Etkinlikler örnek veridir; kulüp takvimi gelince güncellenecek.">Örnek veri</span>
+      <a class="capraz" href="takvim.html">bkz. Bölüm 3: Takvim</a>
+    </header>
+    <ol class="fikstur" role="list" data-yaklasanlar>
+      <li class="kucuk ikincil">Takvim yükleniyor. Yüklenmezse <a href="takvim.html">Takvim</a> sayfasına git.</li>
+    </ol>
+  </section>
+
+  <!-- 1.3 Dolaptan -->
+  <section class="bolum sayfa" aria-labelledby="dolaptan-baslik">
+    <header class="bolum__bas">
+      <p class="bolum-no">§ 1.3 · Dolaptan</p>
+      <h2 class="baslik-1" id="dolaptan-baslik">Bu hafta dolabın önündekiler</h2>
+      <span class="damga" title="Oyun kayıtları örnek veridir; kulüp kendi dolabını girince değişecek.">Örnek veri</span>
+      <a class="capraz" href="dolap.html">bkz. Bölüm 2: Dolap</a>
+    </header>
+    <div class="dolaptan">
+      <p class="dolaptan__not ikincil">Seçki her pazartesi değişir. Kutuya dokun, kuralını oku.</p>
+      <ol class="kutular" role="list" data-secki></ol>
+    </div>
+  </section>
+
+  <!-- 1.4 Masa kuralları -->
+  <section class="bolum sayfa kurallar" aria-labelledby="kurallar-baslik">
+    <header class="bolum__bas">
+      <p class="bolum-no">§ 1.4 · Kulüp kültürü</p>
+      <h2 class="baslik-1" id="kurallar-baslik">Masa kuralları</h2>
+      <span class="damga" title="Bu kurallar örnek. Kulüp kendi kurallarını yazınca değişecek.">Taslak · kulüp onayı bekleniyor</span>
+    </header>
+    <ol class="kural-listesi" role="list">
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">1</span><span><strong>Kuralları okuyan anlatır.</strong> Anlatan, ilk eli kaybetmeyi baştan kabul etmiş sayılır.</span></p>
+      </li>
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">2</span><span><strong>Kutudan çıkan kutuya döner.</strong> Oyun bitince parçalar sayılır; eksik çıkan her şey <button class="terim" type="button" aria-expanded="false" aria-controls="not-kayip-parca">kayıp parça</button> defterine yazılır.</span></p>
+        <div class="blok__notlar"><aside class="kenar-notu" id="not-kayip-parca" hidden><span class="kenar-notu__baslik">kayıp parça</span>Her kulüp dolabında bir parça eksiktir. Bu sitede de bir tane var; sayfaların en dibine bak.</aside></div>
+      </li>
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">3</span><span><strong>Yeni gelen oyunu seçer.</strong> Masada yeni gelen yoksa seçimi zar yapar. Zar <button class="terim" type="button" aria-expanded="false" aria-controls="not-duses">düşeş</button> gösterirse karar, zarı atanındır.</span></p>
+        <div class="blok__notlar"><aside class="kenar-notu" id="not-duses" hidden><span class="kenar-notu__baslik">düşeş</span>Tavlada iki zarın da altı gelmesi. Otuz altıda bir ihtimal. Kulübün adı buradan geliyor.</aside></div>
+      </li>
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">4</span><span><strong>Telefonlar masaya ters konur.</strong> <button class="terim" type="button" aria-expanded="false" aria-controls="not-anlatici">Anlatıcı</button> hariç; Vampir Köylü’de ekrana bakması gerekebilir.</span></p>
+        <div class="blok__notlar"><aside class="kenar-notu" id="not-anlatici" hidden><span class="kenar-notu__baslik">anlatıcı</span>Gizli rollü oyunlarda geceyi ve gündüzü yöneten kişi. Oynamaz ama her şeyi bilir. <a href="dolap.html?oyun=vampir-koylu">Vampir Köylü kuralları</a></aside></div>
+      </li>
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">5</span><span><strong>Kural tartışması beş dakikayı geçerse kitap açılır.</strong> Kitapta yazmıyorsa karar <button class="terim" type="button" aria-expanded="false" aria-controls="not-errata">errata</button> sayfasına yazılır ve oyun kaldığı yerden devam eder.</span></p>
+        <div class="blok__notlar"><aside class="kenar-notu" id="not-errata" hidden><span class="kenar-notu__baslik">errata</span>Kural kitaplarına sonradan eklenen düzeltmeler listesi. Bu sitenin de bir errata sayfası var: <a href="katil.html#errata">Bölüm 4.3</a>.</aside></div>
+      </li>
+      <li class="blok">
+        <p class="kural"><span class="kural__no" aria-hidden="true">6</span><span><strong>Kaybeden toplar.</strong> Berabere biterse herkes toplar. Kazanan da toplar, sadece daha az konuşur.</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 1.5 Kurulum -->
+  <section class="bolum sayfa kurulum-ozet" aria-labelledby="kurulum-baslik">
+    <header class="bolum__bas">
+      <p class="bolum-no">§ 1.5 · Kurulum</p>
+      <h2 class="baslik-1" id="kurulum-baslik">Kulübe katılmak üç adım</h2>
+      <a class="capraz" href="katil.html">bkz. Bölüm 4: Katıl</a>
+    </header>
+    <div class="kurulum-ozet__ic">
+      <figure class="kurulum-ozet__cizim">
+        <img src="resimler/kurulum.svg" alt="Yukarıdan bakılan yeşil çuhalı bir oyun masası: ortada tavla tahtası, solda okey ıstakası, sağda iskambil destesi, önde iki zar ve skor kâğıdı. 1 numaralı işaret takvim yaprağını, 2 masadaki boş sandalyeyi, 3 zarları gösteriyor." width="800" height="560" loading="lazy">
+      </figure>
+      <ol class="adimlar" role="list">
+        <li class="adim"><span class="adim__no" aria-hidden="true">1</span><div><h3 class="baslik-3">Takvime bak</h3><p>Sıradaki masa ana sayfanın en üstünde yazar. Telefonuna eklemek tek dokunuş.</p></div></li>
+        <li class="adim"><span class="adim__no" aria-hidden="true">2</span><div><h3 class="baslik-3">Masaya gel</h3><p>Oyun bilmen gerekmiyor; kuralları masada anlatıyoruz. Katılım koşulları: <span class="bosluk" data-kulup-alan="uyelik">kulüp ekleyecek</span></p></div></li>
+        <li class="adim"><span class="adim__no" aria-hidden="true">3</span><div><h3 class="baslik-3">Bir oyun seç ya da zar at</h3><p>Karar veremeyen masalar için yukarıda iki zar duruyor.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <div class="sayfa">
+    <div class="alt__ust">
+      <p class="alt__soz">Oyun bitti mi? Kutuyu kapat, parçaları say.</p>
+      <div>
+        <p class="alt__baslik">İçindekiler</p>
+        <ul class="alt__liste" role="list">
+          <li><a href="index.html">1 · Masa</a></li>
+          <li><a href="dolap.html">2 · Dolap</a></li>
+          <li><a href="takvim.html">3 · Takvim</a></li>
+          <li><a href="katil.html">4 · Katıl</a></li>
+          <li><a href="katil.html#errata">Errata: bu sürümde bilinenler</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="alt__baslik">Künye</p>
+        <p class="alt__not">Bu site bir ders projesi prototipidir. Kulüp adı önerilen addır; etkinlik ve oyun kayıtları örnek veridir ve damgalıdır. Işık Üniversitesinin resmi sitesi değildir.</p>
+        <p class="alt__not">Görseller ve sesler yapay zekâ ile kod olarak üretildi. Kısayollar için <kbd>?</kbd></p>
+      </div>
+    </div>
+    <p class="alt__dev" aria-hidden="true">DÜŞEŞ</p>
+  </div>
+  <button class="kayip-parca" type="button" data-kayip-parca aria-label="Kayıp parça"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3.4" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5"/><path d="M9.4 9.6h5.2l-1 2.7c2 1.3 3.2 3.7 3.4 6.6H7c.2-2.9 1.4-5.3 3.4-6.6z" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5" stroke-linejoin="round"/><rect x="5.5" y="18.8" width="13" height="2.6" rx="1" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5"/></svg></button>
+</footer>
+</body>
+</html>

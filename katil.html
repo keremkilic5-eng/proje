@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katıl · Düşeş</title>
+<meta name="description" content="Düşeş kulübüne katılmak üç adım: takvime bak, masaya gel, bir oyun seç. Haber listesi formu ve bilinen eksikler.">
+<meta property="og:title" content="Katıl · Düşeş">
+<meta property="og:description" content="Oyun bilmen gerekmiyor; kuralları masada anlatıyoruz. Kurulum üç adım.">
+<meta property="og:url" content="https://keremkilic5-eng.github.io/proje/katil.html">
+<meta property="og:image" content="https://keremkilic5-eng.github.io/proje/resimler/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2EBDD">
+<link rel="icon" href="resimler/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="resimler/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/sistem.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+<script>/* Tarayıcı sayfa geçişini atlarsa konsola hata düşmesin */['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){if(v[k])v[k].catch(function(){});});});});</script>
+<script src="veri/kulup.js" defer></script>
+<script src="veri/oyunlar.js" defer></script>
+<script src="veri/etkinlikler.js" defer></script>
+<script src="js/cekirdek.js" defer></script>
+<script src="js/bilesenler.js" defer></script>
+<script src="js/katil.js" defer></script>
+</head>
+<body data-sayfa="katil">
+<a class="atla" href="#icerik">İçeriğe atla</a>
+
+<header class="ust">
+  <div class="ust__ic">
+    <a class="logo" href="index.html" aria-label="Düşeş, ana sayfa">
+      <img class="logo__zarlar" src="resimler/logo-zarlar.svg" alt="" width="48" height="28">
+      <span class="logo__ad" aria-hidden="true">DÜŞEŞ</span>
+      <span class="logo__surum" aria-hidden="true">Prototip</span>
+    </a>
+    <nav class="icindekiler" aria-label="İçindekiler">
+      <ol class="icindekiler__liste">
+        <li><a class="icindekiler__bag" href="index.html"><span class="icindekiler__no yuz" data-n="1" aria-hidden="true"><i></i></span>Masa</a></li>
+        <li><a class="icindekiler__bag" href="dolap.html"><span class="icindekiler__no yuz" data-n="2" aria-hidden="true"><i></i><i></i></span>Dolap</a></li>
+        <li><a class="icindekiler__bag" href="takvim.html"><span class="icindekiler__no yuz" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>Takvim</a></li>
+        <li><a class="icindekiler__bag" href="katil.html" aria-current="page"><span class="icindekiler__no yuz" data-n="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Katıl</a></li>
+      </ol>
+    </nav>
+    <div class="araclar">
+      <button class="arac" type="button" data-skor-ac aria-haspopup="dialog" aria-keyshortcuts="S"><span class="arac__etiket">Skor</span><span class="arac__sayi" data-skor-sayi>0/8</span><span class="gorunmez"> görev tamam, skor kâğıdını aç</span></button>
+      <button class="arac" type="button" data-ses aria-pressed="false" aria-keyshortcuts="M"><svg aria-hidden="true"><use href="#i-sessiz"></use></svg><span class="gorunmez">Ses</span></button>
+      <button class="arac arac--soru" type="button" data-yardim-ac aria-haspopup="dialog" aria-keyshortcuts="?"><span aria-hidden="true">?</span><span class="gorunmez">Yardım kartı ve kısayollar</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+  <header class="sayfa-basi sayfa">
+    <div class="sayfa-basi__metin">
+      <p class="bolum-no"><span class="yuz" data-n="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bölüm 4</p>
+      <h1 class="dev">Katıl</h1>
+      <p class="lede">Oyun bilmen gerekmiyor; kuralları masada anlatıyoruz. Kurulum üç adım, haber listesi tek form.</p>
+    </div>
+    <div class="kutu-icerigi" aria-labelledby="bolum-icerigi">
+      <p class="kutu-icerigi__baslik" id="bolum-icerigi">Bu bölümde</p>
+      <ul>
+        <li><a href="#kurulum">4.1 Kurulum</a></li>
+        <li><a href="#haber-listesi">4.2 Haber listesi</a></li>
+        <li><a href="#errata">4.3 Errata</a></li>
+        <li><a href="#iletisim">4.4 İletişim</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="katil-duzen sayfa">
+    <!-- 4.1 Kurulum -->
+    <section id="kurulum" aria-labelledby="kurulum-baslik">
+      <header class="bolum__bas">
+        <p class="bolum-no">§ 4.1 · Kurulum</p>
+        <h2 class="baslik-1" id="kurulum-baslik">Masaya oturmak üç adım</h2>
+      </header>
+      <div class="kurulum-adimlari">
+        <figure class="kurulum-cizimi">
+          <img src="resimler/kurulum.svg" alt="Yukarıdan bakılan yeşil çuhalı bir oyun masası: ortada tavla tahtası, solda okey ıstakası, sağda iskambil destesi, önde iki zar ve skor kâğıdı. 1 numaralı işaret takvim yaprağını, 2 masadaki boş sandalyeyi, 3 zarları gösteriyor." width="800" height="560" loading="lazy">
+        </figure>
+        <ol class="adimlar" role="list">
+          <li class="adim"><span class="adim__no" aria-hidden="true">1</span><div><h3 class="baslik-3">Takvime bak</h3><p>Sıradaki masa ana sayfanın en üstünde yazar. <a href="takvim.html">Takvim</a> sayfasından tek dokunuşla telefonuna ekleyebilirsin; hatırlatmayı telefon yapar.</p></div></li>
+          <li class="adim"><span class="adim__no" aria-hidden="true">2</span><div><h3 class="baslik-3">Masaya gel</h3><p>Tek başına gelmen sorun değil; boş sandalye her zaman var. Katılım koşulları: <span class="bosluk" data-kulup-alan="uyelik">kulüp ekleyecek</span></p></div></li>
+          <li class="adim"><span class="adim__no" aria-hidden="true">3</span><div><h3 class="baslik-3">Bir oyun seç ya da zar at</h3><p><a href="dolap.html">Dolaptan</a> bir kutu seç. Masa karar veremezse <a href="index.html#masa">iki zar</a> seçer.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4.2 Haber listesi -->
+    <section id="haber-listesi" aria-labelledby="form-baslik">
+      <header class="bolum__bas">
+        <p class="bolum-no">§ 4.2 · Haber listesi</p>
+        <h2 class="baslik-1" id="form-baslik">Adını deftere yaz</h2>
+        <span class="damga" title="Bu formdaki bilgiler hiçbir yere gönderilmez.">Prototip · gönderilmez</span>
+      </header>
+      <form class="form-kart" action="#" method="post" novalidate data-katil-form aria-describedby="form-aciklama">
+        <p id="form-aciklama">Yeni masa kurulunca haber verelim. Yıldızlı alanlar gerekli; gerisi bize hangi oyunları dolaba koyacağımızı söyler.</p>
+        <div class="hata-ozeti" tabindex="-1" data-hata-ozeti hidden></div>
+
+        <div class="form-ikili">
+          <div class="alan">
+            <label class="alan__etiket" for="ad">Adın *</label>
+            <input class="girdi" id="ad" name="ad" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="ad-hata">
+            <p class="alan__hata" id="ad-hata" hidden></p>
+          </div>
+          <div class="alan">
+            <label class="alan__etiket" for="eposta">E-posta *</label>
+            <input class="girdi" id="eposta" name="eposta" type="email" inputmode="email" autocomplete="email" required maxlength="120" spellcheck="false" aria-describedby="eposta-ipucu eposta-hata">
+            <p class="alan__ipucu" id="eposta-ipucu">Yalnızca masa duyuruları için. Ayda en çok iki e-posta.</p>
+            <p class="alan__ipucu" data-oneri hidden></p>
+            <p class="alan__hata" id="eposta-hata" hidden></p>
+          </div>
+        </div>
+
+        <div class="alan">
+          <label class="alan__etiket" for="bolum">Bölümün ya da sınıfın</label>
+          <input class="girdi" id="bolum" name="bolum" type="text" autocomplete="off" maxlength="60" placeholder="İsteğe bağlı">
+        </div>
+
+        <fieldset class="tas-grubu">
+          <legend class="tas-grubu__baslik">Hangi oyunlar seni masaya çeker?</legend>
+          <div class="taslar" data-tur-secimi></div>
+        </fieldset>
+
+        <div class="alan">
+          <label class="alan__etiket" for="not">Dolaba ne eklenmeli?</label>
+          <textarea class="girdi" id="not" name="not" rows="3" maxlength="300" placeholder="İsteğe bağlı: bir oyun adı, bir istek, bir itiraz" aria-describedby="not-sayac"></textarea>
+          <p class="sayac" id="not-sayac" data-sayac>0 / 300</p>
+        </div>
+
+        <div class="alan">
+          <label class="anahtar"><input type="checkbox" id="onay" name="onay" required aria-describedby="onay-hata"><span class="anahtar__ray"></span>Bilgilerimin yalnızca kulüp duyuruları için kullanılmasını kabul ediyorum. *</label>
+          <p class="alan__hata" id="onay-hata" hidden></p>
+          <details class="kvkk">
+            <summary>Bilgilerin ne olacak? (KVKK)</summary>
+            <p>Bu prototipte form hiçbir yere gönderilmez ve tarayıcıda saklanmaz. Kulüp gerçek listeyi bağladığında: bilgilerin yalnızca kulüp duyuruları için kullanılır, üçüncü kişilerle paylaşılmaz ve istediğin an listeden çıkabilirsin. Veri sorumlusu ve başvuru adresi: <span class="bosluk" data-kulup-alan="eposta">kulüp ekleyecek</span></p>
+          </details>
+        </div>
+
+        <div class="dugme-sirasi">
+          <button class="dugme dugme--ana dugme--buyuk" type="submit" data-gonder><span class="dugme__yazi">Deftere yaz</span></button>
+          <button class="dugme dugme--metin kucuk" type="button" data-hata-dene aria-pressed="false">Gönderim hatasını dene</button>
+        </div>
+        <div data-form-sonuc aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 4.3 Errata -->
+    <section id="errata" aria-labelledby="errata-baslik">
+      <header class="bolum__bas">
+        <p class="bolum-no">§ 4.3 · Errata</p>
+        <h2 class="baslik-1" id="errata-baslik">Bu sürümde bilinenler</h2>
+        <span class="damga damga--mavi">Sürüm 0.9</span>
+      </header>
+      <p class="lede">Her kural kitabının bir düzeltme sayfası olur. Bu sitenin eksikleri saklanmıyor, burada yazıyor.</p>
+      <div class="errata">
+        <details><summary>Kulüp adı henüz öneri</summary><div class="errata__icerik"><p>“Düşeş” tasarım sırasında önerilen addır. Kulüp başka bir ad seçerse tek bir veri dosyası değişir, site kendini günceller.</p></div></details>
+        <details><summary>Takvim ve dolap örnek veri</summary><div class="errata__icerik"><p>Etkinlikler ve oyunlar yapıyı göstermek için yazıldı; her biri “Örnek veri” damgası taşır. Gerçek tarih ve gerçek dolap listesi kulüpten gelecek.</p></div></details>
+        <details><summary>Form hiçbir yere gitmiyor</summary><div class="errata__icerik"><p>Haber listesi formu doğrulama, hata ve başarı durumlarını gösterir ama veriyi göndermez, saklamaz. Bunu sonuç kutusu da açıkça söyler.</p></div></details>
+        <details><summary>Yer ve yol tarifi eksik</summary><div class="errata__icerik"><p>Kulüp odasının yeri ve tarifi girilmedi. Boş alanlar kesik çizgili kutuyla gösterilir; uydurma adres yazılmaz.</p></div></details>
+        <details><summary>Ses ilk açılışta kapalı</summary><div class="errata__icerik"><p>Zar, kart ve kalem sesleri tarayıcıda üretilir. Kimseyi kütüphanede utandırmamak için kapalı başlar; <kbd>M</kbd> tuşu ya da üstteki hoparlör açar, tercih hatırlanır.</p></div></details>
+        <details><summary>Sallayarak atma her cihazda yok</summary><div class="errata__icerik"><p>Hareket sensörü yalnızca dokunmatik cihazlarda sunulur. iPhone izin ister; izin verilmezse düğme ve sürükleyerek atma aynen çalışır.</p></div></details>
+        <details><summary>Zar gerçekten adil mi?</summary><div class="errata__icerik"><p>Evet. Zarlar tarayıcının kriptografik rastgele sayı üreticisiyle atılır ve her yüzün olasılığı eşittir. Tek istisna, tavla çağrısını yazanlar: o zar hileli gelir ve skor kâğıdına da öyle yazılır.</p></div></details>
+      </div>
+    </section>
+
+    <!-- 4.4 İletişim -->
+    <section id="iletisim" class="iletisim" aria-labelledby="iletisim-baslik">
+      <header class="bolum__bas">
+        <p class="bolum-no">§ 4.4 · İletişim</p>
+        <h2 class="baslik-1" id="iletisim-baslik">Kulübe ulaş</h2>
+      </header>
+      <dl>
+        <dt>E-posta</dt><dd><span class="bosluk" data-kulup-alan="eposta">kulüp ekleyecek</span></dd>
+        <dt>Kulüp odası</dt><dd><span class="bosluk" data-kulup-alan="yer">kulüp ekleyecek</span></dd>
+        <dt>Buluşma ritmi</dt><dd><span class="bosluk" data-kulup-alan="ritim">kulüp ekleyecek</span></dd>
+        <dt>Sosyal medya</dt><dd><span class="bosluk">kulüp ekleyecek</span></dd>
+      </dl>
+      <p class="kucuk ikincil">Bu bilgiler bilerek boş: tasarım, kulüp gerçek bilgiyi verene kadar tahmin yürütmez.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="alt">
+  <div class="sayfa">
+    <div class="alt__ust">
+      <p class="alt__soz">Oyun bitti mi? Kutuyu kapat, parçaları say.</p>
+      <div>
+        <p class="alt__baslik">İçindekiler</p>
+        <ul class="alt__liste" role="list">
+          <li><a href="index.html">1 · Masa</a></li>
+          <li><a href="dolap.html">2 · Dolap</a></li>
+          <li><a href="takvim.html">3 · Takvim</a></li>
+          <li><a href="katil.html">4 · Katıl</a></li>
+          <li><a href="katil.html#errata">Errata: bu sürümde bilinenler</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="alt__baslik">Künye</p>
+        <p class="alt__not">Bu site bir ders projesi prototipidir. Kulüp adı önerilen addır; etkinlik ve oyun kayıtları örnek veridir ve damgalıdır. Işık Üniversitesinin resmi sitesi değildir.</p>
+        <p class="alt__not">Görseller ve sesler yapay zekâ ile kod olarak üretildi. Kısayollar için <kbd>?</kbd></p>
+      </div>
+    </div>
+    <p class="alt__dev" aria-hidden="true">DÜŞEŞ</p>
+  </div>
+  <button class="kayip-parca" type="button" data-kayip-parca aria-label="Kayıp parça"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3.4" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5"/><path d="M9.4 9.6h5.2l-1 2.7c2 1.3 3.2 3.7 3.4 6.6H7c.2-2.9 1.4-5.3 3.4-6.6z" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5" stroke-linejoin="round"/><rect x="5.5" y="18.8" width="13" height="2.6" rx="1" fill="#E7A51C" stroke="#F2EBDD" stroke-width="1.5"/></svg></button>
+</footer>
+</body>
+</html>

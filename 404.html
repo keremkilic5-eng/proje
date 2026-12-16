@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kayıp parça · Düşeş</title>
+<meta name="description" content="Aradığın sayfa bu kutuda yok. Düşeş ana sayfasına, dolaba ya da takvime dön.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2EBDD">
+<!-- GitHub Pages bu sayfayı her derinlikte gösterir; bu yüzden bütün yollar mutlak (/proje/...) -->
+<link rel="icon" href="/proje/resimler/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/proje/resimler/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="/proje/css/sistem.css">
+<link rel="stylesheet" href="/proje/css/sayfalar.css">
+<script>/* Tarayıcı sayfa geçişini atlarsa konsola hata düşmesin */['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){if(v[k])v[k].catch(function(){});});});});</script>
+<script src="/proje/veri/kulup.js" defer></script>
+<script src="/proje/veri/oyunlar.js" defer></script>
+<script src="/proje/veri/etkinlikler.js" defer></script>
+<script src="/proje/js/cekirdek.js" defer></script>
+<script src="/proje/js/bilesenler.js" defer></script>
+</head>
+<body data-sayfa="kayip">
+<a class="atla" href="#icerik">İçeriğe atla</a>
+
+<header class="ust">
+  <div class="ust__ic">
+    <a class="logo" href="/proje/" aria-label="Düşeş, ana sayfa">
+      <img class="logo__zarlar" src="/proje/resimler/logo-zarlar.svg" alt="" width="48" height="28">
+      <span class="logo__ad" aria-hidden="true">DÜŞEŞ</span>
+      <span class="logo__surum" aria-hidden="true">Prototip</span>
+    </a>
+    <nav class="icindekiler" aria-label="İçindekiler">
+      <ol class="icindekiler__liste">
+        <li><a class="icindekiler__bag" href="/proje/"><span class="icindekiler__no yuz" data-n="1" aria-hidden="true"><i></i></span>Masa</a></li>
+        <li><a class="icindekiler__bag" href="/proje/dolap.html"><span class="icindekiler__no yuz" data-n="2" aria-hidden="true"><i></i><i></i></span>Dolap</a></li>
+        <li><a class="icindekiler__bag" href="/proje/takvim.html"><span class="icindekiler__no yuz" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>Takvim</a></li>
+        <li><a class="icindekiler__bag" href="/proje/katil.html"><span class="icindekiler__no yuz" data-n="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Katıl</a></li>
+      </ol>
+    </nav>
+    <div class="araclar">
+      <button class="arac" type="button" data-skor-ac aria-haspopup="dialog" aria-keyshortcuts="S"><span class="arac__etiket">Skor</span><span class="arac__sayi" data-skor-sayi>0/8</span><span class="gorunmez"> görev tamam, skor kâğıdını aç</span></button>
+      <button class="arac" type="button" data-ses aria-pressed="false" aria-keyshortcuts="M"><svg aria-hidden="true"><use href="#i-sessiz"></use></svg><span class="gorunmez">Ses</span></button>
+      <button class="arac arac--soru" type="button" data-yardim-ac aria-haspopup="dialog" aria-keyshortcuts="?"><span aria-hidden="true">?</span><span class="gorunmez">Yardım kartı ve kısayollar</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" class="sayfa">
+  <section class="kayip" aria-labelledby="kayip-baslik">
+    <img class="kayip__cizim" src="/proje/resimler/maskot-saskin.svg" alt="Maskot Zarif, köşesi kırık zar, şaşkın şaşkın bakıyor; başının üstünde bir soru işareti var." width="360" height="360">
+    <div class="kayip__metin">
+      <p class="kayip__kod">Kayıp parça no. 404</p>
+      <h1 class="baslik-1" id="kayip-baslik">Bu parça kutuda yok.</h1>
+      <p class="lede">Aradığın sayfa ya taşındı ya hiç olmadı. Kutuyu ters çevirdik, halının altına baktık; çıkmadı.</p>
+      <div class="dugme-sirasi">
+        <a class="dugme dugme--ana" href="/proje/">Masaya dön</a>
+        <a class="dugme dugme--ince" href="/proje/dolap.html">Dolaba bak</a>
+        <a class="capraz" href="/proje/index.html?at=1#masa">Zar at, belki şansın döner</a>
+      </div>
+      <p class="kucuk ikincil">Bir bağlantı seni buraya yanlış getirdiyse kulübe haber ver: <a href="/proje/katil.html#iletisim">İletişim</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="sayfa">
+    <div class="alt__ust">
+      <p class="alt__soz">Oyun bitti mi? Kutuyu kapat, parçaları say.</p>
+      <div>
+        <p class="alt__baslik">İçindekiler</p>
+        <ul class="alt__liste" role="list">
+          <li><a href="/proje/">1 · Masa</a></li>
+          <li><a href="/proje/dolap.html">2 · Dolap</a></li>
+          <li><a href="/proje/takvim.html">3 · Takvim</a></li>
+          <li><a href="/proje/katil.html">4 · Katıl</a></li>
+          <li><a href="/proje/katil.html#errata">Errata: bu sürümde bilinenler</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="alt__baslik">Künye</p>
+        <p class="alt__not">Bu site bir ders projesi prototipidir. Kulüp adı önerilen addır; etkinlik ve oyun kayıtları örnek veridir ve damgalıdır. Işık Üniversitesinin resmi sitesi değildir.</p>
+        <p class="alt__not">Görseller ve sesler yapay zekâ ile kod olarak üretildi. Kısayollar için <kbd>?</kbd></p>
+      </div>
+    </div>
+    <p class="alt__dev" aria-hidden="true">DÜŞEŞ</p>
+  </div>
+</footer>
+</body>
+</html>
