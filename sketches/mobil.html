@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>390 px testi</title>
+<script>/* Tarayıcı sayfa geçişini atlarsa konsola hata düşmesin */['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){if(v[k])v[k].catch(function(){});});});});</script>
+<style>
+  body { margin: 0; padding: 12px; background: #333; display: flex; gap: 16px; align-items: flex-start; font: 13px system-ui; color: #eee; }
+  figure { margin: 0; display: grid; gap: 4px; }
+  iframe { width: 390px; height: 690px; border: 0; background: #fff; border-radius: 12px; }
+</style>
+</head>
+<body>
+<!-- Yalnızca geliştirme: sayfaları 390 px genişlikte yan yana gösterir. Yayına girmez. -->
+<!-- Başka sayfalar için: mobil.html?a=takvim.html&b=katil.html -->
+<figure><iframe id="a" title="Telefon görünümü a"></iframe><figcaption>a</figcaption></figure>
+<figure><iframe id="b" title="Telefon görünümü b"></iframe><figcaption>b</figcaption></figure>
+<script>
+  /* Kaynak ilk yüklemeden önce verilir: yüklü bir sayfanın yerine yenisini koymak sayfa geçişini yarıda keser. */
+  const p = new URLSearchParams(location.search);
+  const varsayilan = { a: 'index.html', b: 'dolap.html' };
+  ['a', 'b'].forEach((k) => {
+    const s = p.get(k);
+    document.getElementById(k).src = '../' + (s && /^[\w.?=&-]+$/.test(s) ? s : varsayilan[k]);
+  });
+</script>
+</body>
+</html>

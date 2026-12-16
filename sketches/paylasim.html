@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paylaşım görseli üretici</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Caveat:wght@600&display=swap">
+<style>body { margin: 0; padding: 16px; background: #444; color: #eee; font: 14px system-ui; } canvas { display: block; max-width: 100%; margin-bottom: 12px; background: #fff; }</style>
+</head>
+<body>
+<!-- Yalnızca geliştirme: resimler/paylasim.jpg (1200x630) ve resimler/apple-touch-icon.png (180x180) bu sayfada kodla çizildi. -->
+<canvas id="kart" width="1200" height="630"></canvas>
+<canvas id="ikon" width="180" height="180"></canvas>
+<p id="durum">Çiziliyor…</p>
+<script>
+(async function () {
+  const KAGIT = '#F2EBDD', KAGIT_ACIK = '#FAF6EE', MUREKKEP = '#1A1714', KIRMIZI = '#B3261E', CUHA = '#1E5440', CUHA_KOYU = '#163F30';
+  await Promise.all([
+    document.fonts.load('900 extra-condensed 100px Archivo'),
+    document.fonts.load('700 30px Archivo'),
+    document.fonts.load('500 30px Archivo'),
+    document.fonts.load('600 30px Caveat')
+  ]);
+  const resim = (src) => new Promise((ok, hata) => { const i = new Image(); i.onload = () => ok(i); i.onerror = hata; i.src = src; });
+  const maskot = await resim('../resimler/maskot.svg');
+  const favicon = await resim('../resimler/favicon.svg');
+
+  function yuvarlak(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+  function zar(c, x, y, s, aci, zemin, nokta) {
+    c.save(); c.translate(x + s / 2, y + s / 2); c.rotate(aci * Math.PI / 180);
+    c.fillStyle = 'rgba(0,0,0,.35)'; yuvarlak(c, -s / 2 + 8, -s / 2 + 12, s, s, s * .2); c.fill();
+    c.fillStyle = zemin; c.strokeStyle = MUREKKEP; c.lineWidth = 5; yuvarlak(c, -s / 2, -s / 2, s, s, s * .2); c.fill(); c.stroke();
+    c.fillStyle = nokta;
+    const d = s * .25, r = s * .09;
+    [[-d, -d], [-d, 0], [-d, d], [d, -d], [d, 0], [d, d]].forEach(([px, py]) => { c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); });
+    c.restore();
+  }
+
+  /* ---------- 1200 x 630 paylaşım kartı ---------- */
+  const k = document.getElementById('kart').getContext('2d');
+  k.fillStyle = KAGIT; k.fillRect(0, 0, 1200, 630);
+  // kareli kâğıt
+  k.strokeStyle = 'rgba(31,74,148,.08)'; k.lineWidth = 1;
+  for (let x = 0; x <= 1200; x += 30) { k.beginPath(); k.moveTo(x + .5, 0); k.lineTo(x + .5, 630); k.stroke(); }
+  for (let y = 0; y <= 630; y += 30) { k.beginPath(); k.moveTo(0, y + .5); k.lineTo(1200, y + .5); k.stroke(); }
+  // kenar çizgisi
+  k.strokeStyle = MUREKKEP; k.lineWidth = 6; k.strokeRect(24, 24, 1152, 582);
+
+  // sol: kimlik
+  k.fillStyle = MUREKKEP;
+  k.font = '700 26px Archivo'; k.letterSpacing = '4px';
+  k.fillText('IŞIK ÜNİVERSİTESİ OYUN KULÜBÜ', 72, 112);
+  k.letterSpacing = '0px';
+  // font atanınca fontStretch sıfırlanır; genişlik bu yüzden font satırının içinde ve sonra yeniden veriliyor
+  let boy = 270;
+  k.font = `900 extra-condensed ${boy}px Archivo`; k.fontStretch = 'extra-condensed';
+  const gen = k.measureText('DÜŞEŞ').width;
+  if (gen > 580) { boy = Math.floor(boy * 580 / gen); k.font = `900 extra-condensed ${boy}px Archivo`; k.fontStretch = 'extra-condensed'; }
+  k.fillText('DÜŞEŞ', 62, 360);
+  k.fontStretch = 'normal';
+  k.font = '500 38px Archivo';
+  k.fillText('Ne oynasak? Zarı at,', 72, 440);
+  k.fillText('oyunu masa seçsin.', 72, 488);
+  // damga
+  k.save(); k.translate(76, 572); k.rotate(-4 * Math.PI / 180);
+  k.strokeStyle = KIRMIZI; k.lineWidth = 4; yuvarlak(k, 0, -34, 262, 50, 6); k.stroke();
+  k.fillStyle = KIRMIZI; k.font = '800 26px Archivo'; k.letterSpacing = '3px'; k.fillText('KURAL KİTABI', 22, 0);
+  k.restore(); k.letterSpacing = '0px';
+
+  // sağ: çuha tepsi ve zarlar
+  const tx = 700, ty = 150, tw = 420, th = 400;
+  k.fillStyle = 'rgba(26,23,20,.25)'; yuvarlak(k, tx + 12, ty + 16, tw, th, 26); k.fill();
+  k.fillStyle = CUHA; yuvarlak(k, tx, ty, tw, th, 26); k.fill();
+  k.lineWidth = 14; k.strokeStyle = CUHA_KOYU; yuvarlak(k, tx + 7, ty + 7, tw - 14, th - 14, 20); k.stroke();
+  k.lineWidth = 2; k.strokeStyle = 'rgba(242,235,221,.35)'; k.setLineDash([3, 9]); yuvarlak(k, tx + 18, ty + 18, tw - 36, th - 36, 16); k.stroke(); k.setLineDash([]);
+  k.lineWidth = 6; k.strokeStyle = MUREKKEP; yuvarlak(k, tx, ty, tw, th, 26); k.stroke();
+  zar(k, 760, 300, 130, -14, KAGIT_ACIK, MUREKKEP);
+  zar(k, 930, 330, 130, 17, KIRMIZI, KAGIT_ACIK);
+  k.fillStyle = 'rgba(242,235,221,.75)'; k.font = '600 34px Caveat'; k.fillText('düşeş!', 740, 520);
+  // maskot tepsinin kenarına tünemiş
+  k.drawImage(maskot, 960, 40, 170, 170);
+
+  /* ---------- 180 x 180 Apple dokunma simgesi ---------- */
+  const i = document.getElementById('ikon').getContext('2d');
+  i.fillStyle = KAGIT; i.fillRect(0, 0, 180, 180);
+  i.drawImage(favicon, 22, 18, 140, 140);
+
+  /* ---------- Kaydet (yalnızca yerel sunucu) ---------- */
+  const kaydet = (canvas, tip, kalite, yol) => new Promise((ok) => canvas.toBlob(async (b) => {
+    const r = await fetch('/__kaydet?yol=' + yol, { method: 'POST', body: b });
+    ok(yol + ': ' + b.size + ' bayt, ' + (await r.text()));
+  }, tip, kalite));
+  const sonuc = [];
+  sonuc.push(await kaydet(document.getElementById('kart'), 'image/jpeg', 0.88, 'resimler/paylasim.jpg'));
+  sonuc.push(await kaydet(document.getElementById('ikon'), 'image/png', 1, 'resimler/apple-touch-icon.png'));
+  document.getElementById('durum').textContent = sonuc.join(' | ');
+})().catch((e) => { document.getElementById('durum').textContent = 'Hata: ' + e.message; });
+</script>
+</body>
+</html>
