@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta property="og:title" content="Oyun Gezegeni · Işık Üniversitesi oyun kulübü">
-  <meta property="og:description" content="Işık Üniversitesi oyun kulübü. Kaydır, gezegene in, Bug Avı'nı oyna.">
+  <meta property="og:description" content="Işık Üniversitesi oyun kulübü: turnuvalar, oyun geceleri ve böcek oyunları.">
   <meta property="og:url" content="https://keremkilic5-eng.github.io/proje/">
   <meta property="og:image" content="https://keremkilic5-eng.github.io/proje/resimler/paylasim.jpg">
   <meta property="og:image:width" content="1200">
@@ -12,7 +12,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oyun Gezegeni · Işık Üniversitesi oyun kulübü</title>
-  <meta name="description" content="Işık Üniversitesi oyun kulübü Oyun Gezegeni: turnuvalar, masa oyunu geceleri, game jam ve tarayıcıda oynanan Bug Avı.">
+  <meta name="description" content="Işık Üniversitesi oyun kulübü Oyun Gezegeni: turnuvalar, masa oyunu geceleri, game jam, etkinlik takvimi ve üç böcek oyunu.">
+  <link rel="canonical" href="https://keremkilic5-eng.github.io/proje/">
   <link rel="icon" type="image/png" href="resimler/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@
   <!-- Klavye kullananlar için içeriğe atlama bağlantısı -->
   <a class="atla" href="#kulup">İçeriğe geç</a>
 
-  <!-- Üstte sarı ilerleme çubuğu -->
+  <!-- Üstte sarı çizgi: sayfanın ne kadarı geçti -->
   <div class="ilerleme" aria-hidden="true"></div>
 
   <!-- Sabit üst şerit: kulüp adı ve menü -->
@@ -33,20 +34,15 @@
     <nav class="menu" id="menu" aria-label="Bölümler">
       <a href="#kulup">Kulüp</a>
       <a href="#geceler">Oyun geceleri</a>
-      <a href="#bug-avi">Bug Avı</a>
+      <a href="#takvim">Takvim</a>
+      <a href="#oyunlar">Oyunlar</a>
       <a href="#katil">Katıl</a>
     </nav>
   </header>
 
-  <!-- Köşe etiketleri: hangi bölümdesin, sayfanın yüzde kaçı geçti -->
-  <div class="hud" aria-hidden="true">
-    <span class="hud__bolum">01 Açılış</span>
-    <span class="hud__yuzde">%000</span>
-  </div>
-
   <main>
     <!-- 1. Açılış: kaydırdıkça oynayan film -->
-    <section class="acilis" id="acilis" aria-label="Açılış" data-hud="01 Açılış">
+    <section class="acilis" id="acilis" aria-label="Açılış">
       <div class="acilis__sahne">
         <img class="acilis__kapak" src="resimler/kapak.jpg" width="1344" height="756"
              alt="Oyun hamurundan küçük bir gezegende, sırtı bize dönük mavi gövdeli robot Tıkır; uzakta kraterlerin arasında iki eski oyun salonu makinesi, yerde dev zarlar ve piyonlar, gökte oyun kolu biçiminde bir uzay gemisi.">
@@ -55,35 +51,36 @@
         <canvas class="acilis__tuval" aria-hidden="true"></canvas>
         <div class="acilis__yazilar">
           <div class="acilis__yazi acilis__ilk">
-            <p class="etiket acilis__ust">Işık Üniversitesi oyun kulübü</p>
             <h1 class="acilis__ad">Oyun Gezegeni</h1>
+            <p class="acilis__kim">Işık Üniversitesi oyun kulübü</p>
           </div>
           <p class="acilis__yazi acilis__tanim">Turnuvalar, masa oyunu geceleri ve game jam: zarlar, oyun kolları ve kablolar aynı gezegende.</p>
-          <p class="acilis__yazi acilis__kaydir">Aşağı kaydır, gezegene in</p>
+          <p class="acilis__yazi acilis__son">Işıklar yandı, masada sana da yer var.</p>
         </div>
+        <!-- Filmi geçmek isteyene tek düğme; yalnızca kaydırmaya bağlı filmde görünür -->
+        <a class="secim acilis__gec" href="#kulup">Filmi geç</a>
       </div>
     </section>
 
-    <!-- 2. Kulüp: dev başlık, iki cümle, yanında Tıkır -->
-    <section class="bolum kulup" id="kulup" data-hud="02 Kulüp">
+    <!-- 2. Kulüp: dev başlık, tek cümle, yanında Tıkır -->
+    <section class="bolum kulup" id="kulup">
       <div class="kulup__metin">
         <h2 class="dev">Sıra sende.</h2>
-        <p class="giris">Masa oyunu seven de, kod yazan da, kupayı ilk kez kaldıracak olan da aynı masaya oturur. Yandaki küçük robot Tıkır; kulübün maskotu, sayfa boyunca seninle.</p>
+        <p class="giris">Masa oyunu seven de, kod yazan da, kupayı ilk kez kaldıracak olan da aynı masaya oturur. Tıkır da.</p>
       </div>
       <img class="kulup__tikir" src="resimler/maskot-kesik.webp" width="512" height="512" loading="lazy"
            alt="Tıkır: oyun hamurundan, kafası eski tüplü televizyon olan, mavi gövdeli, kırmızı kollu, göğsünde oyun kolu taşıyan küçük retro robot.">
     </section>
 
-    <!-- 3. Oyun geceleri: üç sahne -->
-    <section class="bolum geceler" id="geceler" data-hud="03 Oyun geceleri">
+    <!-- 3. Oyun geceleri: üç sahne; her gecenin kendi biçimi var (kare, daire, üçgen) -->
+    <section class="bolum geceler" id="geceler">
       <h2 class="dev geceler__baslik">Oyun geceleri</h2>
       <div class="geceler__sahneler">
         <article class="sahne">
           <img class="sahne__resim" src="resimler/kart-1.jpg" width="1024" height="1024" loading="lazy"
                alt="Tıkır, iki eski oyun salonu makinesinin arasında hamurdan altın renkli bir kupayı iki eliyle başının üstüne kaldırıyor; havada renkli konfetiler.">
           <div class="sahne__metin">
-            <span class="etiket">01 / 03</span>
-            <h3>Turnuva</h3>
+            <h3><span class="isaret isaret--turnuva" aria-hidden="true"></span>Turnuva</h3>
             <p>Son tura kadar kupayı kimin kaldıracağı belli olmaz.</p>
           </div>
         </article>
@@ -91,8 +88,7 @@
           <img class="sahne__resim" src="resimler/kart-2.jpg" width="1024" height="1024" loading="lazy"
                alt="Tıkır, alçak yuvarlak bir masada; önünde hamurdan büyük bir zar, kırmızı, sarı ve mavi piyonlar ve yüzü kapalı kartlar.">
           <div class="sahne__metin">
-            <span class="etiket">02 / 03</span>
-            <h3>Masa oyunu gecesi</h3>
+            <h3><span class="isaret isaret--masa" aria-hidden="true"></span>Masa oyunu gecesi</h3>
             <p>Zar masada, kartlar kapalı; sıra kimdeyse bütün gözler onda.</p>
           </div>
         </article>
@@ -100,45 +96,131 @@
           <img class="sahne__resim" src="resimler/kart-3.jpg" width="1024" height="1024" loading="lazy"
                alt="Tıkır, elindeki küçük tornavidayla hamurdan minik bir oyun salonu makinesini kuruyor; yerde kıvrık kablolar ve vidalar.">
           <div class="sahne__metin">
-            <span class="etiket">03 / 03</span>
-            <h3>Game jam</h3>
+            <h3><span class="isaret isaret--jam" aria-hidden="true"></span>Game jam</h3>
             <p>Sıfırdan bir oyun, tek oturuşta: fikir senden, vidalar Tıkır'dan.</p>
           </div>
         </article>
       </div>
-      <ol class="noktalar" aria-hidden="true"><li></li><li></li><li></li></ol>
+      <ol class="noktalar">
+        <li><button type="button" aria-label="Sahne 1: Turnuva"></button></li>
+        <li><button type="button" aria-label="Sahne 2: Masa oyunu gecesi"></button></li>
+        <li><button type="button" aria-label="Sahne 3: Game jam"></button></li>
+      </ol>
     </section>
 
-    <!-- 4. Bug Avı: gece görselinin önünde oyun ekranı -->
-    <section class="bolum bugavi" id="bug-avi" data-hud="04 Bug Avı">
-      <img class="bugavi__fon" src="resimler/kapak-gece.jpg" width="1344" height="756" loading="lazy"
-           alt="Aynı hamur gezegeni gece: gökyüzü yıldızlarla dolu, oyun makinelerinin ekranları kırmızı ve mavi ışık saçıyor.">
-      <div class="bugavi__metin">
-        <h2 class="dev">Bug Avı</h2>
-        <p class="giris">1947'de Harvard Mark II'nin bir rölesinde gerçek bir güve bulundu ve bilgisayar tarihine ilk gerçek bug olarak geçti. Senin işin daha kolay: 30 saniyede yakalayabildiğin kadar böcek yakala.</p>
+    <!-- 4. Takvim: ay görünümü, biçimlerle süzgeç, buluşma listesi -->
+    <section class="bolum takvim" id="takvim" aria-labelledby="takvim-baslik">
+      <div class="takvim__bas">
+        <h2 class="orta-baslik" id="takvim-baslik">Takvim</h2>
+        <p class="takvim__not">Program kesinleşmedi: tarih ve saatler değişebilir, yerler ayrıca duyurulur.</p>
       </div>
-      <div class="ekran">
-        <div class="ekran__ust">
-          <span>SÜRE <b class="oyun-sure">30</b></span>
-          <span>PUAN <b class="oyun-puan">0</b></span>
-          <span>EN İYİ <b class="oyun-eniyi">0</b></span>
-        </div>
-        <div class="ekran__alan">
-          <button class="bocek" type="button" hidden>
-            <img src="resimler/bocek-kesik.webp" width="320" height="320" loading="lazy" alt="Kırmızı kabuklu, sarı benekli hamur böcek: yakala">
-          </button>
-          <div class="ekran__perde">
-            <p class="ekran__yazi" aria-live="polite">Böceğe tıkla ya da dokun; her yakalayış 1 puan.</p>
-            <button class="dugme oyun-basla" type="button">Başla</button>
+      <div class="takvim__duzen">
+        <div class="takvim__ay">
+          <div class="takvim__ust">
+            <button class="ok-dugme ok-dugme--geri" type="button" data-ay="-1" aria-label="Önceki ay"></button>
+            <h3 class="takvim__ay-adi" aria-live="polite">Takvim</h3>
+            <button class="ok-dugme" type="button" data-ay="1" aria-label="Sonraki ay"></button>
           </div>
+          <div class="suzgec" role="group" aria-label="Türe göre süz">
+            <button class="secim" type="button" data-tur="turnuva" aria-pressed="false"><span class="isaret isaret--turnuva" aria-hidden="true"></span>Turnuva</button>
+            <button class="secim" type="button" data-tur="masa" aria-pressed="false"><span class="isaret isaret--masa" aria-hidden="true"></span>Masa oyunu</button>
+            <button class="secim" type="button" data-tur="jam" aria-pressed="false"><span class="isaret isaret--jam" aria-hidden="true"></span>Game jam</button>
+          </div>
+          <table class="takvim__tablo">
+            <caption class="gizli">Ayın günleri; buluşma olan günler düğmedir</caption>
+            <thead>
+              <tr><th scope="col"><abbr title="Pazartesi">Pzt</abbr></th><th scope="col"><abbr title="Salı">Sal</abbr></th><th scope="col"><abbr title="Çarşamba">Çar</abbr></th><th scope="col"><abbr title="Perşembe">Per</abbr></th><th scope="col"><abbr title="Cuma">Cum</abbr></th><th scope="col"><abbr title="Cumartesi">Cmt</abbr></th><th scope="col"><abbr title="Pazar">Paz</abbr></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="takvim__liste">
+          <ol class="etkinlikler"></ol>
+          <p class="takvim__bos" hidden></p>
+          <p class="gizli" role="status" id="takvim-durum"></p>
         </div>
       </div>
     </section>
 
-    <!-- 5. Katıl: düşen KATIL harfleri -->
-    <section class="bolum katil" id="katil" data-hud="05 Katıl">
-      <h2 class="gizli">Katıl</h2>
-      <div class="dunya" aria-label="KATIL harfleri ve Tıkır">
+    <!-- 5. Oyun salonu: üç makine yan yana; sıradaki makinenin kenarı görünür -->
+    <section class="bolum salon" id="oyunlar" aria-labelledby="salon-baslik">
+      <img class="salon__fon" src="resimler/kapak-gece.jpg" width="1344" height="756" loading="lazy"
+           alt="Aynı hamur gezegeni gece: gökyüzü yıldızlarla dolu, oyun makinelerinin ekranları kırmızı ve mavi ışık saçıyor.">
+      <div class="salon__yan">
+        <h2 class="orta-baslik" id="salon-baslik">Oyun salonu</h2>
+        <div class="salon__sekmeler" role="tablist" aria-label="Oyunlar">
+          <button class="sekme" type="button" role="tab" id="sekme-1" aria-controls="makine-1" aria-selected="true">Bug Avı</button>
+          <button class="sekme" type="button" role="tab" id="sekme-2" aria-controls="makine-2" aria-selected="false" tabindex="-1">Böcek İstilası</button>
+          <button class="sekme" type="button" role="tab" id="sekme-3" aria-controls="makine-3" aria-selected="false" tabindex="-1">Ateşböceği</button>
+        </div>
+        <p class="salon__not">1947'de Harvard Mark II'nin bir rölesinde gerçek bir güve bulundu ve bilgisayar tarihine ilk gerçek bug olarak geçti.</p>
+        <button class="secim ses" type="button" aria-pressed="false">Ses</button>
+      </div>
+
+      <div class="salon__ray">
+        <!-- Makine 1: Bug Avı (Hafta 7 "Böceği yakala") -->
+        <article class="makine" id="makine-1" role="tabpanel" aria-labelledby="sekme-1" data-oyun="bugAvi">
+          <div class="ekran">
+            <div class="ekran__ust">
+              <span>Süre <b class="oyun-sure">30</b></span>
+              <span>Puan <b class="oyun-puan">0</b></span>
+              <span>En iyi <b class="oyun-eniyi">0</b></span>
+            </div>
+            <div class="ekran__alan">
+              <button class="bocek" type="button" hidden>
+                <img src="resimler/bocek-kesik.webp" width="320" height="320" loading="lazy" alt="Kırmızı kabuklu, sarı benekli hamur böcek: yakala">
+              </button>
+              <div class="ekran__perde">
+                <p class="ekran__yazi" aria-live="polite"></p>
+                <button class="dugme oyun-basla" type="button">Başla</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Makine 2: Böcek İstilası, uğur böceği alttan ateş eder -->
+        <article class="makine" id="makine-2" role="tabpanel" aria-labelledby="sekme-2" data-oyun="istila">
+          <div class="ekran">
+            <div class="ekran__ust">
+              <span>Puan <b data-g="puan">0</b></span>
+              <span>Can <b data-g="can">3</b></span>
+              <span>Dalga <b data-g="dalga">1</b></span>
+              <span>En iyi <b data-g="eniyi">0</b></span>
+            </div>
+            <div class="ekran__alan ekran__alan--tuval" tabindex="-1" aria-label="Böcek İstilası oyun alanı. Sol ve sağ oklarla uğur böceğini sür, ateş kendiliğinden; P ile duraklat.">
+              <canvas class="oyun-tuval" aria-hidden="true"></canvas>
+              <div class="ekran__perde">
+                <p class="ekran__yazi" aria-live="polite"></p>
+                <button class="dugme oyun-basla" type="button">Başla</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Makine 3: Ateşböceği, kanat çırparak kabloların arasından geçer -->
+        <article class="makine" id="makine-3" role="tabpanel" aria-labelledby="sekme-3" data-oyun="ates">
+          <div class="ekran">
+            <div class="ekran__ust">
+              <span>Puan <b data-g="puan">0</b></span>
+              <span>En iyi <b data-g="eniyi">0</b></span>
+            </div>
+            <div class="ekran__alan ekran__alan--tuval" tabindex="-1" aria-label="Ateşböceği oyun alanı. Boşluk ya da yukarı okla kanat çırp, P ile duraklat.">
+              <canvas class="oyun-tuval" aria-hidden="true"></canvas>
+              <div class="ekran__perde">
+                <p class="ekran__yazi" aria-live="polite"></p>
+                <button class="dugme oyun-basla" type="button">Başla</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Katıl: düşen KATIL harfleri ve sıradaki buluşma -->
+    <section class="bolum katil" id="katil" aria-labelledby="katil-baslik">
+      <h2 class="gizli" id="katil-baslik">Katıl</h2>
+      <div class="dunya" role="group" aria-label="KATIL harfleri ve Tıkır">
+        <p class="katil__ipucu" id="katil-ipucu" hidden>Ok tuşlarıyla Tıkır'ı sür, yukarı okla zıplat.</p>
         <span class="harf harf--kirmizi" aria-hidden="true">K</span>
         <span class="harf harf--sari" aria-hidden="true">A</span>
         <span class="harf harf--mavi" aria-hidden="true">T</span>
@@ -146,21 +228,26 @@
         <span class="harf harf--sari" aria-hidden="true">L</span>
         <img class="dunya__tikir" src="resimler/maskot-kesik.webp" width="512" height="512" loading="lazy" alt="">
       </div>
-      <p class="giris katil__yazi">Harfleri tut, fırlat, dağıt; sonra bir oyun da sen getir.</p>
-      <p class="etiket katil__ipucu" id="katil-ipucu" hidden>Harfleri tut ve fırlat. Klavyede alana tıkla, ok tuşlarıyla Tıkır'ı sür.</p>
+      <div class="katil__alt">
+        <p class="giris katil__yazi">Bir oyun da sen getir.</p>
+        <div class="katil__sirada" hidden>
+          <p class="katil__ad"></p>
+          <p class="katil__zaman"></p>
+          <button class="dugme katil__ekle" type="button">Takvimime ekle</button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- 6. Alt bilgi -->
-  <footer class="alt" data-hud="06 Son">
+  <!-- 7. Alt bilgi -->
+  <footer class="alt">
     <p class="alt__ad">Oyun Gezegeni</p>
     <p>Işık Üniversitesi oyun kulübü</p>
-    <p>Bu sitedeki görseller yapay zekâ ile üretildi.</p>
-    <a class="alt__yukari" href="#acilis">Başa dön</a>
+    <p class="alt__not">Bu sitedeki görseller yapay zekâ ile üretildi.</p>
   </footer>
 
-  <!-- Köşedeki Tıkır ve üç tıklama mesajı -->
-  <button class="tikir" type="button" aria-label="Tıkır">
+  <!-- Köşedeki Tıkır ve üç tıklama mesajı; filmde gizli başlar, büyük Tıkır sahneden çıkınca belirir -->
+  <button class="tikir cekil" type="button" aria-label="Tıkır">
     <img src="resimler/maskot-kesik.webp" width="512" height="512" alt="">
   </button>
   <p class="tikir__mesaj" role="status"></p>

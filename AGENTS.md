@@ -45,7 +45,7 @@ Bütün renkler CSS değişkeni olarak `:root` içinde tanımlanır; kodda başk
 3. **Matter.js**: "Katıl" bölümünde KATIL harflerini sürüklenip fırlatılabilen cisimlere çevirir.
    `https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js`
 
-Bug Avı oyunu düz JavaScript'tir. Bunların dışında kütüphane, framework, React, Vite, npm, derleme adımı, three.js kullanılmaz. Dosyalar yalnızca `index.html`, `style.css`, `script.js`, `404.html` ve klasörlerdir.
+Oyun salonundaki üç oyun (Bug Avı, Böcek İstilası, Ateşböceği) düz JavaScript'tir; Böcek İstilası ve Ateşböceği tarayıcının kendi canvas'ına çizilir, sesler Web Audio ile sentezlenir (ses dosyası yok). Bunların dışında kütüphane, framework, React, Vite, npm, derleme adımı, three.js kullanılmaz. Dosyalar yalnızca `index.html`, `style.css`, `script.js`, `404.html` ve klasörlerdir.
 
 ## Dosya ve yol kuralları (Hafta 9)
 
@@ -60,7 +60,7 @@ Bug Avı oyunu düz JavaScript'tir. Bunların dışında kütüphane, framework,
 - Hazır/stok fotoğraf, logo, gerçek insan yüzü yok. Görseller yalnızca `resimler/` ve `videolar/` klasöründen.
 - Görsel içine yazı yazdırılmaz; bütün yazılar HTML'dedir.
 - Yapay zekâ sitesi görünümü yok: mor-mavi geçişli arka planlar, geçişli (gradient) yazılar, buzlu cam kartlar, her yerde yuvarlak köşeli gölgeli kartlar, ikonlu üçlü "özellik" kartları, "Hoş geldiniz", "Keşfedin", "Maceraya hazır mısın?", "eşsiz deneyim", "bir sonraki seviyeye taşı" gibi kalıp cümleler kullanılmaz.
-- Kullanıcının söylemediği etkinlik, tarih, kişi, sayı, ödül uydurulmaz.
+- Kullanıcının söylemediği etkinlik, tarih, kişi, sayı, ödül uydurulmaz. Tek istisna: Takvim bölümündeki planlanan program kullanıcının açık onayıyla (17 Aralık 2026) yazıldı ve sayfada "Kesinleşmedi" diye işaretlidir. Bu listeye yeni etkinlik eklenmez; gerçek program gelince liste onunla değiştirilir.
 - Telefon numarası, ev adresi, öğrenci numarası, doğum tarihi yazılmaz.
 - Kullanıcı açıkça istemedikçe kaydırmalı video bölümünün çalışma biçimi değiştirilmez.
 

@@ -18,21 +18,27 @@ Gece, sıcak, oyuncu, el yapımı. Karanlık bir sinema salonunda oyuncak bir ev
 
 **Bug Avı:** Oyun hamurundan bir böcek 30 saniye boyunca ekranda rastgele yerlere atlar; ziyaretçi tıkladıkça puan toplar, süre bitince puanı ve en iyi puanı görür. Bilgisayar tarihindeki ilk "bug"ın gerçek bir güve olmasına (1947, Harvard Mark II) selam verir.
 
+**Oyun salonu:** Bug Avı'ndan sağa kaydırınca iki böcek oyunu daha gelir:
+- **Böcek İstilası:** Uğur böceği alttan kendiliğinden ateş eder; arı, böcek, sinek ve karınca sürüsü yana kayıp aşağı iner. Telefonda uğur böceği başparmakla tutulup kaydırılır, bilgisayarda fareyi kendiliğinden izler. Tepeden arada bir 1947'nin güvesi geçer.
+- **Ateşböceği:** Ateşböceği kanat çırparak sarkan kabloların ve zar kulelerinin arasından geçer.
+
 ## Bölümler
 
-1. **Açılış (film):** Tam ekran, kaydırdıkça ileri-geri oynayan açılış videosu. Üzerinde sırayla üç kısa yazı belirir: kulübün adı, tek cümlelik tanım, aşağı kaydırma çağrısı.
+1. **Açılış (film):** Tam ekran, kaydırdıkça ileri-geri oynayan açılış videosu. Üzerinde sırayla üç kısa yazı belirip kaybolur: kulübün adı, tanıtım cümlesi ve sona doğru kısa bir kapanış cümlesi. Altta "Filmi geç" düğmesi.
 2. **Kulüp:** Çok büyük bir başlık, en fazla iki cümle, yanında Tıkır.
-3. **Oyun geceleri:** Ekrana sabitlenen bölümde üç sahne sırayla değişir (kart-1, kart-2, kart-3). Her sahnede büyük görsel, kısa başlık, tek cümle.
-4. **Bug Avı:** Gece görselinin önünde oyun alanı.
-5. **Katıl:** KATIL harfleri hamur gibi düşer, sürüklenip fırlatılabilir; altında iletişim bağlantıları.
-6. **Alt bilgi:** Kulübün adı, Işık Üniversitesi ve "Bu sitedeki görseller yapay zekâ ile üretildi." notu.
+3. **Oyun geceleri:** Ekrana sabitlenen bölümde üç sahne sırayla değişir (kart-1, kart-2, kart-3). Her sahnede büyük görsel, kısa başlık, tek cümle. Yandaki noktalar tıklanınca o sahneye gidilir.
+4. **Takvim:** Ay görünümü; türlerin biçimleri (turnuva kare, masa oyunu daire, game jam üçgen) hem lejant hem süzgeç; bir güne basınca o günün buluşması listede vurgulanır; "Takvimime ekle" (.ics dosyası). Program kullanıcının onayıyla planlandı; sayfada "Program kesinleşmedi" notuyla işaretli, yerlerin ayrıca duyurulacağı yazılı.
+5. **Oyun salonu:** Gece görselinin önünde, yatay kaydırılan üç oyun makinesi: Bug Avı, Böcek İstilası, Ateşböceği. Sıradaki makinenin kenarı görünür.
+6. **Katıl:** KATIL harfleri hamur gibi düşer, sürüklenip fırlatılabilir; altında sıradaki buluşma ("kesinleşmedi" sözüyle) ve "Takvimime ekle". İletişim bağlantıları bilgi gelince eklenecek.
+7. **Alt bilgi:** Kulübün adı, Işık Üniversitesi ve "Bu sitedeki görseller yapay zekâ ile üretildi." notu.
 
 ## Diğer etkileşimler
 
-- Üstte 4 px sarı ilerleme çubuğu; sağ altta küçük Tıkır kaydırdıkça hafifçe sallanır, sayfanın sonunda bir kez zıplar.
-- Tıkır'a üç kez tıklanınca bir tur döner ve kısa bir mesaj üç saniye görünür.
+- Üstte 4 px sarı ilerleme çubuğu; sağ altta küçük Tıkır kaydırdıkça hafifçe sallanır, sayfanın sonunda bir kez zıplar. Filmde ve kulüp bölümünde büyük Tıkır sahnede olduğu için, takvim ve oyun salonunda da düğmeleri örtmesin diye aşağı çekilir.
+- Tıkır her tıklamaya küçük bir tepki verir ("Tık.", "Tık tık."); üçüncü tıklamada bir tur döner ve kısa bir mesaj üç saniye görünür.
 - Site tarzında, Tıkır'lı bir 404 sayfası.
-- Sabit, sade menü: Kulüp, Oyun geceleri, Bug Avı, Katıl. Menüden bölümlere yumuşak geçiş.
+- Sabit, sade menü: Kulüp, Oyun geceleri, Takvim, Oyunlar, Katıl. Menüden bölümlere yumuşak geçiş; ekrandaki bölümün bağlantısının altında sarı çizgi.
+- Oyunlarda varsayılanı kapalı bir ses düğmesi; oyunlar ekrandan çıkınca, başka oyuna ya da sekmeye geçince duraklar.
 
 ## Görsel dil
 
@@ -43,7 +49,7 @@ Gece, sıcak, oyuncu, el yapımı. Karanlık bir sinema salonunda oyuncak bir ev
 
 ## Üretilecek görseller
 
-Görseller Google Flow'da (Image modu) üretilir; promptlar `GORSEL-PROMPTLARI.md` içinde. Hepsi `resimler/` ve `videolar/` klasörlerine şu adlarla kaydedilir:
+Görseller Google Flow'da (Image modu) üretilir; promptlar `PROMPTLAR.md` içinde. Hepsi `resimler/` ve `videolar/` klasörlerine şu adlarla kaydedilir:
 
 | Dosya | Oran | Sitedeki işlevi ve yeri |
 |---|---|---|
@@ -53,16 +59,23 @@ Görseller Google Flow'da (Image modu) üretilir; promptlar `GORSEL-PROMPTLARI.m
 | `resimler/kart-1` | 1:1 | Oyun geceleri, sahne 1: turnuva |
 | `resimler/kart-2` | 1:1 | Oyun geceleri, sahne 2: masa oyunu gecesi |
 | `resimler/kart-3` | 1:1 | Oyun geceleri, sahne 3: game jam |
-| `resimler/bocek` | 1:1 | Bug Avı'ndaki böcek |
+| `resimler/bocek` | 1:1 | Bug Avı'ndaki böcek; Böcek İstilası'nda ikinci sıra |
+| `resimler/ugur.webp` | şeffaf | Böcek İstilası: oyuncunun uğur böceği |
+| `resimler/ari.webp`, `sinek.webp`, `karinca.webp` | şeffaf | Böcek İstilası: sürüdeki böcekler |
+| `resimler/guve.webp` | şeffaf | Böcek İstilası: tepeden geçen 1947 güvesi |
+| `resimler/atesbocegi.webp` | şeffaf | Ateşböceği oyunu |
 | `videolar/video.mp4` | 16:9, 8 sn | Kaydırmalı açılış videosu |
 
 Uzantılar indirildiği gibi kalır; ajan önce klasörü listeleyip gerçek adları kullanır.
+
+Oyun karakterleri Flow'da düz krom yeşili zemin üzerinde üretildi; zemin tarayıcıda kesildi, her biri 192 px'lik şeffaf WebP oldu. Asılları `yedek/` klasöründe.
 
 ## Teknolojiler
 
 - **GSAP + ScrollTrigger:** Açılış videosunu kaydırmaya bağlar, bölümleri belirtir, Oyun geceleri sahnelerini sabitler.
 - **Lenis:** Kaydırmayı yumuşatır, böylece video ve sahneler film gibi akar.
 - **Matter.js:** KATIL harflerine fizik verir; ziyaretçi harfleri tutup fırlatabilir.
+- **Tarayıcının kendi araçları (kütüphane değil):** Böcek İstilası ve Ateşböceği canvas'a çizilir; oyun sesleri Web Audio ile sentezlenir, ses dosyası yok.
 
 ---
 
@@ -117,6 +130,25 @@ Her adım tek bir iş yapar. İlk üç adım bitince site en küçük çalışan
   - Tıkır'a (köşedeki ya da Kulüp bölümündeki) üç kez tıklanınca bir tur döner, kısa bir mesaj belirir ve üç saniye sonra kaybolur. Mesaj metnini bana sor. Hareket azaltmada dönme yok, yalnızca mesaj.
   - Klasörün köküne `404.html`: site tarzında, Tıkır'lı, "Aradığınız sayfa burada değil." cümlesi ve ana sayfaya bağlantı. Yollar tam site adresiyle yazılır (adresi bana sor).
 
+- [x] **Adım 6: Oyun salonu, takvim ve kullanılabilirlik (17 Aralık; kullanıcının isteği ve `ELESTIRI.md`)**
+  - Not: Site artık üç oyunlu bir oyun salonu ve süzülebilen bir takvim içeriyor, Katıl bölümü sıradaki buluşmaya bağlanıyor. Masaüstünde (1536×730) ve 390 px görünümde tarayıcıda denendi, konsolda hata yok. Gerçek telefonda başparmakla sürme denenmedi.
+  - Bug Avı bölümü "Oyun salonu" oldu: üç makine yatay kaydırılır (sekmeler, oklar, parmakla kaydırma, ok tuşları). Ayrılınan oyun duraklar.
+  - Böcek İstilası (canvas): uğur böceği bilgisayarda fareyi kendiliğinden izler, telefonda başparmakla tutulup kaydırılır, klavyede sol ve sağ ok; ateş kendiliğinden. Dört sıra böcek, zar kalkanlar, güve bonusu, üç can, dalgalar, en iyi puan.
+  - Ateşböceği (canvas): dokun, tıkla ya da boşluk; kablolar ve zar kuleleri arasından geçiş, en iyi puan.
+  - Takvim: ay görünümü, tür süzgeci, gün seçimi, sıradaki buluşma ve kalan süre, .ics dosyası. Program kullanıcının onayıyla planlandı ve "Kesinleşmedi" diye işaretli.
+  - `ELESTIRI.md` iyileştirmeleri: "Filmi geç" ve film çizgisi, tıklanan sahne noktaları, menüde etkin bölüm, Tıkır'ın her tıklamaya tepkisi, telefon menüsünde odak yönetimi, oyunlarda duraklatma, varsayılanı kapalı ses.
+  - Hareket azaltmada Böcek İstilası'nın sürüsü adım adım ilerler, parçacık ve sarsıntı yok. Ateşböceği'nde yıldızlar ve ışık durur; oyunun sürekli kaydığı başlamadan söylenir.
+
+- [x] **Adım 7: Sanat yönetimi ve sadeleştirme (17 Aralık; kullanıcının "art director" promptu)**
+  - Not: Arayüz katmanındaki bilgi taşımayan bütün yazılar ve süsler kaldırıldı; anlam kırmızı-sarı-mavi ve kare-daire-üçgen sistemine taşındı. Masaüstünde (1536×730), 900 px ve 390 px'te tarayıcıda denendi: yatay taşma yok, dokunma alanları en az 44 px, konsolda hata yok.
+  - Yön: Bauhaus oyuncak kutusu. Üç ana renk, üç ana biçim, her birinin tek görevi: kırmızı eylem, sarı "şimdi, burada", mavi üçlünün işaret rengi; turnuva kırmızı kare, masa oyunu mavi daire, game jam sarı üçgen. Yeni bölüm ya da özellik eklenmez.
+  - Kaldırılanlar: köşe etiketleri (bölüm adı ve yüzde), açılıştaki üst etiket, "Aşağı kaydır" yazısı, "Kaydır" ve film çizgisi, sahne sayaçları, takvimdeki sıradaki buluşma şeridi ve kalan süre, satırlardaki "Kesinleşmedi" rozetleri, liste başlığı, "Bütün ayı göster", "Hepsi" düğmesi, oyun salonu açıklaması, sekme numaraları ve sekmelerdeki en iyi puan, iki oyunun açıklama paragrafı, oklar ve "1 / 3" sayacı, oyunlardaki kullanım talimatları, Katıl'daki "Takvimde gör", alt bilgideki "Başa dön", 404'teki "Hata 404", başlıklardaki harf çözülmesi, ekran tarama çizgileri, büyük harfli etiketler.
+  - Yazı: dört boy; sözcükler Bricolage Grotesque, sayılar ve veriler Space Mono. Tek üzerine gelme dili (krem), tek odak (3 px sarı), tek seçili hâli (sarı).
+  - Yazısız anlaşılsın diye: sıradaki makinenin kenarı görünür ve tıklanınca o makineye geçilir; Ateşböceği ilk dokunuşa kadar yerinde süzülür; Katıl'daki klavye ipucu yalnızca alan klavyeyle odaklanınca görünür.
+
+- [x] **Adım 8: Son kontrol ve yayın (17 Aralık; Hafta 10, 11 ve 12 ile karşılaştırma)**
+  - Not: Filmin üzerine Hafta 10'un istediği üçüncü yazı geri geldi ve sabitlenen her sahne bir ekranlık kaydırma sürüyor. Dizüstü genişliğinde sekmelerin yanlış oyunu açması ve "Başla"ya klavyeyle basınca başka oyuna atlaması düzeltildi; hareket azaltma da tarayıcıda denendi.
+
 ---
 
 ## Yayına hazırlık (Hafta 11)
@@ -138,7 +170,7 @@ Yapım planı bittikten sonra, sırayla:
 - [x] Yazılar arka planın üstünde rahat okunuyor.
 - [x] Pencere telefon genişliğine daraltılarak denendi.
 - [x] Bütün düğmeler ve bağlantılar çalışıyor.
-- [ ] Animasyonlar yormuyor; hareket azaltmada duruyorlar.
+- [x] Animasyonlar yormuyor; hareket azaltmada duruyorlar.
 - [ ] Görseller ve video gereğinden büyük değil; Lighthouse ile kontrol edildi.
 - [ ] GSAP, Lenis ve Matter.js'in sitede ne yaptığını birer cümleyle söyleyebiliyorum.
 - [ ] Bir arkadaşım siteyi kullandı ve geri bildirim verdi.
@@ -155,3 +187,5 @@ Ajan, yayından sonra deponun köküne `README.md` yazar; bilmediği her şeyi b
 - Tıkır'ın kısa bir videosu (Flow, Video > Frames, maskot görseliyle) ve Kulüp bölümünde kullanılması.
 - Açılış videosunu kare dizisine çevirip canvas'ta oynatmak (Hafta 10 hızlı bitirenler 4). Yapıldı, Adım 2'deki nota bak.
 - Turnuva sonuçları için ikinci sayfa ve sayfalar arası view transition (Hafta 11).
+- Gerçek program, yerler ve iletişim bağlantıları gelince takvimin ve Katıl bölümünün güncellenmesi.
+- Oyunların gerçek telefonda bir arkadaşla denenmesi (başparmakla sürme, oyun zorluğu).
