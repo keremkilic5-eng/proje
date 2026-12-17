@@ -8,31 +8,33 @@
 
 Işık Üniversitesi oyun kulübünün tek sayfalık sitesi, oyun hamurundan yapılmış küçük bir retro uzay evreninde açılan kısa bir film gibi başlar. Ziyaretçi kaydırdıkça gezegende akşam geceye döner, oyun makinelerinin ışıkları yanar. Film bitince site aynı gezegenin üstünde oynanan bir oyun tahtasına dönüşür: her bölüm tahtada bir duraktır, kaydırdıkça maskot Tıkır hamur taşlarından yolda duraktan durağa yürür. Ziyaretçi sırayla kulübü (Sıra sende), üç oyun gecesini, takvimi ve üç makineli oyun salonunu görür; en sonda KATIL harflerini eliyle fırlatır. Tıkır eski bir televizyon kafalı hamur robottur: tahtada hem piyon hem ev sahibidir, ekranındaki yüzle tepki verir.
 
-Takvimdeki buluşmalar planlanan bir programdır: sayfada "kesinleşmedi" diye işaretli, yerlerin ayrıca duyurulacağı yazılı. Telefon, e-posta gibi iletişim bilgisi verilmediği için sitede yok; uydurulmadı.
+**Takvim kurgudur.** Kulüp bu ders projesi için tasarlandı; takvimdeki buluşmaların tarihleri ve saatleri uydurmadır. Kullanıcının kararıyla sayfada ayrıca etiketlenmez, bu not yalnızca burada durur. Telefon, e-posta gibi iletişim bilgisi verilmediği için sitede yok. "Kulübe katıl" bağlantısı dışarıdaki bir forma değil takvime götürür, çünkü gerçek bir başvuru adresi yok.
 
-**Instagram hesabı uydurmadır.** Sitedeki `@oyungezegeni.isik` hesabı bu ders projesi için uydurulmuştur, gerçek değildir. Sayfada `instagram.com` bağlantısı, Instagram logosu ya da marka renkleri yok. Hesaba basınca Tıkır'ın ekranında kulübün kendi görsellerinden dört karelik küçük bir "profil" görünür; takipçi, beğeni, yorum ve tarih yok. Gerçek hesap açılınca `script.js`'teki tek `INSTAGRAM` satırı değişir.
+**Üyelerin oyunları** haritasındaki iki bağlantı (Floralis Deco, Hive) kullanıcının verdiği gerçek oyunlardır. Yapan üyenin adı verilmediği için kartlarda "Bir kulüp üyesinin oyunu" yazar.
 
 ## İmza etkileşimi
 
 **Bug Avı** (Hafta 7 "Böceği yakala"): Oyun hamurundan bir böcek 30 saniye boyunca oyun salonu ekranında her saniye rastgele bir yere atlar. Böceğe tıklayınca ya da dokununca puan 1 artar, böcek ezilip başka yere sıçrar. Süre bitince puan ve tarayıcıda saklanan en iyi puan görünür, "Tekrar oyna" çıkar. Böcek bir `<button>` olduğu için klavyeyle de yakalanır. Bilgisayar tarihine "ilk gerçek bug" olarak geçen güveye (1947, Harvard Mark II) selam verir.
 
-**Oyun salonu:** Bug Avı'ndan sağa kaydırınca (ya da sekmeyle, kenarda görünen sıradaki makineye tıklayarak, ok tuşlarıyla) iki böcek oyunu daha gelir. İkisi de canvas'a çizilir, en iyi puanları tarayıcıda saklanır, ekrandan çıkınca duraklar.
-- **Böcek İstilası:** Klasik yukarıdan inen sürü oyunu, ama uzaylılar yerine hamur böcekler: arı 30, böcek 20, sinek 20, karınca 10 puan. Uğur böceği kendiliğinden ateş eder. Bilgisayarda fareyi izler, telefonda başparmakla tutulup kaydırılır (parmağın altında kalmasın diye göreli sürükleme). Zar kalkanlar her isabette parça parça kopar, tepeden geçen 1947 güvesi 100 puan.
+**Oyun salonu:** Sekmelerle (ya da ok tuşlarıyla) iki böcek oyunu daha seçilir; ekranda yalnızca seçili makine görünür. İkisi de canvas'a çizilir, en iyi puanları tarayıcıda saklanır, ekrandan çıkınca ya da sekme gizlenince duraklar.
+- **Böcek İstilası:** Hamur böceklerden oluşan sürü 15 dalga halinde gelir. Altı tür var, her birinin kendi hareketi ve mermisi: karınca (düz top, 10), arı (titreyerek uçar, iğne, 20), ateşböceği (oyuncuya nişan alan ışık, 25), örümcek (üçlü yelpaze, 30), güve (dalgalanarak uçar, kıvrılan toz, 20), bombacı uğur böceği (yolda üçe bölünen bomba, 40). Her dalgada sürü büyür ve türler karışır; "Dalga N" yazısı 1,5 saniye görünür, sonra sürü tepeden iner. 15. dalgadan sonra yeni tur başlar: hız, ateş sıklığı ve mermi hızı her turda 1,15 katına çıkar (en çok 2 kat), puan sıfırlanmaz. Oklar ya da fare ile oynanır, uğur böceği kendiliğinden ateş eder, P duraklatır; telefonda alttaki "Sol" ve "Sağ" düğmeleri basılı tutulur. Zar kalkanlar her isabette parça parça kopar.
 - **Ateşböceği:** Dokun, tıkla ya da boşluk: ateşböceği kanat çırpar, sarkan kabloların ve zar kulelerinin arasından geçer. Geçtikçe aralık daralır, hız artar. "Başla"dan sonra ateşböceği ilk dokunuşa kadar yerinde süzülür; oyuncu ne yapacağını yazı okumadan bulur.
 
 Diğer etkileşimler:
 
-- Kaydırmaya bağlı açılış filmi ve üzerinde sırayla beliren üç yazı; "Filmi geç" düğmesi.
+- Kaydırmaya bağlı açılış filmi ve üzerinde sırayla beliren üç yazı (geçişlerde de okunsun diye gölgeli).
 - **3B gezegen tahtası** (three.js): filmin son karesinden başlayan hamur tahta. Kaydırınca kamera yol boyunca ilerler, ışık ve gök duraktan durağa değişir. Tahtadaki her nesnenin aynı işi yapan, odaklanabilen bir HTML düğmesi var.
 - **Gezegen haritası (menü):** Menü düğmesi hamur bir zar. Açılınca kamera tahtanın üstüne kalkar; duraklar yolun üstündedir, Tıkır'ın durduğu durakta sarı piyon, gezilen duraklarda damga, bulunan sırlar küçük işaret olarak görünür. Telefonda alttan açılan panel; dışına dokununca, aşağı çekince, Esc ya da geri hareketiyle kapanır.
-- **Sıra sende:** Tıkır'ın önünde beş hamur nesne var; her biri kulübün bir yanını tek cümleyle söyler, Tıkır ona bakar, eline alır, ekranındaki yüz değişir. "Rolünü bul" üç soruda nesne seçtirerek beş rolden birini verir; sonuç Tıkır'ın ekranında çıkar. Rol tarayıcıda saklanır: Katıl'da Tıkır "Masada bir Stratejist eksikti." gibi selamlar, role uyan gece önce yanar. Rol değiştirilebilir ya da unutulabilir.
-- **Turnuva:** Ziyaretçinin üç oyundaki en iyi puanları, hamur böceklere ve Tıkır'a karşı eşleşme olarak görünür; üçü de kazanılınca kupa ve hamur konfeti gelir. Kupa her zaman kaldırılıp bırakılabilir.
-- **Masa oyunu gecesi:** Yuvarlak masada tutulup fırlatılan zar, kare kare ilerleyen piyon, kart karelerinde çevrilen kartlar (takvimdeki masa buluşmaları). Şansa bağlı olmayan bir "Hepsini aç" düğmesi de var.
-- **Game jam:** Monitörde bu sitenin gerçek Ateşböceği kodu kayar. Kırmızı "Derle" tuşuna basınca küçük robotlar ateşböceğini parça parça kurar, birkaç saniyelik oynanabilir ilk sürüm monitörde açılır, sonra "Oyna" salondaki makineye götürür.
+- **Sıra sende:** Dev başlık, iki cümle ve televizyon kafalı Tıkır; ekranındaki yüz sahneye göre değişir.
+- **Oyun geceleri:** Her gecenin ana öğesi Flow'da üretilmiş kendi görselidir (`kart-1`, `kart-2`, `kart-3`); 3B tahtada çerçeveli panolar olarak durur.
+  - **Turnuva:** Ziyaretçinin üç oyundaki en iyi puanları hamur böceklere ve Tıkır'a karşı eşleşme olarak görünür; oyunun adına basınca o oyun açılır.
+  - **Masa oyunu gecesi:** Panonun yanında gerçek bir zar: kare yüz, 3×3 düzende noktalar; basınca kısa bir dönüşle 1–6 arası rastgele bir yüze düşer (hareket azaltmada dönmeden değişir).
+  - **Game jam:** Monitörde bu sitenin gerçek Ateşböceği kodu kayar. Kırmızı "Derle" tuşuna basınca birkaç saniyelik oynanabilir ilk sürüm monitörde açılır, "Oyna" salondaki makineye götürür.
+- **Üyelerin oyunları:** CSS ile kurulmuş eğik bir gezegen haritası (kütüphane yok). Sürükleyince döner ve eğilir, bırakınca yavaşça durur, boştayken çok yavaş döner. Hamur iğneler gerçek bağlantılardır, yeni sekmede açılır; üstüne gelince ya da klavyeyle odaklanınca iğne yükselir, kart açılır. Altında aynı bağlantıların düz listesi var.
 - Takvim: ay görünümü; kare, daire ve üçgen hem lejant hem tür süzgeci; "Takvimime ekle" ile .ics dosyası.
-- Kaydırma oranını gösteren sarı çizgi (durak çentikleriyle) ve menüde etkin bölüm.
+- Kaydırma oranını gösteren sarı çizgi ve menüde etkin bölüm.
 - Tıkır her tıklamaya tepki verir, üçüncüde döner ve konuşur.
-- Dört sır: ? kutusundaki 1947 güvesi, Konami dizisi, Tıkır'ın üçüncü tıklaması ve Katıl'da Tıkır'a hızla çarpan bir harf. Bulunanlar haritada işaret olur.
+- Üç sır: Konami dizisi, Tıkır'ın üçüncü tıklaması ve Katıl'da Tıkır'a hızla çarpan bir harf. Bulunanlar haritada işaret olur.
 - Matter.js ile düşen KATIL harfleri ve ok tuşlarıyla sürülen Tıkır; altında sıradaki buluşma ve "Takvimime ekle".
 - Varsayılanı kapalı, tarayıcıda sentezlenen oyun sesleri.
 - Tıkır'lı 404 sayfası.
@@ -49,12 +51,36 @@ Bu tur, kullanıcının "Creative Developer" promptuyla yapıldı. Film, takvim 
 - Kütüphane sayısı üçte kalsın diye Lenis çıkarıldı.
 - 3B kurulamayan her durumda (WebGL yok, cihaz zayıf, bağlam kayboldu, hareket azaltma) aynı içerik ve eylemler 2.5B sürümde (HTML, CSS, görseller) çalışır.
 
+## 17 Aralık akşamı: REVIZYON (ne değişti)
+
+- **Kaldırılanlar:** rol bulmacası, "Sana uyan gece", Kulüp'teki takvim ve Instagram bağlantıları (Instagram tamamen çıktı), "Filmi geç" düğmesi, jam bölümündeki imza satırı ve sayfa altı (footer). Yapay zekâ ile üretilen görsellerin notu artık bu dosyada duruyor.
+- **Zarlar** (menü ve masa) gerçek zar gibi: kare, kırık beyaz yüz, eşit koyu noktalar, 3×3 düzen.
+- **Emoji görünümlü düz nesneler** kaldırıldı; oyun gecelerinin ana öğesi Flow görselleri.
+- **Takvim:** "Kesinleşmedi" etiketleri kaldırıldı (kullanıcının kararı; takvim kurgudur).
+- **Katıl:** KATIL harflerinin üstündeki boşluk gitti; harfler her genişlikte ve pencere boyutu değişince de K-A-T-I-L sırasıyla düşer; altında "Kulübe katıl" bağlantısı var.
+- **Oyun salonu:** seçili olmayan makineler görünmez, sağ kenardan taşma yok; Bug Avı böceği masaüstünde en az 72, telefonda en az 56 px.
+- **Böcek İstilası** baştan yazıldı (yukarıda).
+- **Yeni bölüm:** Üyelerin oyunları haritası, menüde "Harita".
+- **Bütün bölüm başlıkları** dev ölçüde; bölüm başına en çok iki kısa cümle.
+
+## 17 Aralık gecesi: çıkarma turu (ne değişti)
+
+Kullanıcının "Art of Subtraction" promptuyla yapıldı: yeni özellik eklenmedi, her öğe "gerekli mi?" diye soruldu. Ziyaretçiye ne yapacağı söylenmez; nesneler tepkileriyle kendini anlatır, ayrıntı ilgi gösterilince açılır.
+
+- **Film:** ikinci yazı tek satıra indi: "Turnuva. Masa. Game jam." (üç yazı kuralı korunuyor; videonun çalışması değişmedi).
+- **İlerleme çizgisi:** üstündeki durak çentikleri kaldırıldı; çizgi tek başına yeterli.
+- **Turnuva:** her satırdaki ayrı "Oyna" düğmesi kalktı; oyunun adı düğmenin kendisi, üstüne gelince sarıya döner ve hafifçe kayar.
+- **Game jam:** salondaki üç oyunu tekrar eden düğmeler kaldırıldı; tek oyun yolu "Derle" ve monitör. Pano masanın arkasından yanına alındı, görseli monitör kapatmıyor.
+- **Tıkır:** gece duraklarında kameraya poz vermiyor, o gecenin panosuna dönüp bakıyor; ziyaretçi onun omzunun üstünden görür (kapaktaki gibi). Gökteki gemi artık sürekli sallanmıyor.
+- **Takvim:** açıklama ve "Takvimime ekle" fareyle bakanlar için yalnızca sıradaki, seçilen ya da üstüne gelinen buluşmada görünür (yer ayrılı kalır, liste kaymaz; klavyeyle gelince açılır; dokunmatikte hepsi görünür). Panel daha koyu, arkadaki tahta okumayı bozmuyor.
+- **Oyun salonu:** 1947 güvesi notu her zaman görünen bir paragraf değil; ilk Bug Avı oyununun sonunda bir kez söylenir. Sekmeler oyun ekranının üst kenarıyla hizalandı.
+- **Üyelerin oyunları:** "İğneye bas…" yönergesi ve kartlardaki "Bir kulüp üyesinin oyunu" satırı kaldırıldı (başlık bunu zaten söylüyor). Fareli geniş ekranda iğneler bağlantının kendisi; düz liste yalnızca telefonda görünür.
 ## Görsel dil
 
 - **Tarz:** Sinematik / 3D (Hafta 9, tarz 08). Siyaha yakın zemin, kırık beyaz yazı, bölüm başına en çok iki cümle. İlham: igloo.inc (kaydırınca ilerleyen film, sabitlenen sahneler) ve bruno-simon.com (elle itilip fırlatılan dünya, klavyeyle sürülen karakter, gezilebilen 3B dünya).
 - **Neden bu tarz:** Bir oyun kulübü okunmaktan çok oynanmak ister. Oyun hamuru oyuncak hissi verir, koyu zemin de görselleri ve oyun ekranlarını öne çıkarır. Tahta fikri sayfanın kendisini bir oyuna çevirir: kaydırmak, piyonu ilerletmektir.
 - **Sanat yönetimi: Bauhaus oyuncak kutusu.** Üç ana renk ve üç ana biçim; her birinin tek görevi var. Turnuva kırmızı kare, masa oyunu mavi daire (yuvarlak masa), game jam sarı üçgen. Bu biçimler sahne başlıklarında, takvimde, haritada ve Katıl bölümünde aynı anlamı taşır. Bilgi taşımayan yazılar kaldırıldı; anlam renk ve biçimle verilir.
-- **3B tahta:** Tıkır, taşlar, zar, piyon, kupa, tezgâh ve makineler yuvarlak kutu, kapsül, küre ve silindirlerden kuruldu. Malzeme yüksek pürüzlü hamur, üstünde tarayıcıda çizilen küçük parmak izi dokusu var; renkler çalışırken CSS'teki beş değişkenden okunur. Işık duraktan durağa değişir: kulüpte sıcak sarı, turnuvada kırmızı, masada sarı, game jam'de mavi, Katıl'da şafak.
+- **3B tahta:** Tıkır, taşlar, zar, gece panolarının çerçeveleri, tezgâh ve makineler yuvarlak kutu, kapsül, küre ve silindirlerden kuruldu. Malzeme yüksek pürüzlü hamur, üstünde tarayıcıda çizilen küçük parmak izi dokusu var; renkler çalışırken CSS'teki beş değişkenden okunur. Işık duraktan durağa değişir: kulüpte sıcak sarı, turnuvada kırmızı, masada sarı, game jam'de mavi, Katıl'da şafak.
 - **Renkler** (`resimler/kapak.jpg` görselinden ölçüldü):
 
   | Değişken | Hex | Görev |
@@ -74,7 +100,6 @@ Bu tur, kullanıcının "Creative Developer" promptuyla yapıldı. Film, takvim 
   - Örnek bir prompt, maskot için (hepsi `PROMPTLAR.md` dosyasında):
 
     > Tıkır adında küçük, tombul bir retro robot, tam boy, karşıdan, tam ortada. Kafası eski tüplü bir televizyon; ekranında hamurdan iki yuvarlak göz ve küçük bir gülümseme. Tepesinde ucu sarı toplu tek anten. Mavi gövde, kırmızı kollar, kısa kalın bacaklar, göğsünde kırmızı düğmeli küçük bir oyun kolu. Düz, simsiyah arka plan, yumuşak tek gölge. Yazı, harf, rakam olmasın. Oyun hamurundan stop motion sahne; parmak izi dokusu, canlı kırmızı, sarı, mavi, düz stüdyo ışığı.
-  - 2.5B sürümdeki beş nesne, kupa, zar ve piyon şimdilik CSS biçimleriyle çiziliyor; yerlerine gelecek hamur görsellerin promptları `PROMPTLAR.md` 4. bölümde.
 - **Açılış videosu:**
   - Flow'da kapak görseli başlangıç karesi yapılarak Veo 3.1 Lite ile üretildi: 16:9, 720p, 8 saniye, 10 kredi.
   - Geri sararken takılmasın diye tarayıcıda 90 kareye ayrıldı (`kareler/`), geniş ekranda tuvale çiziliyor.
@@ -98,7 +123,7 @@ Bu tur, kullanıcının "Creative Developer" promptuyla yapıldı. Film, takvim 
   - Film sürerken (tuval henüz görünmezken) ya da sekme gizliyken çizim durur.
 - **Matter.js 0.20.0**: KATIL harflerini ve Tıkır'ı fizik cisimlerine çevirir. Harfler düşer, çarpışır, tutulup fırlatılır. Sürükleme pointer olaylarıyla yapıldığı için sayfa kaydırması bozulmaz.
 - **Lenis çıkarıldı (17 Aralık):** Dersin "en çok üç kütüphane" kuralı için three.js eklenirken Lenis kaldırıldı; sayfa artık tarayıcının kendi kaydırmasıyla kayar.
-- **Düz JavaScript**: Bug Avı, Böcek İstilası ve Ateşböceği (canvas), oyun salonu, takvim ve .ics dosyası, Tıkır'ın ekranı (küçük bir canvas), rol bulmacası, zar ve kupa fiziği, harita.
+- **Düz JavaScript**: Bug Avı, Böcek İstilası ve Ateşböceği (canvas), oyun salonu, takvim ve .ics dosyası, Tıkır'ın ekranı (küçük bir canvas), zar, gezegen haritası ve üyelerin oyunları haritası (CSS 3B, sürükleme ve atalet).
 - **Web Audio**: Oyun sesleri tarayıcıda sentezlenir; ses dosyası yok, düğmeye basılmadan çalmaz.
 - **Hareket azaltma** (`prefers-reduced-motion: reduce`) seçiliyse:
   - 3B dünya kurulmaz; aynı içerik 2.5B sürümde;
@@ -106,7 +131,7 @@ Bu tur, kullanıcının "Creative Developer" promptuyla yapıldı. Film, takvim 
   - bölümler hemen görünür, oyun geceleri alt alta dizilir;
   - böcek animasyonsuz yer değiştirir;
   - Böcek İstilası'nın sürüsü adım adım ilerler, parçacık ve sarsıntı yok; Ateşböceği'nde arka plan durur ve oyunun kaydığı başlamadan söylenir;
-  - zar ve kupa sonuçları animasyonsuz gelir, konfeti durur;
+  - zar sonucu dönmeden gelir; üye haritası eğik ama sabit durur, iğneler yine tıklanır;
   - harfler sabit durur.
 - **Dar ekran** (768 px altı): Video kendi kendine döngüde oynar, oyun geceleri alt alta dizilir, harita alttan açılan panele dönüşür.
 
@@ -144,13 +169,22 @@ Telefonda bütün duraklar 30 çizim çağrısı bütçesinin altında. Üçgen 
 
 | Koşul | Sonuç |
 |---|---|
-| 1536×730, fare ve klavye | Bütün duraklar, harita (bağlantılar, Esc, dışarı tıklama, geri), Sıra sende (nesneler, rol, Instagram), kupa, zar, kartlar, Derle ve mini oyun, "Oyna" düğmeleri ve sırlar çalıştı. Konsolda hata yok. |
+| 1536×730, fare ve klavye | Bütün duraklar, harita (bağlantılar, Esc, dışarı tıklama, geri), Sıra sende, Derle ve mini oyun, "Oyna" düğmeleri ve sırlar çalıştı. Konsolda hata yok. |
 | 1920×1080 | Düzen ve kadraj doğru, yatay taşma yok. Yavaş grafik işlemcide kalite testi piksel oranını 1'e indirdi. |
 | 900 px | Sağ kenardaki bir 3B düğme sayfayı yana taşırıyor, kenardaki nesneler kesiliyordu; ikisi de düzeltildi. |
 | 390 px, dokunma | Alttan açılan harita (durak başına 52 px), aşağı çekince ve dışarı dokununca kapanma, yatay kaydırma yok, 44 px'ten küçük hedef yok. Dokunma olayları tarayıcıda üretilerek denendi. |
-| Hareket azaltma | 3B kurulmuyor, geceler alt alta, zar ve kupa sonucu anında geliyor, hata yok. |
+| Hareket azaltma | 3B kurulmuyor, geceler alt alta, zar sonucu anında geliyor, hata yok. (REVIZYON sonrası bu satır tarayıcıda yeniden denenmedi; kod yolları gözden geçirildi.) |
 | WebGL bağlamı kaybı | Sayfa aynı içerik ve eylemlerle 2.5B'ye dönüyor. |
 | Ekran okuyucu yoklaması | Chrome'un erişilebilirlik ağacında: harita "Gezegen haritası" adlı bir diyalog, duraklar "Film, gezildi" gibi okunuyor, etkin durak `aria-current="location"`; Sıra sende sonucu, turnuva, masa ve jam durumları canlı bölgede duyuruluyor; oyun salonunda sekmeler, "Başla" ve "Ses" adlarıyla okunuyor. Bu yoklamada 3B düğmelerin adlarının boş kaldığı bulundu ve düzeltildi (aşağıda). Gerçek bir ekran okuyucuyla (NVDA, TalkBack) denenmedi. |
+
+**REVIZYON sınaması (17 Aralık akşamı, yerel sunucu):**
+
+| Koşul | Sonuç |
+|---|---|
+| 1536×730 | Gece panoları ve zar kadrajı ayarlandı; zar 1–6 arası rastgele düşüyor, durum yazısı duyuruluyor. Oyun salonunda yalnızca seçili makine görünüyor, yatay taşma yok. Böcek İstilası başlıyor, "Dalga 1" yazısından sonra sürü iniyor. Üye haritası sürükleyince dönüyor, bırakınca yavaşlıyor, iğne üstünde kart açılıyor. KATIL harfleri sırayla, üstünde boşluk yok. |
+| 390 px | Yatay kaydırma yok; 44 px'ten küçük hedef yok (Hive bağlantısı 42 px'ti, düzeltildi). Salon sekmeleri tek satırda, "Sol"/"Sağ" düğmeleri 56 px ve uğur böceğini yürütüyor. Harita 40° eğik, kendiliğinden dönmüyor. 3B tahtada 10 çizim çağrısı. |
+| 390 → 700 → 390 px | KATIL harfleri her genişlikte K-A-T-I-L sırasında yeniden kuruluyor. |
+| 768–1023 px | Menüdeki altı bağlantı ve zar tek satıra sığıyor. |
 | Android telefon | Elde yoktu, denenemedi. |
 | Lighthouse | Yayından sonra yayındaki adreste çalıştırılacak. |
 

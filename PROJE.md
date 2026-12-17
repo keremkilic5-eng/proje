@@ -179,7 +179,7 @@ Bu plan ilkini iptal etmez, genişletir. Açılış filmi, takvim programı, ü�
   - Masa oyunu gecesi: yuvarlak masa, atılan zar, ilerleyen piyon, çevrilen kartlar; şansa bağlı olmayan "hepsini aç" yolu.
   - Game jam: monitörde bu sitenin gerçek oyun kodu, "Derle" tuşu, parça parça kurulan ateşböceği, birkaç saniyelik oynanabilir ilk sürüm, "Oyna".
   - Not: Kupa tıklayınca kalkıp kürsüye düşüyor; şampiyonluk geçici puanlarla denendi, sonra kayıtlar eski hâline getirildi (İstila'daki 2000 puan kullanıcınındır). Zar sürükleyip fırlatma ve klavye, piyonun kart karesinde kartı açması, "Hepsini aç/kapat", Derle, mini oyun (boşluk tuşuyla) ve "Oyna" denendi. Turnuvada Tıkır kürsünün yanına, masada ve game jam'de sahnenin kenarına alındı; kırmızı lamba kupanın rengini bozmasın diye kısıldı.
-- [ ] **Adım 16: Üyelerin masasından**
+- [x] **Adım 16: Üyelerin masasından** (REVIZYON R7 ile; aşağıda)
   - Bekliyor: oyunlar GitHub'da bulunamadı. Bağlantılar gelince doğrulanıp (oynanır mı, kaç kişilik, köken) eklenecek; doğrulanmamış oyun eklenmez. Arama tablosu `README.md`'de.
 - [x] **Adım 17: Bütünlük**
   - Takvim, Oyun salonu ve Katıl aynı tahtanın durakları olur; çalışan özellikleri korunur. Katıl'da Tıkır seçilen rolü selamlar.
@@ -190,6 +190,19 @@ Bu plan ilkini iptal etmez, genişletir. Açılış filmi, takvim programı, ü�
 - [x] **Adım 19: Bütün etkileşimlerin, bağlantıların ve oyunların sınanması** (1536×730, 1920×1080, 900 ve 390 px; fare, dokunma, klavye; hareket azaltma; ekran okuyucu yoklaması)
   - Not: Sonuç tablosu `README.md`'de. Yatay kaydırma yok, 390 px'te 44 px'ten küçük hedef yok, konsolda hata ve 404 yok, her "Oyna" kendi makinesini açıyor. Ekran okuyucu yoklaması Chrome'un erişilebilirlik ağacıyla yapıldı; 3B düğmelerin adsız kaldığı bulundu ve düzeltildi. Yapılamayanlar: gerçek ekran okuyucu (NVDA, TalkBack), gerçek Android telefon, bu bilgisayarda 60 kare/sn (tarayıcı 3B'siz de 55'te kalıyor). Dokunma olayları tarayıcıda üretilerek denendi.
 - [ ] **Adım 20: Konsol ve yayındaki adres** (kullanıcı yayınladıktan sonra; Lighthouse ölçümünü kullanıcı yapar)
+
+## Yapım planı 3: REVIZYON (17 Aralık akşamı; kullanıcının `REVIZYON.md` dosyası)
+
+Adımların ayrıntısı ve işaretleri `REVIZYON.md`'de; sınama tablosu `README.md`'de. Adım 16 bu turda R7 ile karşılandı (Floralis Deco ve Hive).
+
+- [x] **R1:** Rol, "Sana uyan gece", Kulüp'teki takvim/Instagram, "Filmi geç", jam imzası ve footer kaldırıldı; zarlar gerçek zar oldu.
+- [x] **R2:** Düz nesneler ve böcek görselleri kaldırıldı; geceleri Flow görselleri taşıyor (3B'de çerçeveli panolar).
+- [x] **R3:** "Kesinleşmedi" etiketleri kaldırıldı; tarihler kullanıcının kararıyla kurgu olarak kaldı.
+- [x] **R4:** KATIL üstündeki boşluk yok, harfler her genişlikte sırayla, "Kulübe katıl" bağlantısı, boş alt metin yok.
+- [x] **R5:** Salonda yalnızca seçili makine, taşma yok, böcek 72/56 px.
+- [x] **R6:** Böcek İstilası baştan yazıldı (6 tür, 15 dalga, turlar, telefon düğmeleri).
+- [ ] **R7:** Üyelerin oyunları haritası çalışıyor. Eksik: `resimler/harita.jpg` (Flow'da üretildi, klasöre indirilmesi kullanıcının onayını bekliyor); o gelene kadar harita düz hamur mavisi.
+- [x] **R8:** Bütün başlıklar dev ölçüde, bölüm başına en çok iki cümle, film yazıları gölgeli.
 
 ---
 

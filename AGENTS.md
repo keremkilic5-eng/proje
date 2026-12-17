@@ -12,7 +12,7 @@ Bu site bitmiş, yayında duran gerçek bir kulüp sitesidir. Sayfada, kodda, yo
 
 - Zemin siyaha yakın, yazı kırık beyaz.
 - Her bölüm en az ekran yüksekliğindedir (`min-height: 100vh`, mobilde `100svh`).
-- Dev başlık (masaüstünde `clamp(4rem, 12vw, 11rem)` civarı) yalnızca başlığın kendisinin odak olduğu yerdedir: açılış ve Katıl. Etkileşimli sahnelerde odak sahnedir; başlık `clamp(3rem, 7vw, 7rem)` ya da daha küçüktür. Metin çok az: bölüm başına en fazla iki kısa cümle.
+- Bütün bölüm başlıkları dev ölçüdedir (`--t1`: `clamp(3.5rem, 11vw, 10.5rem)`; kullanıcının 17 Aralık 2026 REVIZYON R8 kararı). Metin çok az: bölüm başına en fazla iki kısa cümle.
 - Başlık ve görseller kaydırdıkça yumuşakça belirir (GSAP + ScrollTrigger).
 - Görsel dünya: **oyun hamurundan, retro bilim kurgu temalı bir oyun evreni**. Filmden sonra site, bu gezegenin üstünde **oynanan bir oyun tahtasıdır**: her bölüm tahtada bir duraktır, kaydırdıkça Tıkır yol boyunca ilerler (ayrıntı: `ELESTIRI.md` 12. bölüm). Bütün görseller `resimler/` ve `videolar/` klasöründen gelir; 3B nesneler three.js ile basit şekillerden kodda kurulur.
 - Maskot: **Tıkır**, oyun hamurundan küçük retro robot. Sitede tekrar tekrar görünür (köşede, oyunda, 404'te, favicon'da, 3B tahtada piyon ve ev sahibi olarak).
@@ -74,11 +74,10 @@ Oyun salonundaki üç oyun (Bug Avı, Böcek İstilası, Ateşböceği) düz Jav
 - Hazır/stok fotoğraf, logo, gerçek insan yüzü yok. Görseller yalnızca `resimler/` ve `videolar/` klasöründen.
 - Görsel içine yazı yazdırılmaz; bütün yazılar HTML'dedir.
 - Yapay zekâ sitesi görünümü yok: mor-mavi geçişli arka planlar, geçişli (gradient) yazılar, buzlu cam kartlar, her yerde yuvarlak köşeli gölgeli kartlar, ikonlu üçlü "özellik" kartları, "Hoş geldiniz", "Keşfedin", "Maceraya hazır mısın?", "eşsiz deneyim", "bir sonraki seviyeye taşı" gibi kalıp cümleler kullanılmaz.
-- Kullanıcının söylemediği etkinlik, tarih, kişi, sayı, ödül uydurulmaz. İki istisna var, ikisi de kullanıcının açık isteğiyle (17 Aralık 2026):
-  1. Takvim bölümündeki planlanan program sayfada "Kesinleşmedi" diye işaretlidir. Bu listeye yeni etkinlik eklenmez; gerçek program gelince liste onunla değiştirilir.
-  2. Kulübün Instagram hesabı (`@oyungezegeni.isik`) bu ders projesi için uydurulmuştur, gerçek değildir. Hesap `script.js`'teki tek `INSTAGRAM` sabitinde durur; gerçek hesap gelince yalnızca o satır değişir. Sayfaya hiçbir zaman gerçek bir `instagram.com/...` adresi konmaz (o ad bir yabancıya ait olabilir), Instagram logosu ve marka renkleri kullanılmaz. Hesaba basınca Tıkır ekranında küçük bir "profil" gösterir: ad ve kulübün kendi görsellerinden üç-dört gönderi; takipçi, beğeni, yorum, tarih yok. `README.md` hesabın uydurma olduğunu açıkça söyler.
+- Kullanıcının söylemediği etkinlik, tarih, kişi, sayı, ödül uydurulmaz. Tek istisna kullanıcının açık isteğiyle (17 Aralık 2026): Takvim bölümündeki program bu ders projesi için kurgudur ve kullanıcının kararıyla sayfada etiketsiz durur (`README.md` kurgu olduğunu söyler). Bu listeye yeni etkinlik eklenmez; gerçek program gelince liste onunla değiştirilir.
+- Instagram hesabı, logosu ya da `instagram.com/...` adresi sayfaya konmaz (REVIZYON R1 ile kaldırıldı).
 - Skor tabloları, eşleşmeler ve şampiyonlar yalnızca ziyaretçinin kendi oyunlarını ya da açıkça oyun dünyasına ait karakterleri (Tıkır, hamur böcekler) gösterir; gerçek turnuva sonucu, kazanan, katılımcı sayısı uydurulmaz.
-- Üye projesi, oyun ya da oynanabilir bağlantı uydurulmaz. Kullanıcının masa oyunları (Floralis, Hive, 9 Tile Panic uyarlaması) 17 Aralık 2026'da GitHub hesabında bulunamadı; bağlantıları gelene kadar sitede yer almazlar.
+- Üye projesi, oyun ya da oynanabilir bağlantı uydurulmaz. "Üyelerin oyunları" haritasında yalnızca kullanıcının verdiği iki bağlantı durur: Floralis Deco ve Hive. Yapan üyenin adı verilmedi; kartta yapan satırı yoktur (17 Aralık çıkarma turu), isim uydurulmaz. Paper Lantern adresi 404 verdiği için eklenmedi.
 - Telefon numarası, ev adresi, öğrenci numarası, doğum tarihi yazılmaz.
 - Kullanıcı açıkça istemedikçe kaydırmalı video bölümünün çalışma biçimi değiştirilmez.
 
@@ -86,7 +85,7 @@ Oyun salonundaki üç oyun (Bug Avı, Böcek İstilası, Ateşböceği) düz Jav
 
 1. Yalnızca istenen işi yap; istenmeyen hiçbir şeyi değiştirme.
 2. Telefon genişliğinde (390 px) yatay kaydırma olmasın; dokunma alanları en az 44 px.
-3. `prefers-reduced-motion: reduce` seçiliyse hiçbir şey hareket etmez: video yerine kapak görseli durur, bölümler hemen görünür, 3B dünya kurulmaz (2.5B sürüm), oyunda böcek animasyonsuz yer değiştirir, Matter.js harfleri sabit durur, zar ve kupa sonuçları animasyonsuz gelir.
+3. `prefers-reduced-motion: reduce` seçiliyse hiçbir şey hareket etmez: video yerine kapak görseli durur, bölümler hemen görünür, 3B dünya kurulmaz (2.5B sürüm), oyunda böcek animasyonsuz yer değiştirir, Matter.js harfleri sabit durur, zar sonucu dönmeden gelir, üye haritası eğik ama sabit durur.
 4. Kodu kısa tut, her bölümün başına Türkçe bir yorum satırı yaz.
 5. Terminal komutu çalıştırmadan önce komutu ve ne yapacağını açıkla, onay bekle.
 6. Bitince sayfayı tarayıcıda aç, ne değiştiğini iki cümleyle yaz.
