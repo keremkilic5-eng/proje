@@ -189,7 +189,8 @@ Bu plan ilkini iptal etmez, genişletir. Açılış filmi, takvim programı, ü�
   - Not: 900 px'te sağ kenara taşan bir 3B düğme sayfayı yana kaydırıyordu (`main` yanlardan kırpıldı); kareye yakın ekranlarda kamera ekran oranına göre geri çekiliyor. Game jam monitörü her karede baştan yazılmıyor (29'dan 45 kare/sn'ye).
 - [x] **Adım 19: Bütün etkileşimlerin, bağlantıların ve oyunların sınanması** (1536×730, 1920×1080, 900 ve 390 px; fare, dokunma, klavye; hareket azaltma; ekran okuyucu yoklaması)
   - Not: Sonuç tablosu `README.md`'de. Yatay kaydırma yok, 390 px'te 44 px'ten küçük hedef yok, konsolda hata ve 404 yok, her "Oyna" kendi makinesini açıyor. Ekran okuyucu yoklaması Chrome'un erişilebilirlik ağacıyla yapıldı; 3B düğmelerin adsız kaldığı bulundu ve düzeltildi. Yapılamayanlar: gerçek ekran okuyucu (NVDA, TalkBack), gerçek Android telefon, bu bilgisayarda 60 kare/sn (tarayıcı 3B'siz de 55'te kalıyor). Dokunma olayları tarayıcıda üretilerek denendi.
-- [ ] **Adım 20: Konsol ve yayındaki adres** (kullanıcı yayınladıktan sonra; Lighthouse ölçümünü kullanıcı yapar)
+- [x] **Adım 20: Konsol ve yayındaki adres** (kullanıcı yayınladıktan sonra; Lighthouse ölçümünü kullanıcı yapar)
+  - Not (17 Aralık gecesi, commit 5f523b8): Yayındaki adres yeni sürümü veriyor, 3B tahta çalışıyor, konsolda hata yok. Sergi denetimi linki, paylaşım kartını ve raporu buldu. Lighthouse ölçümü kullanıcıda.
 
 ## Yapım planı 3: REVIZYON (17 Aralık akşamı; kullanıcının `REVIZYON.md` dosyası)
 
@@ -229,7 +230,8 @@ Yapım planı bittikten sonra, sırayla:
 - [ ] Görseller ve video gereğinden büyük değil; Lighthouse ile kontrol edildi.
 - [ ] GSAP, Matter.js ve three.js'in sitede ne yaptığını birer cümleyle söyleyebiliyorum.
 - [ ] Bir arkadaşım siteyi kullandı ve geri bildirim verdi.
-- [ ] Link gizli pencerede açılıyor, paylaşım kartı var, proje sergiye eklendi.
+- [x] Link gizli pencerede açılıyor, paylaşım kartı var, proje sergiye eklendi.
+  - Sergiye 17 Aralık 22.01'de eklendi (erken teslim). Sergi denetimi: "Link çalışıyor", "Paylaşım kartı bulundu", "Rapor bulundu". Sunum 18 Aralık Cuma, sıra 13.
 
 ## Rapor (Hafta 12, Seviye 7)
 
