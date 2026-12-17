@@ -115,6 +115,12 @@
                alt="Tıkır: oyun hamurundan, kafası eski tüplü televizyon olan, mavi gövdeli, kırmızı kollu, göğsünde oyun kolu taşıyan küçük retro robot.">
           <canvas class="tv" width="320" height="240" aria-hidden="true"></canvas>
         </div>
+        <!-- 3B tahtada Tıkır'ın önündeki beş hamur alet: Tıkır aleti eline alır ve onun durağına yürür (görünmez düğmeler aletlerin üstüne taşınır) -->
+        <a class="sicak alet" href="#oyunlar" data-sicak="kol" data-git="alet"><span class="gizli">Oyun kolu: oyun salonuna git</span></a>
+        <a class="sicak alet" href="#gece-turnuva" data-sicak="kupa" data-git="alet"><span class="gizli">Kupa: turnuvaya git</span></a>
+        <a class="sicak alet" href="#gece-masa" data-sicak="kutu" data-git="alet"><span class="gizli">Oyun kutusu: masa oyunu gecesine git</span></a>
+        <a class="sicak alet" href="#gece-jam" data-sicak="bilgisayar" data-git="alet"><span class="gizli">Bilgisayar: game jam'e git</span></a>
+        <a class="sicak alet" href="#takvim" data-sicak="soru" data-git="alet"><span class="gizli">Soru kutusu: takvime git</span></a>
       </div>
     </section>
 
@@ -145,6 +151,10 @@
           <div class="sahne__odak odak">
             <img class="sahne__resim" src="resimler/kart-1.jpg" width="1024" height="1024" loading="lazy"
                  alt="Tıkır, iki eski oyun salonu makinesinin arasında hamurdan altın renkli bir kupayı iki eliyle başının üstüne kaldırıyor; havada renkli konfetiler.">
+            <!-- 3B tahtada kürsünün üç basamağındaki oyun simgeleri: basınca o oyun açılır -->
+            <button class="sicak sembol" type="button" data-sicak="sembol-0" data-makine="0"><span class="gizli">Kürsünün birinci basamağı: Bug Avı'nı aç</span></button>
+            <button class="sicak sembol" type="button" data-sicak="sembol-1" data-makine="1"><span class="gizli">İkinci basamak: Böcek İstilası'nı aç</span></button>
+            <button class="sicak sembol" type="button" data-sicak="sembol-2" data-makine="2"><span class="gizli">Üçüncü basamak: Ateşböceği'ni aç</span></button>
           </div>
           <p class="gizli" id="turnuva-durum" aria-live="polite"></p>
         </article>

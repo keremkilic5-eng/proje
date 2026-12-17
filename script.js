@@ -2343,6 +2343,60 @@ zarDugmesi.addEventListener('click', () => {
   });
 });
 
+// Masadaki kartlar (yalnızca 3B tahtada): her kart takvimdeki bir masa oyunu gecesidir.
+// Kart çevrilince yüzünde o gecenin günü ve adı görünür, Tıkır da tarihi söyler; yeniden basınca kapanır
+const masaOdagi = document.querySelector('#gece-masa .sahne__odak');
+MASA.kartlar = ETKINLIKLER.filter((e) => e.tur === 'masa').slice(0, 3).map((e, j) => {
+  const b = parca(e.bas);
+  const metin = `${e.ad}: ${b.g} ${AYLAR[b.a]}, ${b.saat}.`;
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'sicak kart3';
+  d.dataset.sicak = `kart-${j}`;
+  d.setAttribute('aria-pressed', 'false');
+  d.innerHTML = `<span class="gizli">Kapalı kart ${j + 1}: çevir</span>`;
+  masaOdagi.append(d);
+  const kart = { e, b, acik: false };
+  d.addEventListener('click', () => {
+    kart.acik = !kart.acik;
+    d.setAttribute('aria-pressed', String(kart.acik));
+    d.firstElementChild.textContent = kart.acik ? `Kart ${j + 1}: ${metin}` : `Kapalı kart ${j + 1}: çevir`;
+    Ses.cal(kart.acik ? 560 : 380, .05, 'triangle', .03);
+    if (!kart.acik) return;
+    masaDurumu.textContent = metin;
+    tikirDesin(metin);
+    TV.goster({ tur: 'yuz', ifade: 'merakli' });
+  });
+  return kart;
+});
+
+// Sıra sende (yalnızca 3B tahtada): Tıkır'ın önündeki beş hamur alet. Basınca Tıkır aleti eline alır, ekranı değişir,
+// sonra aletin bağlantısı olan durağa yürür; alet elinde gider, kulübe dönünce yerine konur
+const ALET = { elde: null, ayrildi: false };
+const ALET_IFADE = { kutu: 'mutlu', kol: 'merakli', kupa: 'gururlu', bilgisayar: 'merakli', soru: 'saskin' };
+document.querySelectorAll('.alet').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const hedef = document.querySelector(a.getAttribute('href'));
+  if (!hedef) return;
+  if (!ucAcik()) { bolumeGit(hedef); return; }
+  ALET.elde = a.dataset.sicak;
+  ALET.ayrildi = false;
+  TV.goster({ tur: 'yuz', ifade: ALET_IFADE[ALET.elde] });
+  Ses.cal(440, .05, 'triangle', .03);
+  setTimeout(() => bolumeGit(hedef), 750);
+}));
+
+// Takvimde bir buluşmanın üstüne gelince (ya da odaklanınca) 3B tahtadaki Tıkır o günün taşına zıplar
+const takvimBolumu = document.getElementById('takvim');
+const takvimGununuSec = (e) => {
+  const li = e.target.closest && e.target.closest('.etkinlik');
+  const ev = li && ETKINLIKLER.find((x) => `etkinlik-${x.id}` === li.id);
+  DURUM.takvimGunu = ev ? ev.bas.slice(0, 10) : null;
+};
+takvimBolumu.addEventListener('pointerover', takvimGununuSec);
+takvimBolumu.addEventListener('focusin', takvimGununuSec);
+takvimBolumu.addEventListener('pointerleave', () => { DURUM.takvimGunu = null; });
+
 // Game jam: monitörde bu sitenin gerçek oyun kodu (Ateşböceği'nin güncelleme döngüsü) kayar. Derle'ye basınca küçük Tıkır'lar
 // ateşböceğini parça parça kurar; sekiz saniye monitörde oynanır, sonra "Oyna" oyun salonundaki asıl makineye götürür.
 const JAM = { asama: 'kod', t0: 0, basildi: 0 };
@@ -2779,6 +2833,12 @@ async function ucKur(kademe) {
   const gunYeri = (g) => { const i = ayBasi + g - 1; return [M.takvim[0] + (i % 7 - 3) * ARALIK, M.takvim[1] - (satirSayisi / 2 - .5 - Math.floor(i / 7)) * ARALIK]; };
   DUR[5] = gunYeri(tg);
   const IZGARA = { x0: M.takvim[0] - 3.5 * ARALIK, x1: M.takvim[0] + 3.5 * ARALIK, z0: M.takvim[1] - satirSayisi / 2 * ARALIK, z1: M.takvim[1] + satirSayisi / 2 * ARALIK };
+  // Sıra sende: Tıkır'ın önünde yay biçiminde beş hamur alet
+  const aletEvleri = {};
+  ['kutu', 'kol', 'kupa', 'bilgisayar', 'soru'].forEach((ad, i) => {
+    const a = (i - 2) * Math.PI / 6.5;
+    aletEvleri[ad] = new THREE.Vector3(DUR[1][0] + Math.sin(a) * 1.3, 0, DUR[1][1] + Math.cos(a) * 1.3);
+  });
 
   // Yol: duraklardan geçen yumuşak eğri; taşlar eşit aralıkla dizilir, her durak bir taşın tam ortasıdır
   const YOL = [
@@ -2799,7 +2859,8 @@ async function ucKur(kademe) {
     ADIM[i] = L / n;
     for (let k = 1; k < n; k++) taslar.push(DUR_S[i] + k * ADIM[i]);
   }
-  const engelde = (x, z) => (x > IZGARA.x0 - .2 && x < IZGARA.x1 + .2 && z > IZGARA.z0 - .2 && z < IZGARA.z1 + .2);
+  const engelde = (x, z) => (x > IZGARA.x0 - .2 && x < IZGARA.x1 + .2 && z > IZGARA.z0 - .2 && z < IZGARA.z1 + .2)
+    || Object.values(aletEvleri).some((v) => Math.hypot(v.x - x, v.z - z) < .5);
 
   // Zemin: gezegenin hamur toprağı; yolun ve sahnelerin çevresi düz, uzakta tümsekler.
   // Düzlemin noktaları ortada sık (yol boyunca), kenarlara doğru seyrek: az üçgenle hem yakın hem uzak düzgün görünür
@@ -2851,30 +2912,32 @@ async function ucKur(kademe) {
   DUR.forEach(([x, z], i) => { if (DURAK_TASI[i]) statik.push(yerlestir(DURAK_TASI[i](), [x, .06, z])); });
   statik.push(koy(silindir(2.2, 2.25, .03, 48), K(['mavi', .7], ['zemin', .3]), [DUR[1][0], .015, DUR[1][1] + .7]));
 
-  // Gecelerin görselleri (kart-1, kart-2, kart-3): her gecenin büyük ana öğesi, hamur çerçeveli birer pano olarak tahtada durur.
-  // Çerçeve gecenin rengindedir (turnuva kırmızı, masa mavi, game jam sarı); pano kameraya döner
+  // Gecelerin ana nesneleri (görsel yerine dokunulan şeyler): turnuvada üç basamaklı kürsü, masa gecesinde kartlı yuvarlak masa,
+  // game jam'de tezgâh. Tıkır her gecede o nesneye döner
   const [tx, tz] = M.turnuva;
   const [mx, mz] = M.masa;
   const [jx, jz] = M.jam;
-  const PANO = 2.3;
-  const PANOLAR = [
-    { ad: 'kart-1', renk: C.kirmizi, x: tx, z: tz, y: .35, bak: [-6.0, -2.3] },
-    { ad: 'kart-2', renk: C.mavi, x: mx - .2, z: mz - .4, y: .3, bak: [-1.0, -8.6] },
-    { ad: 'kart-3', renk: C.sari, x: jx + 1.3, z: jz - 1.7, y: .95, bak: [4.6, -14.5] }
-  ].map((p) => ({ ...p, yon: Math.atan2(p.bak[0] - p.x, p.bak[1] - p.z) }));
-  PANOLAR.forEach(({ renk, x, z, y, yon }) => {
-    const orta = y + PANO / 2 + .08;
-    statik.push(yerlestir(birlestir([
-      koy(kutu(PANO + .26, PANO + .26, .16, .07), renk, [0, orta, 0]),
-      koy(kutu(.14, orta, .14, .04), C.gri, [-PANO * .32, orta / 2, -.14]),
-      koy(kutu(.14, orta, .14, .04), C.gri, [PANO * .32, orta / 2, -.14]),
-      koy(kutu(PANO * .9, .1, .5, .04), renk, [0, .05, -.05])
-    ]), [x, 0, z], [0, yon, 0]));
-  });
-  // Masa gecesinin zarı panonun önünde, hamur bir taşın üstünde durur
-  const ZAR_YER = new THREE.Vector3(mx + 1.55, 0, mz - .05);
-  const ZAR_BOY = .42;
-  statik.push(koy(silindir(.42, .46, .16, 28), C.mavi, [ZAR_YER.x, .08, ZAR_YER.z]));
+  const GECE_ODAK = [[tx, tz], [mx, mz], [jx, jz]];
+  // Kürsü kameraya döner: ortada 1. basamak (sarı, en yüksek), solda 2. (mavi), sağda 3. (kırmızı); önlerinde zar noktası kadar sıra
+  const KURSU_YON = Math.atan2(-6.1 - tx, -2.6 - tz);
+  const BASAMAK = [{ x: 0, h: .95, w: .84, renk: C.sari }, { x: -.82, h: .64, w: .78, renk: C.mavi }, { x: .82, h: .42, w: .78, renk: C.kirmizi }];
+  const kursuYeri = (x, y) => new THREE.Vector3(x, y, -.04).applyAxisAngle(Y, KURSU_YON).add(new THREE.Vector3(tx, 0, tz));
+  statik.push(yerlestir(birlestir(BASAMAK.flatMap(({ x, h, w, renk }, j) => [
+    koy(kutu(w, h, .82, .06), renk, [x, h / 2, 0]),
+    ...Array.from({ length: j + 1 }, (_, n) => koy(silindir(.06, .06, .03, 16), C.zemin, [x + (n - j / 2) * .2, h * .52, .41], [Math.PI / 2, 0, 0]))
+  ])), [tx, 0, tz], [0, KURSU_YON, 0]));
+  // Masa oyunu gecesi: yuvarlak keçe masa; üstünde kapalı kartlar (takvimdeki masa geceleri) ve zar
+  const MASA_UST = .74;
+  statik.push(
+    koy(silindir(1.08, 1.08, .08, 40), C.kece, [mx, MASA_UST - .04, mz]),
+    koy(simit(1.08, .05, Math.PI * 2, 48), C.mavi, [mx, MASA_UST - .03, mz], [Math.PI / 2, 0, 0]),
+    koy(silindir(.12, .16, MASA_UST - .08, 12), C.gri, [mx, (MASA_UST - .08) / 2, mz]),
+    koy(silindir(.55, .62, .06, 24), C.gri, [mx, .03, mz])
+  );
+  const MASA_YON = Math.atan2(-.9 - mx, -8.2 - mz);
+  const masaYeri = (x, z) => new THREE.Vector3(x, 0, z).applyAxisAngle(Y, MASA_YON).add(new THREE.Vector3(mx, 0, mz));
+  const ZAR_YER = masaYeri(.84, .42);
+  const ZAR_BOY = .3;
   statik.push(
     koy(kutu(2.1, .09, 1.0, .04), C.sari, [jx, .74, jz]),
     ...[[-.95, -.4], [.95, -.4], [-.95, .4], [.95, .4]].map(([a, b]) => koy(kutu(.09, .7, .09, .03), C.gri, [jx + a, .35, jz + b])),
@@ -2974,23 +3037,120 @@ async function ucKur(kademe) {
   })();
   sahne.add(tikir.kok);
 
-  // Gecelerin panoları: görsel çerçevenin içinde, ışıktan etkilenmeyen bir yüzeyde durur (renkleri görseldeki gibi kalır)
-  const yukleyici = new THREE.TextureLoader();
-  const panoGeo = new THREE.PlaneGeometry(PANO, PANO);
-  const panolar3B = PANOLAR.map(({ ad, x, z, y, yon }) => {
-    const d = yukleyici.load(`resimler/${ad}.jpg`);
-    d.colorSpace = THREE.SRGBColorSpace;
-    d.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    const m = new THREE.Mesh(panoGeo, new THREE.MeshBasicMaterial({ map: d }));
-    m.position.set(x + Math.sin(yon) * .085, y + PANO / 2 + .08, z + Math.cos(yon) * .085);
-    m.rotation.y = yon;
+  // Sıra sende: beş hamur alet (oyun kutusu, oyun kolu, kupa, bilgisayar, soru kutusu); her biri tek çizim, kameraya bakar
+  const kupaGeo = (s) => birlestir([
+    koy(torna([[0, 0], [.2, 0], [.2, .05], [.07, .08], [.05, .22], [.07, .27], [.2, .34], [.25, .55], [.23, .57], [0, .57]], 22), C.sari, [0, 0, 0], [0, 0, 0], s),
+    koy(simit(.09, .026, Math.PI, 10), C.sari, [-.24 * s, .44 * s, 0], [0, 0, Math.PI / 2], s),
+    koy(simit(.09, .026, Math.PI, 10), C.sari, [.24 * s, .44 * s, 0], [0, 0, -Math.PI / 2], s)
+  ]);
+  const ALET_GEO = {
+    kutu: () => birlestir([koy(kutu(.46, .13, .34, .03), C.kirmizi, [0, .065, 0]), koy(silindir(.07, .07, .014, 18), C.sari, [-.1, .137, -.02]), koy(silindir(.08, .08, .014, 3), C.mavi, [.11, .137, .02], [0, Math.PI / 2, 0])]),
+    kol: () => birlestir([koy(kutu(.36, .09, .17, .045), C.gri, [0, .07, 0]), koy(kure(.075, 10, 8), C.gri, [-.15, .06, .06]), koy(kure(.075, 10, 8), C.gri, [.15, .06, .06]), koy(kutu(.1, .022, .03, .008), C.zemin, [-.09, .12, -.01]), koy(kutu(.03, .022, .1, .008), C.zemin, [-.09, .12, -.01]), koy(kure(.024, 8, 6), C.kirmizi, [.07, .12, -.02]), koy(kure(.024, 8, 6), C.kirmizi, [.12, .12, .02])]),
+    kupa: () => kupaGeo(.55),
+    bilgisayar: () => birlestir([koy(kutu(.38, .28, .22, .04), C.yazi, [0, .2, -.03]), koy(kutu(.3, .2, .02, .02), C.zemin, [0, .21, .085]), koy(silindir(.05, .05, .012, 3), C.sari, [0, .21, .098], [Math.PI / 2, Math.PI / 2, 0]), koy(kutu(.4, .04, .15, .015), C.gri, [0, .02, .15])]),
+    soru: () => birlestir([koy(kutu(.3, .3, .3, .04), C.mavi, [0, .15, 0]), koy(simit(.055, .022, Math.PI * 1.5, 14), C.yazi, [0, .2, .152], [0, 0, -Math.PI / 2]), koy(silindir(.022, .022, .05, 8), C.yazi, [0, .12, .152]), koy(kure(.026, 8, 6), C.yazi, [0, .07, .152])])
+  };
+  const aletler3B = {};
+  Object.entries(ALET_GEO).forEach(([ad, f]) => {
+    const n = mesh(yerlestir(f(), [0, 0, 0], [0, 0, 0], 1.3));
+    n.position.copy(aletEvleri[ad]);
+    n.userData.yon = Math.atan2(.15 - n.position.x, 4.7 - n.position.z);
+    n.rotation.y = n.userData.yon;
+    sahne.add(n);
+    aletler3B[ad] = n;
+  });
+
+  // Turnuva kürsüsünün simgeleri: 1. basamakta Bug Avı'nın kırmızı böceği, 2.'de Böcek İstilası'nın kare kare sarı böceği,
+  // 3.'de Ateşböceği; basınca o oyun açılır
+  const SEMBOL_GEO = [
+    () => birlestir([
+      koy(kure(.2, 16, 12), C.kirmizi, [0, .15, 0], [0, 0, 0], [1, .72, 1.15]),
+      koy(kutu(.024, .02, .4, .01), C.zemin, [0, .292, -.02]),
+      koy(kure(.1, 12, 8), C.zemin, [0, .14, .23]),
+      koy(kure(.04, 8, 6), C.sari, [-.09, .26, -.06]), koy(kure(.04, 8, 6), C.sari, [.09, .26, .06]), koy(kure(.035, 8, 6), C.sari, [.085, .24, -.13]),
+      koy(silindir(.012, .012, .16, 6), C.zemin, [-.05, .26, .3], [.7, 0, .35]), koy(silindir(.012, .012, .16, 6), C.zemin, [.05, .26, .3], [.7, 0, -.35]),
+      koy(kure(.026, 6, 4), C.sari, [-.085, .32, .35]), koy(kure(.026, 6, 4), C.sari, [.085, .32, .35])
+    ]),
+    () => birlestir(['.x...x.', '..xxx..', '.xxxxx.', 'xx.x.xx', 'x.x.x.x'].flatMap((satir, r) => [...satir].map((c, n) => (c === 'x'
+      ? koy(kutu(.074, .074, .09, .014), C.sari, [(n - 3) * .076, .42 - r * .076, 0]) : null)).filter(Boolean))),
+    () => birlestir([
+      koy(kapsul(.07, .16), C.mavi, [0, .2, 0], [0, 0, Math.PI / 2]),
+      koy(kure(.08, 12, 8), C.mavi, [.15, .23, 0]),
+      koy(kure(.028, 8, 6), C.yazi, [.2, .26, .045]), koy(kure(.028, 8, 6), C.yazi, [.2, .26, -.045]),
+      koy(kure(.15, 12, 8), C.kirmizi, [-.02, .29, .1], [.35, 0, 0], [1, .14, .6]),
+      koy(kure(.15, 12, 8), C.kirmizi, [-.02, .29, -.1], [-.35, 0, 0], [1, .14, .6]),
+      koy(kure(.075, 12, 8), C.sari, [-.17, .19, 0])
+    ])
+  ];
+  const semboller3B = SEMBOL_GEO.map((f, j) => {
+    const m = mesh(yerlestir(f(), [0, 0, 0], [0, 0, 0], 1.25));
+    m.userData.ev = kursuYeri(BASAMAK[j].x, BASAMAK[j].h);
+    m.position.copy(m.userData.ev);
+    m.rotation.y = KURSU_YON;
     sahne.add(m);
     return m;
   });
 
+  // Masanın kartları: arkası kırmızı hamur, yüzü tarayıcıda çizilen kart (gün, ay, saat, gecenin adı). Kapalıyken yüzü masaya döner;
+  // açılınca kalkar ve yüzünü kameraya çevirir
+  const KART_W = .42, KART_H = .6;
+  const kartGovde = koy(kutu(KART_W, KART_H, .03, .02), C.kirmizi);
+  const kartYuzGeo = new THREE.PlaneGeometry(KART_W - .04, KART_H - .04);
+  const kartlar3B = MASA.kartlar.map(({ e, b }, j) => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 362;
+    const k = c.getContext('2d');
+    const doku = new THREE.CanvasTexture(c);
+    doku.colorSpace = THREE.SRGBColorSpace;
+    const ciz = () => {
+      k.fillStyle = RENK.yazi;
+      k.fillRect(0, 0, 256, 362);
+      k.strokeStyle = RENK.mavi;
+      k.lineWidth = 12;
+      k.strokeRect(14, 14, 228, 334);
+      k.fillStyle = RENK.mavi;
+      k.beginPath();
+      k.arc(54, 58, 16, 0, Math.PI * 2);
+      k.fill();
+      k.fillStyle = RENK.zemin;
+      k.textAlign = 'center';
+      k.font = '800 118px "Bricolage Grotesque", sans-serif';
+      k.fillText(String(b.g), 128, 186);
+      k.font = '700 34px "Bricolage Grotesque", sans-serif';
+      k.fillText(AYLAR[b.a], 128, 228);
+      k.font = '400 22px "Space Mono", monospace';
+      k.fillText(b.saat, 128, 262);
+      k.font = '700 23px "Bricolage Grotesque", sans-serif';
+      const satirlar = [];
+      e.ad.split(' ').forEach((s) => {
+        const son = satirlar[satirlar.length - 1];
+        if (son && k.measureText(`${son} ${s}`).width < 196) satirlar[satirlar.length - 1] = `${son} ${s}`;
+        else satirlar.push(s);
+      });
+      satirlar.slice(0, 2).forEach((s, i) => k.fillText(s, 128, 300 + i * 27));
+      doku.needsUpdate = true;
+    };
+    ciz();
+    if (document.fonts) document.fonts.ready.then(() => { if (aktif) ciz(); });
+    const g = new THREE.Group();
+    g.rotation.order = 'YXZ';
+    const govde = mesh(kartGovde);
+    g.add(govde);
+    const yuz = new THREE.Mesh(kartYuzGeo, new THREE.MeshBasicMaterial({ map: doku, color: K(['yazi', .9], ['zemin', .1]) }));
+    yuz.position.z = .017;
+    g.add(yuz);
+    const p = masaYeri((j - 1) * .5 - .12, -.18);
+    g.position.set(p.x, MASA_UST + .016, p.z);
+    g.rotation.set(Math.PI / 2, MASA_YON + (j - 1) * -.12, 0);
+    g.userData.p = 0;
+    sahne.add(g);
+    return g;
+  });
+
   // Masa: zar; atılınca kısa bir dönüş yapar, sonra çıkan sayı üste gelir
   const zar3B = mesh(zarGeo(ZAR_BOY));
-  zar3B.position.set(ZAR_YER.x, .16 + ZAR_BOY / 2, ZAR_YER.z);
+  zar3B.position.set(ZAR_YER.x, MASA_UST + ZAR_BOY / 2, ZAR_YER.z);
   sahne.add(zar3B);
   const zarHedefQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...ZAR_YUZLERI[MASA.deger]), Y);
   zar3B.quaternion.copy(zarHedefQ);
@@ -3131,7 +3291,7 @@ async function ucKur(kademe) {
   golgeGeo.rotateX(-Math.PI / 2);
   const GOLGELER = [
     { nesne: tikir.kok, boy: .9, zemin: .125 },
-    { nesne: zar3B, boy: .62, zemin: .165 }
+    { nesne: zar3B, boy: .46, zemin: MASA_UST + .005 }
   ];
   const golgeMesh = new THREE.InstancedMesh(golgeGeo, new THREE.MeshBasicMaterial({ map: golgeDokusu, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), GOLGELER.length);
   golgeMesh.frustumCulled = false;
@@ -3140,7 +3300,7 @@ async function ucKur(kademe) {
   // Uzaktaki küçük nesneler çizilmez: kamera yol boyunca baktığı için çoğu nesne görüş alanında kalır;
   // telefonda çizim çağrısı bütçesi (30'un altı) böyle korunur. Uzaklık kademeye göre değişir
   const UZAK = yuksek ? 22 : 10;
-  const kucukler = [...panolar3B, zar3B, ekran3B, tus3B, botlar, ates3B];
+  const kucukler = [...semboller3B, ...kartlar3B, zar3B, ekran3B, tus3B, botlar, ates3B];
   kucukler.forEach((o) => { o.userData.merkez = o === botlar ? new THREE.Vector3(jx, .8, jz) : o.position; });
 
   // Işık: sıcak ana ışık (gölgeli), yarım küre ışığı ve duraktan durağa renk değiştiren bir lamba; gök rengi ve sis birlikte değişir
@@ -3177,10 +3337,10 @@ async function ucKur(kademe) {
   // Kamera durakları: konum, bakış noktası ve ekrandaki odak (geniş ekran / telefon); yazılar solda, nesne sağda durur
   const KAM = [
     { k: [1.2, 1.65, 8.2], b: [-2.0, 1.45, -22], o: [.5, .5] },
-    { k: [.15, 1.62, 4.7], b: [0, .8, .35], o: [.67, .52], m: [.5, .64] },
-    { k: [-6.0, 2.0, -1.6], b: [-6.3, 1.5, -7.4], o: [.68, .6], m: [.5, .66] },
-    { k: [-1.0, 2.2, -7.3], b: [-1.4, 1.3, -13.2], o: [.68, .6], m: [.5, .66] },
-    { k: [4.6, 2.3, -13.3], b: [4.7, 1.7, -19.4], o: [.68, .6], m: [.5, .66] },
+    { k: [.15, 1.62, 4.7], b: [0, .62, .5], o: [.67, .52], m: [.5, .64] },
+    { k: [-6.3, 2.05, -1.7], b: [-6.5, .95, -7.5], o: [.68, .6], m: [.5, .66] },
+    { k: [-1.0, 3.0, -8.7], b: [-1.7, .72, -13.1], o: [.68, .6], m: [.5, .66] },
+    { k: [4.7, 2.0, -14.2], b: [4.5, 1.15, -18.9], o: [.68, .6], m: [.5, .66] },
     { k: [0, 8.6, -19.5], b: [0, 0, -25.4], o: [.5, .56] },
     { k: [-.2, 2.1, -26.2], b: [-3.7, 1.35, -32.8], o: [.5, .5] },
     { k: [1.5, 1.6, -33.4], b: [1.5, 2.8, -75], o: [.5, .5] }
@@ -3200,6 +3360,9 @@ async function ucKur(kademe) {
     monitor: { nesne: ekran3B, durak: 4, y: 0, dik: [.94, .7] },
     derle: { nesne: tus3B, r: .26, durak: 4, y: .03 }
   };
+  Object.entries(aletler3B).forEach(([ad, n]) => { CAPALAR[ad] = { nesne: n, r: .3, durak: 1, y: .18 }; });
+  semboller3B.forEach((m, j) => { CAPALAR[`sembol-${j}`] = { nesne: m, r: .32, durak: 2, y: .24 }; });
+  kartlar3B.forEach((g, j) => { CAPALAR[`kart-${j}`] = { nesne: g, r: .3, durak: 3, y: 0 }; });
   const SICAKLAR = [...document.querySelectorAll('[data-sicak]')].map((el) => ({ el, ad: el.dataset.sicak, kap: el.closest('.odak'), gorunur: null }));
   let vurgu = null;
   SICAKLAR.forEach((s) => {
@@ -3233,6 +3396,8 @@ async function ucKur(kademe) {
   const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _renk = new THREE.Color();
   const kPoz = new THREE.Vector3(), bPoz = new THREE.Vector3(), odakPx = () => ch / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov) / 2);
   let u = DURUM.u, haritaAcik = false, haritaT = 0, tikirYaw = Math.PI, gizli = false;
+  let sonMakine = aktifMakine, makineZamani = -1e4;
+  const takvimOfset = new THREE.Vector2();
   let tepki = { tur: 0, t0: -1e4 };
 
   function ekranda(nesne, ofset) {
@@ -3311,14 +3476,29 @@ async function ucKur(kademe) {
     const faz = (s - DUR_S[i]) / ADIM[i];
     const simdi = performance.now();
     const konami = DURUM.konami && simdi - DURUM.konami < 1600 ? (simdi - DURUM.konami) / 1600 : -1;
-    const hop = Math.abs(Math.sin(faz * Math.PI)) * .17 * yuruyus + (konami >= 0 ? Math.abs(Math.sin(konami * Math.PI * 4)) * .25 : 0);
+    // Oyun salonunda seçili makine değişince Tıkır küçük bir sıçrayışla ona döner
+    if (aktifMakine !== sonMakine) { sonMakine = aktifMakine; makineZamani = simdi; }
+    const mz0 = (simdi - makineZamani) / 420;
+    const hop = Math.abs(Math.sin(faz * Math.PI)) * .17 * yuruyus + (konami >= 0 ? Math.abs(Math.sin(konami * Math.PI * 4)) * .25 : 0)
+      + (durak === 6 && mz0 < 1 ? Math.sin(mz0 * Math.PI) * .22 : 0);
     tikir.kok.position.set(_a.x, .12 + hop, _a.z);
+    // Takvimde üstüne gelinen buluşmanın gününe (bu ayın taşlarında) zıplayarak gider, bırakılınca bugünün taşına döner
+    let gunHedef = null;
+    if (DURUM.takvimGunu) { const [gy, ga, gg] = DURUM.takvimGunu.split('-').map(Number); if (gy === ty && ga === ta) gunHedef = gunYeri(gg); }
+    const tw = 1 - sinirla(Math.abs(u - 5) / .45, 0, 1);
+    const hx = gunHedef ? (gunHedef[0] - DUR[5][0]) * tw : 0, hz = gunHedef ? (gunHedef[1] - DUR[5][1]) * tw : 0;
+    const kalan = Math.hypot(hx - takvimOfset.x, hz - takvimOfset.y);
+    takvimOfset.x += (hx - takvimOfset.x) * (1 - Math.exp(-dt * 5));
+    takvimOfset.y += (hz - takvimOfset.y) * (1 - Math.exp(-dt * 5));
+    tikir.kok.position.x += takvimOfset.x;
+    tikir.kok.position.z += takvimOfset.y;
+    tikir.kok.position.y += Math.abs(Math.sin(simdi / 110)) * .2 * Math.min(1, kalan * 2.5);
     yol.getTangentAt(Math.min(1, s / YOL_L), _b);
     const d = f < .5 ? i : i + 1;
-    // Gece duraklarında Tıkır kameraya poz vermez, o gecenin panosuna döner: ziyaretçi onun omzunun üstünden bakar (kapaktaki gibi)
-    const pano = d >= 2 && d <= 4 ? PANOLAR[d - 2] : null;
+    // Gece duraklarında Tıkır kameraya poz vermez, o gecenin nesnesine döner (kürsü, masa, tezgâh); salonda seçili makineye bakar
+    const odak = d >= 2 && d <= 4 ? GECE_ODAK[d - 2] : d === 6 && aktifMakine >= 0 ? [M.salon[0] + (aktifMakine - 1) * 1.3, M.salon[1]] : null;
     const durakYonu = d === 0 ? Math.PI
-      : pano ? Math.atan2(pano.x - DUR[d][0], pano.z - DUR[d][1])
+      : odak ? Math.atan2(odak[0] - DUR[d][0], odak[1] - DUR[d][1])
       : Math.atan2(kamera.position.x - DUR[d][0], kamera.position.z - DUR[d][1]);
     const hedef = durakYonu + aciFarki(durakYonu, Math.atan2(_b.x, _b.z)) * yuruyus;
     tikirYaw += aciFarki(tikirYaw, hedef) * (1 - Math.exp(-dt * 9));
@@ -3332,20 +3512,65 @@ async function ucKur(kademe) {
     tikir.govde.scale.y = 1 + Math.sin(t * 2.2) * .012;
     // Kollar: yürürken sallanır; üç eşleşmeyi de kazanan ziyaretçi turnuvaya gelince ikisi de havada
     const salinim = Math.sin(faz * Math.PI) * .6 * yuruyus;
+    // Game jam'de Derle'ye basılınca iki kolunu sırayla kaldırıp tezahürat eder; elinde alet varsa sağ kolu önde tutar
     const sevinc = durak === 2 && TURNUVA.sampiyon && Math.abs(u - 2) < .3;
-    const sagHedef = sevinc ? -2.7 + Math.sin(t * 8) * .2 : -salinim;
-    const solHedef = sevinc ? -2.7 - Math.sin(t * 8) * .2 : salinim;
+    const jamde = durak === 4 && Math.abs(u - 4) < .3;
+    const tezahurat = jamde && JAM.asama === 'derleniyor';
+    const sagHedef = sevinc ? -2.7 + Math.sin(t * 8) * .2 : tezahurat ? -2.3 + Math.sin(t * 14) * .5 : ALET.elde ? -1.15 - salinim * .3 : -salinim;
+    const solHedef = sevinc ? -2.7 - Math.sin(t * 8) * .2 : tezahurat ? -2.3 - Math.sin(t * 14) * .5 : salinim;
     tikir.kolSag.rotation.x += (sagHedef - tikir.kolSag.rotation.x) * (1 - Math.exp(-dt * 10));
     tikir.kolSol.rotation.x += (solHedef - tikir.kolSol.rotation.x) * (1 - Math.exp(-dt * 10));
-    const bakY = IMLEC.x * .35, bakX = IMLEC.y * .12;
+    // Baş: imlece doğru hafifçe döner; game jam'de uçan ateşböceğini gözüyle izler
+    let bakY = IMLEC.x * .35, bakX = IMLEC.y * .12;
+    if (jamde && JAM.asama === 'oyun') {
+      ates3B.getWorldPosition(_c);
+      bakY = sinirla(aciFarki(tikirYaw + don, Math.atan2(_c.x - tikir.kok.position.x, _c.z - tikir.kok.position.z)), -1, 1);
+      bakX = -.25;
+    }
     tikir.kafa.rotation.y += (bakY - tikir.kafa.rotation.y) * (1 - Math.exp(-dt * 8));
     tikir.kafa.rotation.x += (bakX - tikir.kafa.rotation.x) * (1 - Math.exp(-dt * 8));
     tikir.kok.visible = u < 6.6 || haritaT > 0;
   }
 
-  // Sahnelerin nesneleri: zar ve derleme
+  // Sahnelerin nesneleri: aletler, kürsünün simgeleri, kartlar, zar ve derleme
   function nesneleriGuncelle(durak, dt, t) {
     const k = 1 - Math.exp(-dt * 10);
+    // Aletler: eldeki alet Tıkır'ın sağ elinde onunla yürür; Tıkır kulübe dönünce yerine konur
+    if (ALET.elde) {
+      if (Math.abs(u - 1) > .7) ALET.ayrildi = true;
+      else if (ALET.ayrildi && Math.abs(u - 1) < .25) { ALET.elde = null; TV.goster({ tur: 'yuz', ifade: 'mutlu' }); }
+    }
+    Object.entries(aletler3B).forEach(([ad, n]) => {
+      const elde = ALET.elde === ad;
+      if (elde) {
+        tikir.kolSag.updateWorldMatrix(true, false);
+        _c.set(0, -.42, .12);
+        tikir.kolSag.localToWorld(_c);
+        _c.y -= .12;
+      } else _c.copy(aletEvleri[ad]);
+      n.position.lerp(_c, elde ? 1 - Math.exp(-dt * 16) : k);
+      n.rotation.y += aciFarki(n.rotation.y, elde ? tikirYaw : n.userData.yon + (durak === 1 ? Math.sin(t * 1.3 + n.userData.yon * 5) * .12 : 0)) * k;
+      const olcek = elde ? .75 : vurgu === ad ? 1.16 : 1;
+      n.scale.setScalar(n.scale.x + (olcek - n.scale.x) * k);
+      n.visible = elde ? tikir.kok.visible : kamera.position.distanceTo(n.position) < UZAK;
+    });
+    // Kürsü simgeleri: basamağın üstünde hafifçe süzülür, kameraya dönüp sallanır; üstüne gelince büyür ve zıplar
+    semboller3B.forEach((m, j) => {
+      const ustunde = vurgu === `sembol-${j}`;
+      m.position.y = m.userData.ev.y + .05 + Math.sin(t * 2 + j * 2.1) * .035 + (ustunde ? Math.abs(Math.sin(t * 7)) * .1 : 0);
+      m.rotation.y = KURSU_YON + Math.sin(t * .8 + j) * .45;
+      m.scale.setScalar(m.scale.x + ((ustunde ? 1.22 : 1) - m.scale.x) * k);
+    });
+    // Kartlar: açılınca kalkar, yüzünü kameraya çevirir; kapanınca yüzü masaya döner
+    kartlar3B.forEach((g, j) => {
+      const kart = MASA.kartlar[j];
+      g.userData.p = sinirla(g.userData.p + (kart.acik ? 1 : -1) * dt / .5, 0, 1);
+      const p = g.userData.p, e = p * p * (3 - 2 * p);
+      const ustunde = vurgu === `kart-${j}` && !kart.acik;
+      g.rotation.x = Math.PI / 2 + (-.5 - Math.PI / 2) * e;
+      g.position.y = MASA_UST + .016 + (.3 - .016) * e + Math.sin(p * Math.PI) * .2 + (ustunde ? .05 : 0);
+      g.scale.setScalar(g.scale.x + ((ustunde ? 1.08 : 1) - g.scale.x) * k);
+    });
     // Masa: atışta zar zıplar ve kısa bir dönüş yapar, sonra çıkan sayı üste gelir
     if (MASA.atis !== sonAtis) {
       sonAtis = MASA.atis;
@@ -3355,9 +3580,9 @@ async function ucKur(kademe) {
     const at = (performance.now() - MASA.atis) / 550;
     if (at < 1) {
       zar3B.quaternion.premultiply(_q2.setFromAxisAngle(zarEksen, dt * 18 * (1 - at)));
-      zar3B.position.y = .16 + ZAR_BOY / 2 + Math.sin(at * Math.PI) * .5;
+      zar3B.position.y = MASA_UST + ZAR_BOY / 2 + Math.sin(at * Math.PI) * .45;
     } else {
-      zar3B.position.y = .16 + ZAR_BOY / 2;
+      zar3B.position.y = MASA_UST + ZAR_BOY / 2;
       zar3B.quaternion.slerp(zarHedefQ, k);
     }
     zar3B.scale.setScalar(zar3B.scale.x + ((vurgu === 'zar' ? 1.12 : 1) - zar3B.scale.x) * k);
@@ -3371,8 +3596,18 @@ async function ucKur(kademe) {
       p.position.lerpVectors(p.userData.dagin, p.userData.yer, e);
       p.position.y += Math.sin(e * Math.PI) * .3;
     });
-    ates3B.position.y = ATES_YER.y + (JAM.asama === 'oyun' || JAM.asama === 'hazir' ? .2 + Math.sin(t * 3) * .05 : 0);
-    ates3B.rotation.y = JAM.asama === 'oyun' ? Math.sin(t * 2) * .4 : 0;
+    // Derlenen ateşböceği oyun sırasında tezgâhın üstünde daireler çizerek uçar (Tıkır gözüyle izler), sonra yerine konar
+    if (JAM.asama === 'oyun') {
+      const ax = Math.cos(t * 1.6) * .7, az = -Math.sin(t * 1.6) * .35;
+      _c.set(ATES_YER.x + Math.sin(t * 1.6) * .7, ATES_YER.y + .45 + Math.sin(t * 3) * .08, ATES_YER.z + .45 + Math.cos(t * 1.6) * .35);
+      ates3B.position.lerp(_c, k);
+      ates3B.rotation.y += aciFarki(ates3B.rotation.y, Math.atan2(-az, ax)) * k;
+    } else {
+      _c.copy(ATES_YER);
+      if (JAM.asama === 'hazir') _c.y += .2 + Math.sin(t * 3) * .05;
+      ates3B.position.lerp(_c, k);
+      ates3B.rotation.y += aciFarki(ates3B.rotation.y, 0) * k;
+    }
     BOT_YERLERI.forEach(([x, y, zz], j) => {
       const zipla = JAM.asama === 'derleniyor' ? Math.abs(Math.sin(t * 9 + j * 1.3)) * .08 : 0;
       _m.compose(_a.set(jx + x, y + zipla, jz + zz), _q.setFromAxisAngle(Y, (j - 1) * -.5), _s.setScalar(1));

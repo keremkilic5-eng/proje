@@ -362,6 +362,8 @@ html.uc .sicak.gorunur { opacity: 1; pointer-events: auto; }
 html.uc .sicak:focus-visible { opacity: 1; outline: 3px solid var(--sari); outline-offset: 2px; }
 @media (hover: hover) { html.uc .sicak.gorunur:hover { box-shadow: 0 0 0 2px var(--rehber); } }
 html.uc .jam__ekran { border-radius: 8px; }
+/* Tahtadaki aletler, kürsünün oyun simgeleri ve masadaki kartlar yalnızca 3B dünyada vardır */
+html:not(.uc) :is(.alet, .sembol, .kart3) { display: none; }
 html.uc .salon__fon { visibility: hidden; }
 html.uc .salon::before { background: color-mix(in srgb, var(--zemin) 35%, transparent); }
 

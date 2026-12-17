@@ -75,6 +75,17 @@ Kullanıcının "Art of Subtraction" promptuyla yapıldı: yeni özellik eklenme
 - **Takvim:** açıklama ve "Takvimime ekle" fareyle bakanlar için yalnızca sıradaki, seçilen ya da üstüne gelinen buluşmada görünür (yer ayrılı kalır, liste kaymaz; klavyeyle gelince açılır; dokunmatikte hepsi görünür). Panel daha koyu, arkadaki tahta okumayı bozmuyor.
 - **Oyun salonu:** 1947 güvesi notu her zaman görünen bir paragraf değil; ilk Bug Avı oyununun sonunda bir kez söylenir. Sekmeler oyun ekranının üst kenarıyla hizalandı.
 - **Üyelerin oyunları:** "İğneye bas…" yönergesi ve kartlardaki "Bir kulüp üyesinin oyunu" satırı kaldırıldı (başlık bunu zaten söylüyor). Fareli geniş ekranda iğneler bağlantının kendisi; düz liste yalnızca telefonda görünür.
+## 17 Aralık gece yarısı: duraklarda Tıkır'ın oyuncakları (ne değişti)
+
+Kullanıcı, 3B tahtadaki durakların sıkıcı kaldığını, her durakta Tıkır'ın dokunabileceği şeyler olmasını istedi; yazılara ve düğmelere dokunulmadı.
+
+- **Sıra sende:** Tıkır'ın önüne beş hamur alet geri geldi (oyun kutusu, oyun kolu, kupa, bilgisayar, soru kutusu). Basınca Tıkır aleti eline alır ve onun durağına yürür: oyun kolu oyun salonuna, kupa turnuvaya, kutu masa gecesine, bilgisayar game jam'e, soru kutusu takvime. Kulübe dönünce aleti yerine koyar.
+- **Turnuva:** Görselli pano yerine üç basamaklı hamur kürsü. 1. basamakta Bug Avı'nın böceği, 2.'de Böcek İstilası'nın kare kare böceği, 3.'de Ateşböceği; basınca o oyun açılır.
+- **Masa oyunu gecesi:** Yuvarlak masada üç kapalı kart ve zar. Her kart takvimdeki bir masa oyunu gecesidir; çevrilince yüzünde günü, saati ve adı görünür, Tıkır da tarihi söyler.
+- **Game jam:** Pano kalktı. Derle'ye basınca Tıkır kollarını kaldırıp tezahürat eder; derlenen ateşböceği tezgâhın üstünde uçar, Tıkır gözüyle izler.
+- **Takvim ve oyun salonu:** Listede bir buluşmanın üstüne gelince Tıkır o günün taşına zıplar; salonda seçilen makineye döner.
+- Görünmez dokunma alanları yalnızca 3B dünyada vardır; 2.5B sürüm (hareket azaltma, WebGL yok) eskisi gibi görselleri gösterir. Telefonda çizim çağrısı 16–19 (sınır 30).
+
 ## Görsel dil
 
 - **Tarz:** Sinematik / 3D (Hafta 9, tarz 08). Siyaha yakın zemin, kırık beyaz yazı, bölüm başına en çok iki cümle. İlham: igloo.inc (kaydırınca ilerleyen film, sabitlenen sahneler) ve bruno-simon.com (elle itilip fırlatılan dünya, klavyeyle sürülen karakter, gezilebilen 3B dünya).
