@@ -9,6 +9,9 @@
   --soluk: color-mix(in srgb, var(--yazi) 72%, transparent);
   --rehber: color-mix(in srgb, var(--yazi) 45%, transparent);
   --cizgi: color-mix(in srgb, var(--yazi) 20%, transparent);
+  /* Hamur grisi: Tıkır'ın kafası ve oyun kolu; mavi, zemin ve kırık beyazdan karılır (yeni renk değil) */
+  --gri: color-mix(in srgb, color-mix(in srgb, var(--mavi) 50%, var(--zemin)) 72%, var(--yazi));
+  --golge: color-mix(in srgb, var(--zemin) 70%, transparent);
   --font: "Bricolage Grotesque", system-ui, sans-serif;
   --mono: "Space Mono", ui-monospace, monospace;
   /* Dört yazı boyu: anıt, başlık, öncü cümle, metin */
@@ -17,10 +20,14 @@
   --t3: clamp(1.25rem, 2vw, 1.625rem);
   --t4: 1.125rem;
   --kenar: clamp(1rem, 5vw, 4rem);
+  /* Tek hareket ölçeği: durum değişimi 200–600 ms, tek eğri */
+  --egri: cubic-bezier(.22, 1, .36, 1);
 }
 
 /* Temel ayarlar: sözcükler Bricolage, sayılar ve veriler Space Mono */
 *, *::before, *::after { box-sizing: border-box; }
+/* Harita açılıp sayfa kilitlenince kaydırma çubuğunun yeri boş kalır; sayfa yana kaymaz */
+html { scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--zemin);
@@ -28,6 +35,7 @@ body {
   font: 400 var(--t4)/1.5 var(--font);
   overflow-x: clip;
 }
+html.kilitli { overflow: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 ::selection { background: var(--sari); color: var(--zemin); }
@@ -35,6 +43,7 @@ a { color: inherit; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .atla { position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .75rem 1rem; background: var(--sari); color: var(--zemin); font-weight: 700; text-decoration: none; }
 .atla:focus { top: 1rem; }
+[hidden] { display: none !important; }
 
 /* Yazı ölçeği */
 .dev { margin: 0; font-size: var(--t1); font-weight: 800; line-height: .88; letter-spacing: -.035em; }
@@ -52,7 +61,7 @@ a { color: inherit; }
 }
 .dugme { background: var(--kirmizi); color: var(--yazi); }
 .dugme:hover { background: var(--yazi); color: var(--zemin); }
-.secim { background: none; color: var(--yazi); border-color: var(--rehber); }
+.secim { background: color-mix(in srgb, var(--zemin) 55%, transparent); color: var(--yazi); border-color: var(--rehber); }
 .secim:hover { border-color: var(--yazi); }
 .secim[aria-pressed="true"] { background: var(--sari); border-color: var(--sari); color: var(--zemin); }
 /* Ok düğmesi: kare içinde dolu üçgen */
@@ -76,7 +85,7 @@ a { color: inherit; }
 /* Basılı (sarı ya da krem) düğmenin içinde işaret koyu mürekkep olur; sarı üçgen sarı zeminde kaybolmaz */
 [aria-pressed="true"] .isaret { background: var(--zemin); }
 
-/* İlerleme çizgisi */
+/* İlerleme çizgisi ve üstündeki durak çentikleri */
 .ilerleme {
   position: fixed; inset: 0 0 auto 0; z-index: 60;
   height: 4px;
@@ -84,29 +93,127 @@ a { color: inherit; }
   transform-origin: left;
   transform: scaleX(0);
 }
+.ilerleme__duraklar { position: fixed; inset: 0 0 auto 0; z-index: 61; height: 4px; pointer-events: none; }
+.ilerleme__duraklar i { position: absolute; top: 0; width: 4px; height: 4px; background: var(--zemin); transform: translateX(-2px); }
 
-/* Sabit üst şerit ve menü: etkin bölümün altında sarı çizgi */
+/* Sabit üst şerit: yazılı bağlantılar ve haritayı açan hamur zar */
 .ust {
   position: fixed; inset: 4px 0 auto 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; gap: 1rem;
   padding: .25rem var(--kenar);
-  mix-blend-mode: difference;
 }
-.ust.menu-acik { mix-blend-mode: normal; }
-.ust.dolu { mix-blend-mode: normal; background: var(--zemin); }
-.marka, .menu a, .menu-ac {
+.ust.dolu { background: var(--zemin); }
+.marka, .menu a {
   display: inline-flex; align-items: center;
   min-height: 44px;
   color: var(--yazi);
   font: 700 var(--t4)/1 var(--font);
   text-decoration: none;
 }
-.marka { font-weight: 800; }
+.marka { margin-right: auto; font-weight: 800; }
 .menu { display: flex; gap: .25rem; }
 .menu a { padding: 0 .75rem; text-decoration: underline 3px transparent; text-underline-offset: 9px; }
 .menu a:hover { text-decoration-color: var(--yazi); }
 .menu a[aria-current] { text-decoration-color: var(--sari); }
-.menu-ac { display: none; padding: 0 1rem; border: 2px solid var(--yazi); background: var(--zemin); cursor: pointer; }
+/* Filmin üstünde şerit okunur kalsın diye yazıların altında hafif gölge */
+.ust:not(.dolu) .marka, .ust:not(.dolu) .menu a { text-shadow: 0 1px 12px var(--zemin), 0 0 2px var(--zemin); }
+
+/* Menü düğmesi: beş noktalı hamur zar; basınca yuvarlanır, harita açılır */
+.harita-ac {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-width: 48px; min-height: 48px; padding: 0 .25rem;
+  border: 0; background: none; color: var(--yazi);
+  font: 700 var(--t4)/1 var(--font); cursor: pointer;
+}
+.zar-yuz {
+  display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center;
+  width: 38px; height: 38px; padding: 5px;
+  border-radius: 9px;
+  background: var(--yazi);
+  box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--zemin) 22%, transparent), 0 2px 10px var(--golge);
+  transition: transform .45s var(--egri);
+}
+.zar-yuz i { width: 6px; height: 6px; border-radius: 50%; background: var(--zemin); }
+.zar-yuz i:nth-child(1) { grid-area: 1 / 1; }
+.zar-yuz i:nth-child(2) { grid-area: 1 / 3; }
+.zar-yuz i:nth-child(3) { grid-area: 2 / 2; }
+.zar-yuz i:nth-child(4) { grid-area: 3 / 1; }
+.zar-yuz i:nth-child(5) { grid-area: 3 / 3; }
+.harita-ac:hover .zar-yuz { transform: rotate(-14deg); }
+.harita-ac[aria-expanded="true"] .zar-yuz { transform: rotate(90deg); }
+.harita-ac__ad { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Gezegen haritası: masaüstünde tahtanın üstten görünüşü, telefonda alttan açılan panel */
+.harita { position: fixed; inset: 0; z-index: 80; }
+.harita::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--zemin) 88%, transparent); }
+html.uc .harita::before { background: color-mix(in srgb, var(--zemin) 30%, transparent); }
+/* Harita açıkken sayfanın yazıları çekilir (sayfa zaten kilitli ve etkisiz): geniş ekranda harita tek başına okunur, 3B'de tahta görünür */
+main, .alt { transition: opacity .3s var(--egri); }
+html.uc.harita-acik main, html.uc.harita-acik .alt { opacity: 0; }
+@media (min-width: 768px) { html.harita-acik main, html.harita-acik .alt { opacity: 0; } }
+.harita__kutu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 5.5rem var(--kenar) 2rem; }
+.harita__tutamak { display: none; }
+.harita__ad { margin: 0; font-size: var(--t4); font-weight: 700; color: var(--soluk); }
+.harita__nav { position: relative; min-height: 0; }
+.harita__cizim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.harita__yol { fill: none; stroke: var(--yazi); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 0 34; opacity: .5; vector-effect: non-scaling-stroke; }
+html.uc .harita__cizim { display: none; }
+.harita__duraklar { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+/* Geniş ekranda taş noktanın tam üstünde, adı altında; komşu adlar çakışmasın diye her ikinci durağın adı taşın üstündedir */
+.harita__duraklar li { position: absolute; left: calc(var(--x, .5) * 100%); top: calc(var(--y, .5) * 100%); transform: translate(-50%, -22px); }
+.harita__duraklar li.ust-ad { transform: translate(-50%, calc(-100% + 22px)); }
+.harita__duraklar a {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  min-height: 48px; padding: 0;
+  color: var(--yazi); text-align: center; text-decoration: none;
+  font: 800 var(--t3)/1.1 var(--font);
+  text-shadow: 0 1px 10px var(--zemin), 0 0 3px var(--zemin);
+}
+.harita__duraklar li.ust-ad a { flex-direction: column-reverse; gap: .9rem; }
+.harita__durak-ad { white-space: nowrap; }
+.harita__duraklar a:hover .harita__durak-ad { text-decoration: underline 3px var(--yazi); text-underline-offset: 6px; }
+/* Durak taşı: düz krem daire; gecelerde kendi biçimi. Etkin durakta üstünde sarı piyon (Tıkır) */
+.harita__isaret { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--yazi); box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--zemin) 25%, transparent); }
+.harita__isaret--turnuva { border-radius: 4px; background: var(--kirmizi); }
+.harita__isaret--masa { background: var(--mavi); }
+.harita__isaret--jam { border-radius: 0; background: var(--sari); clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
+[aria-current="location"] .harita__isaret::after {
+  content: ""; position: absolute; left: 50%; bottom: 55%;
+  width: 22px; height: 30px; transform: translateX(-50%);
+  background: var(--sari);
+  clip-path: polygon(50% 0, 72% 12%, 72% 34%, 62% 44%, 100% 100%, 0 100%, 38% 44%, 28% 34%, 28% 12%);
+  filter: drop-shadow(0 2px 3px var(--zemin));
+}
+[aria-current="location"] .harita__durak-ad { color: var(--sari); }
+/* Gezilen durağa basılan hamur damga: taşın kenarında küçük halka */
+.harita__duraklar li[data-gezildi] .harita__isaret::before {
+  content: ""; position: absolute; right: -6px; top: -6px;
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 3px solid var(--zemin); background: var(--sari);
+}
+.harita__duraklar li[data-durak="4"] .harita__isaret::before { right: -10px; top: 2px; }
+.harita__sir { display: inline-block; width: 14px; height: 10px; margin-left: .4em; vertical-align: middle; background: var(--yazi); opacity: .85; }
+.harita__sir--guve { border-radius: 50% 50% 0 0; clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%); }
+.harita__sir--konami { width: 10px; height: 10px; transform: rotate(45deg); background: var(--sari); }
+.harita__sir--tikir { width: 12px; height: 12px; border-radius: 3px; background: var(--gri); box-shadow: inset 0 0 0 3px var(--yazi); }
+.harita__sir--harf { width: 10px; height: 14px; background: var(--kirmizi); clip-path: polygon(0 0, 30% 0, 30% 40%, 70% 0, 100% 0, 50% 50%, 100% 100%, 70% 100%, 30% 60%, 30% 100%, 0 100%); }
+.harita__kapat { justify-self: end; }
+/* Açılış: harita yumuşakça belirir, taşlar sırayla yere iner */
+.harita:not([hidden]) .harita__duraklar li { animation: tas-in .5s var(--egri) both; animation-delay: calc(var(--sira, 0) * 45ms); }
+@keyframes tas-in { from { opacity: 0; translate: 0 -14px; } }
+
+/* 3B tahta: bölümlerin arkasında sabit tuval; dünya hazır olunca belirir */
+.dunya3b {
+  position: fixed; inset: 0 auto auto 0; z-index: 0;
+  display: block; width: 100%; height: 100vh; height: 100lvh;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .6s var(--egri), visibility 0s .6s;
+}
+html.uc .dunya3b { opacity: 1; visibility: visible; transition: opacity .6s var(--egri); }
+main, .alt { position: relative; z-index: 1; }
+/* 3B'de ekran kenarına taşan bir sıcak nokta sayfayı yana kaydırmasın: main yanlardan kırpılır (kaydırma alanı açmadan) */
+main { overflow-x: clip; }
 
 /* Bölüm iskeleti: her bölüm en az bir ekran */
 .bolum {
@@ -115,9 +222,6 @@ a { color: inherit; }
   min-height: 100svh;
   padding: clamp(6rem, 14vh, 9rem) var(--kenar) clamp(4rem, 10vh, 6rem);
 }
-
-/* Lenis yumuşak kaydırma için temel ayar */
-html.lenis, html.lenis body { height: auto; }
 
 /* 1. Açılış: geniş ekranda 400vh boyunca kaydırılan film, sahne yapışkan kalır */
 .acilis { position: relative; height: 400vh; }
@@ -130,7 +234,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .acilis__video, .acilis__tuval { display: none; }
 }
-.acilis__sahne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.acilis__sahne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--zemin); }
 .acilis__kapak, .acilis__video, .acilis__tuval {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -160,47 +264,219 @@ html.lenis, html.lenis body { height: auto; }
   background: color-mix(in srgb, var(--zemin) 50%, transparent);
 }
 
-/* 2. Kulüp */
+/* 3B dünyanın üstündeki yazılar: ışık değişse de okunur kalsın diye yumuşak koyu hale */
+html.uc .durak :is(h2, h3, p, .eslesme__ad) { text-shadow: 0 1px 14px var(--zemin), 0 0 3px var(--zemin); }
+
+/* Sahne kutuları (odak): 2.5B sürümde nesneler burada çizilir; 3B'de kutu boş kalır, kamera nesneyi buraya yerleştirir */
+.odak { position: relative; }
+
+/* 2. Sıra sende: solda söz ve düğmeler, sağda Tıkır ve beş nesne */
 .kulup {
-  display: grid; grid-template-columns: 1.4fr 1fr;
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center; gap: clamp(1rem, 4vw, 4rem);
 }
-.kulup__tikir { width: min(100%, 30rem); justify-self: center; }
+.kulup__metin { display: grid; justify-items: start; gap: 1.5rem; }
+.kulup__soz { max-width: 30ch; min-height: 3.9em; margin: 0; font-size: var(--t3); line-height: 1.3; }
+.kulup__dugmeler, .kulup__baglar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.kulup__cagri { display: grid; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--cizgi); }
+.kulup__gece { display: flex; align-items: baseline; gap: .45em; margin: 0; font: 400 var(--t4)/1.3 var(--font); color: var(--soluk); }
+/* Elle çizilmiş fotoğraf makinesi: köşeli gövde, yuvarlak mercek */
+.kamera { position: relative; width: 22px; height: 18px; border: 2.5px solid currentColor; border-radius: 6px; }
+.kamera::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border: 2.5px solid currentColor; border-radius: 50%; transform: translate(-50%, -50%); }
+.kamera::after { content: ""; position: absolute; right: 2px; top: 2px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.kulup__sahne { height: min(78vh, 46rem); min-height: 22rem; }
+/* Dönme ve yaklaşma televizyonun ortasından: Tıkır nesneye döner; Instagram'da ekranı büyür */
+.kulup__tikir-kutu { position: absolute; left: 50%; top: 2%; width: min(62%, 30rem); aspect-ratio: 1; transform: translateX(-50%); transform-origin: 48% 39%; transition: rotate .5s var(--egri), scale .5s var(--egri); }
+.kulup__tikir-kutu.yakin { scale: 1.45; z-index: 1; }
+.kulup__tikir { width: 100%; height: 100%; }
+/* Tıkır'ın televizyon ekranı: görseldeki ekranın tam üstünde, ifadesi ve yazısı tuvale çizilir */
+.tv { position: absolute; left: 36.1%; top: 28.9%; width: 24.4%; height: 19.6%; border-radius: 12% / 15%; }
+.nesneler { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.nesneler li { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); transform: translate(-50%, -50%); pointer-events: auto; }
+.nesneler li:nth-child(1) { --x: .14; --y: .78; }
+.nesneler li:nth-child(2) { --x: .32; --y: .9; }
+.nesneler li:nth-child(3) { --x: .5; --y: .95; }
+.nesneler li:nth-child(4) { --x: .68; --y: .9; }
+.nesneler li:nth-child(5) { --x: .86; --y: .78; }
+.nesne {
+  position: relative;
+  display: grid; place-items: center;
+  width: clamp(64px, 8vw, 96px); height: clamp(64px, 8vw, 96px);
+  padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  font-size: clamp(64px, 8vw, 96px);
+  transition: translate .45s var(--egri), scale .45s var(--egri);
+}
+/* Nesnenin altında yumuşak gölge: yerde duruyor */
+.nesne::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 4%; height: 10%; border-radius: 50%; background: var(--golge); z-index: -1; }
+.nesne:hover { translate: 0 -6px; }
+.nesne[aria-pressed="true"] { translate: 0 -14px; scale: 1.08; }
+.nesne.elde { translate: var(--el-x, 0) var(--el-y, -40%); scale: .8; }
+
+/* Bauhaus biçimli hamur nesneler (2.5B): her biri 1em kutuya çizilir */
+.bicim { position: relative; display: block; width: .8em; height: .8em; }
+/* Masa oyunu kutusu: kırmızı kapak, üstünde sarı daire ve mavi üçgen */
+.bicim--kutu { height: .56em; margin-top: .12em; border-radius: .05em; background: var(--kirmizi); box-shadow: inset 0 -.07em 0 color-mix(in srgb, var(--zemin) 30%, transparent); }
+.bicim--kutu::before { content: ""; position: absolute; left: 14%; top: 22%; width: .2em; height: .2em; border-radius: 50%; background: var(--sari); }
+.bicim--kutu::after { content: ""; position: absolute; right: 14%; top: 20%; width: .24em; height: .22em; background: var(--mavi); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* Oyun kolu: gri gövde, koyu artı, iki kırmızı düğme */
+.bicim--kol { height: .46em; margin-top: .16em; border-radius: .2em .2em .26em .26em; background: var(--gri); box-shadow: inset 0 -.06em 0 color-mix(in srgb, var(--zemin) 30%, transparent); }
+.bicim--kol::before { content: ""; position: absolute; left: 14%; top: 26%; width: .2em; height: .2em; background: var(--zemin); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.bicim--kol::after { content: ""; position: absolute; right: 26%; top: 22%; width: .09em; height: .09em; border-radius: 50%; background: var(--kirmizi); box-shadow: .11em .1em 0 var(--kirmizi); }
+/* Kupa: arkada kulpları veren sarı halka, önünde kâse, ayak ve taban tek parça */
+.bicim--kupa::before { content: ""; position: absolute; left: 8%; top: 10%; width: 84%; height: 30%; border: .06em solid var(--sari); border-radius: 45%; }
+.bicim--kupa::after { content: ""; position: absolute; inset: 0; background: var(--sari); clip-path: polygon(22% 6%, 78% 6%, 77% 24%, 73% 36%, 66% 45%, 57% 52%, 57% 72%, 75% 84%, 75% 96%, 25% 96%, 25% 84%, 43% 72%, 43% 52%, 34% 45%, 27% 36%, 23% 24%); }
+/* Bilgisayar: krem kasa, koyu ekran, ekranda sarı üçgen; altında gri klavye */
+.bicim--bilgisayar { height: .5em; margin-top: .02em; border: .06em solid var(--yazi); border-radius: .06em; background: var(--zemin); }
+.bicim--bilgisayar::before { content: ""; position: absolute; left: 50%; top: 50%; width: .14em; height: .16em; background: var(--sari); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translate(-40%, -50%); }
+.bicim--bilgisayar::after { content: ""; position: absolute; left: -12%; right: -12%; top: calc(100% + .07em); height: .1em; border-radius: .03em; background: var(--gri); }
+/* Soru işaretli kutu: mavi küp, krem soru işareti */
+.bicim--soru { width: .62em; height: .62em; border-radius: .06em; background: var(--mavi); box-shadow: inset 0 -.07em 0 color-mix(in srgb, var(--zemin) 30%, transparent); }
+.bicim--soru::before { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 .44em/1 var(--font); color: var(--yazi); }
+
+/* Ucan güve (sır): kutudan çıkıp göğe uçar */
+.guve-ucan { position: absolute; left: 86%; top: 70%; width: 72px; pointer-events: none; }
 
 /* 3. Oyun geceleri: dar ekranda ve hareket azaltmada alt alta bloklar */
 .geceler__sahneler { display: grid; gap: clamp(3rem, 8vh, 6rem); margin-top: clamp(2rem, 6vh, 4rem); }
-.sahne { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
-.sahne__resim {
-  width: min(100%, 36rem);
-  -webkit-mask-image: radial-gradient(closest-side, black 72%, transparent);
-  mask-image: radial-gradient(closest-side, black 72%, transparent);
-}
-.sahne h3 { display: flex; align-items: baseline; gap: .3em; margin: 0; font-size: var(--t2); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
-.sahne h3 .isaret { width: .4em; height: .4em; }
-.sahne p { max-width: 26ch; margin: 1rem 0 0; font-size: var(--t3); line-height: 1.3; }
+.sahne { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.sahne__resim { display: none; }
+.sahne__metin { display: grid; justify-items: start; gap: 1rem; }
+.sahne h3 { display: flex; align-items: baseline; gap: .3em; margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.25rem); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
+.sahne h3 .isaret { width: .45em; height: .45em; }
+.sahne__metin > p { max-width: 30ch; margin: 0; font-size: var(--t3); line-height: 1.3; }
+.sahne__odak { height: min(64vh, 34rem); min-height: 20rem; }
 .noktalar { display: none; }
+/* JavaScript yoksa sahne görselleri görünür; etkileşimli nesneler yalnızca script ile çalışır */
+html:not(.js) .sahne__resim { display: block; width: min(100%, 36rem); }
+html:not(.js) .sahne__odak, html:not(.js) .kulup__sahne .nesneler, html:not(.js) .kulup__cagri, html:not(.js) .kulup__dugmeler, html:not(.js) .kartlar__hepsi { display: none; }
 
-/* Geniş ekranda sabitlenen sahneler (sınıfı script ekler): başlık solda, görsel sağda, noktalar kenarda */
+/* Geniş ekranda sabitlenen sahneler (sınıfı script ekler): başlık solda üstte, sahne nesnesi sağda, noktalar kenarda */
 .geceler.sabit { height: 100vh; min-height: 0; padding: 0; overflow: hidden; }
-.geceler.sabit .geceler__baslik {
-  position: absolute; left: var(--kenar); top: clamp(5rem, 13vh, 7rem); z-index: 1;
-  font-size: var(--t2);
-}
+.geceler.sabit .geceler__baslik { position: absolute; left: var(--kenar); top: clamp(4.5rem, 11vh, 6rem); z-index: 1; }
 .geceler.sabit .geceler__sahneler { position: absolute; inset: 0; margin: 0; display: block; }
-.geceler.sabit .sahne { position: absolute; inset: 0; padding: 0 calc(var(--kenar) + 2rem) 0 var(--kenar); }
-.geceler.sabit .sahne__resim { grid-column: 2; grid-row: 1; justify-self: center; width: auto; height: min(74vh, 42vw); }
-.geceler.sabit .sahne__metin { grid-column: 1; grid-row: 1; align-self: end; padding-bottom: 14vh; }
+.geceler.sabit .sahne { position: absolute; inset: 0; padding: clamp(9rem, 24vh, 12rem) calc(var(--kenar) + 3rem) 2.5rem var(--kenar); align-items: start; }
+.geceler.sabit .sahne:not(.etkin) { pointer-events: none; }
+.geceler.sabit .sahne__odak { align-self: center; height: min(70vh, 38rem); margin-top: -4rem; }
 .geceler.sabit .noktalar {
   position: absolute; right: calc(var(--kenar) - 16px); top: 50%; z-index: 1;
   display: flex; flex-direction: column;
   margin: 0; padding: 0; list-style: none;
   transform: translateY(-50%);
 }
-/* Noktalar: dolu daire; etkin sahne sarı, tıklanınca o sahneye gider */
-.noktalar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.noktalar button::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--rehber); }
-.noktalar button:hover::before { background: var(--yazi); }
-.noktalar button[aria-current="step"]::before { background: var(--sari); }
+/* Noktalar: her gecenin kendi biçimi; etkin sahne tam renk ve büyük, rolüne uyan gece sarı halkayla önce yanar */
+.noktalar button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.noktalar .isaret { width: 12px; height: 12px; opacity: .45; transition: opacity .3s, scale .3s var(--egri); }
+.noktalar button:hover .isaret { opacity: .8; }
+.noktalar button[aria-current="step"] .isaret { opacity: 1; scale: 1.5; }
+.noktalar button.rol-isik::after { content: ""; position: absolute; inset: 9px; border: 2px solid var(--sari); border-radius: 50%; }
+
+/* A. Turnuva: eşleşme satırları çizgiyle ayrılır; sayılar Space Mono; kazanılan satırın karesi dolar */
+.eslesmeler { display: grid; width: min(100%, 30rem); margin: .25rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--cizgi); }
+.eslesme { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; align-items: center; gap: .75rem; padding: .4rem 0; border-bottom: 1px solid var(--cizgi); }
+.eslesme__rakip { width: 44px; height: 44px; object-fit: contain; }
+.eslesme__ad { font-weight: 700; line-height: 1.15; }
+.eslesme__kim { display: block; font-weight: 400; color: var(--soluk); }
+.eslesme__skor { display: flex; align-items: baseline; gap: .2rem; font: 400 var(--t4)/1 var(--mono); color: var(--soluk); }
+.eslesme__skor b { font-weight: 700; color: var(--yazi); }
+.eslesme--kazandi .eslesme__skor b { color: var(--sari); }
+.eslesme__oyna { min-height: 44px; padding: .35rem .9rem; }
+.eslesme--kazandi .eslesme__oyna::before { content: ""; width: .5em; height: .5em; background: var(--kirmizi); }
+/* Kürsü (2.5B): kırmızı kare; kupa üstünde durur, tutulup kaldırılır, bırakınca düşer */
+.kursu { position: absolute; left: 50%; bottom: 10%; width: min(46%, 15rem); aspect-ratio: 1; transform: translateX(-50%); background: var(--kirmizi); box-shadow: inset 0 -12px 0 color-mix(in srgb, var(--zemin) 25%, transparent), 0 24px 40px -18px var(--zemin); }
+.kupa { position: absolute; left: 50%; bottom: calc(10% + min(46%, 15rem) - 6px); display: grid; place-items: end center; width: min(34%, 11rem); aspect-ratio: 1; margin-left: calc(min(34%, 11rem) / -2); padding: 0; border: 0; background: none; cursor: grab; font-size: min(28vw, 11rem); touch-action: none; }
+.kupa:active { cursor: grabbing; }
+.kupa .bicim { width: 1em; height: 1em; }
+.kupa.parlak .bicim { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sari) 70%, transparent)); }
+.konfeti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.konfeti i { position: absolute; left: 50%; top: 40%; width: 12px; height: 12px; background: var(--kirmizi); }
+.konfeti i:nth-child(4n + 2) { background: var(--sari); }
+.konfeti i:nth-child(4n + 3) { background: var(--mavi); }
+.konfeti i:nth-child(4n) { background: var(--yazi); }
+.konfeti i:nth-child(3n) { border-radius: 50%; }
+.konfeti i:nth-child(3n + 1) { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* B. Masa oyunu gecesi: yüzü kapalı kartlar çevrilir (CSS 3B); masa yukarıdan hafif eğik bir daire */
+/* Üç kart her genişlikte tek sırada; kartın boyu yüzündeki yazıya göre uzar, sırtı da aynı boyda kalır */
+.kartlar { display: flex; gap: .75rem; width: min(100%, 31rem); margin: .25rem 0 0; padding: 0; list-style: none; }
+.kart { position: relative; display: grid; flex: 1 1 0; min-width: 0; perspective: 800px; }
+.kart__ic { display: grid; min-height: 11.5rem; transform-style: preserve-3d; transition: transform .6s var(--egri), translate .3s var(--egri); }
+.kart.acik .kart__ic { transform: rotateY(180deg); }
+.kart__sirt, .kart__yuz { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; }
+.kart__sirt { display: grid; place-items: center; width: 100%; padding: 0; border: 2px solid color-mix(in srgb, var(--mavi) 70%, var(--yazi)); background: color-mix(in srgb, var(--mavi) 30%, var(--zemin)); cursor: pointer; }
+.kart__sirt::before { content: ""; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--mavi); box-shadow: 0 0 0 6px color-mix(in srgb, var(--mavi) 30%, var(--zemin)), 0 0 0 8px var(--mavi); }
+.kart__sirt:hover + .kart__yuz, .kart:has(.kart__sirt:hover) .kart__ic, .kart:has(.kart__sirt:focus-visible) .kart__ic { translate: 0 -6px; }
+.kart__yuz { display: grid; align-content: start; gap: .35rem; padding: .7rem .65rem; background: var(--yazi); color: var(--zemin); transform: rotateY(180deg); overflow-wrap: anywhere; }
+.kart__yuz b { font-size: 1rem; line-height: 1.1; }
+.kart__yuz span { font-size: .875rem; line-height: 1.25; }
+.kart__yuz time { font: 700 .8125rem/1.2 var(--mono); }
+.kart__yuz .secim { align-self: end; min-height: 44px; margin-top: auto; padding: .3rem .5rem; border-color: var(--zemin); background: none; color: var(--zemin); font-size: .875rem; }
+.kart.acik .kart__sirt { pointer-events: none; }
+.masa { position: absolute; left: 50%; top: 52%; width: min(88%, 30rem); aspect-ratio: 2 / 1.15; transform: translate(-50%, -50%); }
+.masa::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: color-mix(in srgb, var(--mavi) 28%, var(--zemin)); box-shadow: inset 0 0 0 8px var(--mavi), 0 26px 40px -20px var(--zemin); }
+.masa__alan { position: absolute; width: 30px; height: 18px; border-radius: 50%; background: var(--yazi); opacity: .85; transform: translate(-50%, -50%); }
+.masa__alan--kart { box-shadow: inset 0 0 0 5px var(--mavi); }
+.masa__piyon { position: absolute; z-index: 2; width: 26px; height: 36px; background: var(--sari); clip-path: polygon(50% 0, 72% 10%, 72% 32%, 62% 42%, 100% 100%, 0 100%, 38% 42%, 28% 32%, 28% 10%); transform: translate(-50%, -88%); transition: left .22s var(--egri), top .22s var(--egri); filter: drop-shadow(0 3px 2px var(--zemin)); }
+/* Zar: krem hamur kare, koyu noktalar; tutulup fırlatılır */
+.zar { position: absolute; left: 50%; top: 52%; z-index: 3; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+.zar:active { cursor: grabbing; }
+.zar__yuz { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; width: 100%; height: 100%; padding: 8px; border-radius: 14px; background: var(--yazi); box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--zemin) 22%, transparent), 0 8px 14px -6px var(--zemin); }
+.zar__yuz i { width: 10px; height: 10px; border-radius: 50%; background: var(--zemin); visibility: hidden; }
+.zar__yuz i.var { visibility: visible; }
+
+/* C. Game jam: monitörde gerçek kod; sarı üçgen tezgâh; büyük kırmızı Derle tuşu */
+.jam__ekran { position: absolute; left: 50%; top: 6%; width: min(78%, 30rem); aspect-ratio: 4 / 3; transform: translateX(-50%); padding: 12px; border: 0; border-radius: 14px; background: var(--yazi); box-shadow: inset 0 -8px 0 color-mix(in srgb, var(--zemin) 22%, transparent), 0 24px 40px -20px var(--zemin); cursor: default; }
+.jam__ekran[aria-disabled="false"] { cursor: pointer; }
+.jam__tuval { display: block; width: 100%; height: 100%; border-radius: 6px; background: var(--zemin); }
+.jam__tezgah { position: absolute; left: 50%; bottom: 4%; width: min(86%, 32rem); height: 30%; transform: translateX(-50%); }
+.jam__tezgah::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: var(--sari); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+/* Ateşböceğinin dört parçası aynı görselin dilimleri; script dağıtır, Derle'de yerlerine gelince görsel bütünlenir */
+.jam__parca { position: absolute; left: 50%; bottom: 30px; width: 96px; height: 96px; margin-left: -48px; background: url("resimler/atesbocegi.webp") 50% 50% / contain no-repeat; }
+.jam__parca--1 { clip-path: polygon(0 40%, 44% 40%, 44% 100%, 0 100%); }
+.jam__parca--2 { clip-path: polygon(30% 0, 70% 0, 70% 42%, 30% 42%); }
+.jam__parca--3 { clip-path: polygon(44% 40%, 64% 40%, 64% 100%, 44% 100%); }
+.jam__parca--4 { clip-path: polygon(64% 0, 100% 0, 100% 100%, 64% 100%, 64% 40%, 70% 40%, 70% 0); }
+.jam__bot { position: absolute; bottom: 24px; width: 34px; height: 34px; }
+.jam__bot:nth-of-type(1) { left: 12%; }
+.jam__bot:nth-of-type(2) { left: 46%; }
+.jam__bot:nth-of-type(3) { right: 12%; }
+.derle {
+  position: absolute; right: 4%; bottom: 8%; z-index: 2;
+  display: grid; place-items: center;
+  width: clamp(76px, 8vw, 96px); height: clamp(76px, 8vw, 96px); padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--kirmizi); color: var(--yazi);
+  box-shadow: inset 0 -8px 0 color-mix(in srgb, var(--zemin) 35%, transparent), 0 10px 18px -8px var(--zemin);
+  font: 800 var(--t4)/1 var(--font); cursor: pointer;
+  transition: translate .15s, box-shadow .15s;
+}
+.derle:hover { background: var(--yazi); color: var(--zemin); }
+.derle[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.derle:active, .derle.basili { translate: 0 5px; box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--zemin) 35%, transparent); }
+.jam__oyna { position: absolute; left: 4%; bottom: 8%; z-index: 2; }
+.jam__vitrin { display: grid; gap: .5rem; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--cizgi); }
+.jam__yapan { margin: 0; color: var(--soluk); }
+.jam__oyunlar { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* 3B dünya açıkken: 2.5B çizimleri gizlenir; sıcak noktalar 3B nesnelerin üstüne taşınan görünmez düğmelerdir */
+html.uc .kulup__tikir-kutu, html.uc .kursu, html.uc .konfeti, html.uc .masa, html.uc .jam__tezgah, html.uc .guve-ucan { visibility: hidden; }
+/* Düğme, sahne kutusunun sol üst köşesine göre konur (kutu sabitlenen bölümde de doğru ölçülür); script her karede taşır */
+html.uc .nesneler, html.uc .nesneler li { position: static; transform: none; }
+html.uc .sicak {
+  position: absolute; inset: 0 auto auto 0; z-index: 30;
+  width: var(--w, 64px); height: var(--h, 64px); margin: 0; padding: 0; aspect-ratio: auto;
+  border: 0; border-radius: 50%; background: none; box-shadow: none; color: transparent;
+  opacity: 0; pointer-events: none; transform: none; translate: 0 0; scale: 1; rotate: none;
+  transition: opacity .2s;
+}
+/* 3B'de düğmenin 2.5B görünümü saklanır; ekran okuyucunun okuduğu gizli ad (.gizli) kalır */
+html.uc .sicak > :not(.gizli) { visibility: hidden; }
+html.uc .sicak::after { display: none; }
+html.uc .sicak.gorunur { opacity: 1; pointer-events: auto; }
+html.uc .sicak:focus-visible { opacity: 1; outline: 3px solid var(--sari); outline-offset: 2px; }
+@media (hover: hover) { html.uc .sicak.gorunur:hover { box-shadow: 0 0 0 2px var(--rehber); } }
+html.uc .jam__ekran { border-radius: 8px; }
+html.uc .salon__fon { visibility: hidden; }
+html.uc .salon::before { background: color-mix(in srgb, var(--zemin) 35%, transparent); }
 
 /* 4. Takvim: solda ay ve biçim süzgeci, sağda buluşmalar */
 .takvim { display: grid; align-content: start; gap: clamp(2rem, 5vh, 3rem); }
@@ -209,6 +485,7 @@ html.lenis, html.lenis body { height: auto; }
 .takvim__bas { align-items: end; }
 .takvim__not { max-width: 40ch; margin: 0; color: var(--soluk); }
 .takvim__duzen { align-items: start; }
+html.uc .takvim__duzen { padding: 1.25rem; margin: -1.25rem; background: color-mix(in srgb, var(--zemin) 78%, transparent); }
 .takvim__ust { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .takvim__ay-adi { margin: 0; font-size: var(--t3); font-weight: 800; }
 .suzgec { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1rem; }
@@ -255,7 +532,6 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
 .etkinlik__not { color: var(--soluk); }
 .etkinlik .secim { justify-self: start; margin-top: .5rem; }
 .takvim__bos { margin: 1.25rem 0 0; }
-.takvim__bos[hidden] { display: none; }
 .takvim__bos .secim { margin-top: .75rem; }
 
 /* 5. Oyun salonu: gece görseli önünde; solda seçim, sağda makineler, sıradakinin kenarı görünür */
@@ -318,7 +594,6 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
   padding: 1.5rem; text-align: center;
   background: color-mix(in srgb, var(--zemin) 70%, transparent);
 }
-.ekran__perde[hidden] { display: none; }
 .ekran__yazi { max-width: 30ch; margin: 0; font-size: var(--t3); line-height: 1.3; }
 .ekran__yazi:empty { display: none; }
 .bocek, .ezilme {
@@ -326,7 +601,6 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
   width: clamp(64px, 9vw, 104px); height: clamp(64px, 9vw, 104px);
 }
 .bocek { padding: 0; border: 0; background: none; cursor: crosshair; touch-action: manipulation; }
-.bocek[hidden] { display: none; }
 .bocek img, .ezilme img { width: 100%; height: 100%; pointer-events: none; }
 /* Yakalanan yerde kalan ezilme izi ve +1 */
 .ezilme { pointer-events: none; }
@@ -366,12 +640,10 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
 .dunya__tikir { width: clamp(5rem, 10vw, 8rem); }
 /* Klavye ipucu yalnızca alan klavyeyle odaklanınca, alanın köşesinde görünür; fareyle tutan için harflerin kendisi yeter */
 .katil__ipucu { position: absolute; left: 1rem; top: 1rem; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.katil__ipucu[hidden] { display: none; }
 .dunya:focus-visible .katil__ipucu { width: auto; height: auto; max-width: calc(100% - 2rem); overflow: visible; clip-path: none; white-space: normal; font-family: var(--mono); color: var(--sari); }
 .katil__alt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
 .katil__yazi { margin: 0; }
 .katil__sirada { display: grid; justify-items: start; gap: .5rem; }
-.katil__sirada[hidden] { display: none; }
 .katil__sirada p { margin: 0; }
 .katil__ad { display: flex; align-items: baseline; gap: .45em; font-size: var(--t3); font-weight: 800; line-height: 1.15; }
 .katil__zaman { font-family: var(--mono); color: var(--soluk); }
@@ -410,6 +682,12 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
   font: 700 var(--t4)/1.3 var(--mono);
 }
 .tikir__mesaj:empty { display: none; }
+/* 3B dünyada köşe Tıkır'ı, tahtadaki Tıkır'ın üstünde görünmez bir düğmedir; mesaj başının yanında çıkar
+   (yeri betikte yazılır). Tahtadaki Tıkır ekranda değilken mesaj köşedeki yerinde kalır */
+html.uc .tikir { right: auto; bottom: auto; border-radius: 40%; translate: none; transition: opacity .3s, visibility .3s; }
+html.uc .tikir img { opacity: 0; }
+html.uc .tikir.cekil { opacity: 0; visibility: hidden; }
+html.uc .tikir:focus-visible { outline: 3px solid var(--sari); }
 
 /* 404 sayfası: Tıkır ve dönüş bağlantısı */
 .yok {
@@ -423,7 +701,8 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
 
 /* Hareket azaltmada geçişler anında olur */
 @media (prefers-reduced-motion: reduce) {
-  .tikir, .makine { transition: none; }
+  .tikir, .makine, .nesne, .kart__ic, .masa__piyon, .jam__parca, .jam__bot, .zar-yuz, .kulup__tikir-kutu { transition: none; }
+  .harita:not([hidden]) .harita__duraklar li { animation: none; }
 }
 
 /* Orta genişlik: takvim ve oyun salonu tek sütun; salonda sıra başlık, sekmeler, makine, not, ses */
@@ -436,30 +715,57 @@ button.gun[aria-pressed="true"] { background: var(--yazi); color: var(--zemin); 
   .salon__not { order: 2; }
   .ses { order: 3; justify-self: start; }
   .salon .ekran__alan { height: clamp(22rem, 62svh, 30rem); }
+  .menu a { padding: 0 .45rem; }
 }
 
-/* Dar ekran: menü açılır panel olur, ızgaralar tek sütun */
+/* Dar ekran: yazılı bağlantılar haritaya geçer, harita alttan açılan panel olur, ızgaralar tek sütun */
 @media (max-width: 767px) {
-  .menu-ac { display: inline-flex; }
-  .menu {
-    position: fixed; inset: 0; z-index: -1;
-    display: none; flex-direction: column; justify-content: center; gap: .5rem;
-    padding: 5rem var(--kenar);
+  html.js .menu { display: none; }
+  .ust { background: var(--zemin); }
+  /* Script yoksa harita açılamaz: yazılı bağlantılar şeritte kalır, sığmazsa alt satıra geçer ve şerit sayfayla kayar */
+  html:not(.js) .ust { position: absolute; flex-wrap: wrap; gap: 0 .5rem; }
+  html:not(.js) .menu { flex-wrap: wrap; }
+  html:not(.js) .harita-ac { display: none; }
+  .harita-ac__ad { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .harita::before { background: color-mix(in srgb, var(--zemin) 55%, transparent); }
+  html.uc .harita::before { background: color-mix(in srgb, var(--zemin) 25%, transparent); }
+  .harita__kutu {
+    inset: auto 0 0 0; max-height: 86svh;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    padding: .5rem var(--kenar) calc(1rem + env(safe-area-inset-bottom));
+    border-top: 2px solid var(--cizgi); border-radius: 18px 18px 0 0;
     background: var(--zemin);
+    overflow-y: auto; overscroll-behavior: contain;
+    touch-action: pan-y;
   }
-  .menu.acik { display: flex; }
-  .menu a { min-height: 56px; padding: 0; font-size: var(--t2); font-weight: 800; letter-spacing: -.02em; }
+  .harita:not([hidden]) .harita__kutu { animation: panel-in .35s var(--egri) both; }
+  .harita__tutamak { display: block; justify-self: center; width: 48px; height: 5px; margin: .25rem 0 .75rem; border-radius: 3px; background: var(--rehber); }
+  .harita__cizim { display: none; }
+  .harita__duraklar { position: relative; inset: auto; display: grid; gap: .25rem; margin: .75rem 0 1rem; }
+  /* Telefonda yol dikey: taşları birbirine bağlayan noktalı çizgi */
+  .harita__duraklar::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 0; border-left: 4px dotted var(--rehber); }
+  .harita__duraklar li, .harita__duraklar li.ust-ad { position: relative; left: auto; top: auto; transform: none; }
+  .harita__duraklar a, .harita__duraklar li.ust-ad a { flex-direction: row; gap: .75rem; min-height: 52px; padding: .25rem .75rem .25rem 0; font-size: 1.25rem; text-align: left; }
+  .harita__kapat { justify-self: stretch; }
   .acilis__kapak, .acilis__video { object-position: 70% 50%; }
   .kulup, .sahne, .katil__alt { grid-template-columns: 1fr; }
-  /* Oyun adları dar sütuna sığmaz: sekmeler takvim süzgeci gibi kendi enlerinde sıralanır */
-  .salon__sekmeler { display: flex; flex-wrap: wrap; }
-  .sekme { padding: .55rem 1rem; }
-  .kulup__tikir { width: min(70%, 18rem); }
-  .sahne__resim { width: 100%; }
+  .kulup__sahne { height: 58svh; min-height: 20rem; }
+  .kulup__tikir-kutu { width: min(66%, 17rem); }
+  .nesneler li:nth-child(1) { --x: .12; --y: .74; }
+  .nesneler li:nth-child(5) { --x: .88; --y: .74; }
+  .sahne__odak { height: 54svh; min-height: 19rem; }
   .ekran__alan { height: 26rem; }
   .etkinlik { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .35rem 1rem; }
   .tikir { width: 52px; height: 52px; }
   .tikir__mesaj { right: 4rem; bottom: 1.5rem; }
   .yok { grid-template-columns: 1fr; text-align: center; }
   .yok__tikir { width: min(60%, 14rem); }
+  .eslesme { grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: .5rem; }
+  .eslesme__rakip { width: 40px; height: 40px; }
+  .kartlar { gap: .5rem; }
+  .jam__parca { width: 72px; height: 72px; margin-left: -36px; }
+}
+@keyframes panel-in { from { translate: 0 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .harita:not([hidden]) .harita__kutu { animation: none; }
 }

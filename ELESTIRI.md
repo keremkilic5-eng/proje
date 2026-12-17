@@ -151,3 +151,58 @@ Site tek bir görsel eser gibi değerlendirildi. 7. bölümdeki tasarım yönün
 **Kalan zayıflıklar:**
 - Ses düğmesinin açık hâli yalnızca sarı dolgu ile gösteriliyor; ses çalınca anlaşılıyor ama ilk bakışta "Ses" yazısı ne durumda olduğunu söylemiyor.
 - Böcek İstilası'nda dokunmatik kullanıcıyı başparmak izi, fare kullanıcısını imleci izleyen uğur böceği yönlendiriyor; ilk kez oynayan biri ateşin kendiliğinden olduğunu ancak oynayınca görüyor.
+
+## 10. Oyun tahtası evreni: tanı (17 Aralık 2026, kod değişmeden önce)
+
+Site 1536×730 ve 390 px'te baştan sona kaydırıldı; igloo.inc ve bruno-simon.com tarayıcıda açılıp incelendi. **[N]** nesnel kullanılabilirlik sorunu, **[Ö]** öznel estetik tercih.
+
+- **T1. Dünya filmle bitiyor. [Ö]** Film bir yer; film bitince site dev başlıklı siyah bölümler yığınına dönüyor. Bölümden bölüme geçiş yeni bir bloğun belirmesi, kameranın yol alması değil. Igloo'da ziyaretçi dünyadan hiç çıkmaz: her bölüm aynı ortamda bir yerdir.
+- **T2. Işığın hikâyesi duruyor. [Ö]** Akşamdan geceye geçiş filmde oluyor, sonra ışık hiç değişmiyor. Zamanın akışı sayfanın geri kalanında yok.
+- **T3. Ziyaretçi çoğunlukla izliyor. [N]** Denetim yalnızca oyun makinelerinde ve KATIL harflerinde ele veriliyor. Kulüp ve Oyun geceleri bölümlerinde dokunulacak bir şey yok; ziyaretçinin eli boşta (Nielsen 3, kullanıcı denetimi).
+- **T4. "Sıra sende" ziyaretçiye sıra vermiyor. [N]** Başlık "sıra sende" diyor ama bölümde yapılacak bir şey yok; yalnızca kulübün herkese açık olduğu söyleniyor. Ziyaretçiyi kişisel olarak çağıran bir bağ (rolü, ona uyan gece) ve somut bir sonraki adım yok.
+- **T5. Üç oyun gecesi aynı kalıpta. [Ö, ayırt etmeyi etkiliyor]** Turnuva, Masa oyunu gecesi ve Game jam aynı düzende üç slayt: görsel, başlık, cümle. Her gecenin kendi fiili (yarışmak, zar atmak, kurmak) deneyime dönüşmüyor; görseller farklı, etkileşim aynı: hiçbiri.
+- **T6. Menü yalnızca sayfada gezdiriyor. [N]** Menü doğru çalışıyor (etkin bölüm, odak yönetimi) ama keşif hissinin parçası değil: ziyaretçiye nerede olduğunu, nereleri gördüğünü dünyanın diliyle söylemiyor.
+- **T7. Tıkır dekor gibi. [Ö]** Kulüp bölümünde büyük bir resim; bakmıyor, tepki vermiyor. Köşedeki küçük Tıkır'ın tepkileri (Tık., dönüş) iyi ama tek başına kalıyor.
+- **T8. Katıl ile Sıra sende birbirini tekrar edebilir. [N]** İkisi de "gel" diyor. Biri davet ve kişisel bağ, öteki son eylem olmalı; aksi hâlde ikinci çağrı birincinin tekrarı olur.
+- **T9. Bütün başlıklar aynı ağırlıkta. [Ö]** "Sıra sende." ve "Oyun geceleri" dev boyda; etkileşimli bir sahnede dev başlık odak noktasıyla yarışır.
+
+**Igloo'nun dersi:** kalabalık olmadan atmosfer. Her görünümde tek odak, az söz; işi ışık ve derinlik yapar, arayüz yazısı küçük ve sakindir.
+**Bruno Simon'ın dersi:** içeriği göstermek değil, denetimi vermek. Sayfa oynanan bir şeydir; merak, sırlarla ödüllendirilir.
+
+## 11. Referanslardan alınan teknikler
+
+**igloo.inc** (incelendi: açılışta tel kafes bir iglo ve onu saran numaralı çizgiler, sonra sisli karlı arazide tek iglo; köşelerde küçük mono yazılar; ses varsayılan kapalı):
+1. **Tek odak, atmosferik derinlik.** Her durakta tek hamur nesnesi (kupa, yuvarlak masa, tezgâh); arkası sisle zemine karışır. *Nerede:* 3B tahtanın bütün durakları.
+2. **Kaydırma kamera yolculuğudur.** Bölümler blok gibi belirmez; kamera tahta yolu boyunca bir duraktan ötekine kayar, durakta durur. *Nerede:* filmin bittiği yerden Katıl'a kadar.
+3. **Nesnenin üstünde sakin veri çizgisi.** Igloo'nun bloklarını bağlayan numaralı çizgi gibi: haritada duraklar tahta yoluyla bağlanır, sayılar yalnızca Space Mono'dur. *Nerede:* Gezegen haritası, Turnuva eşleşmeleri.
+
+**bruno-simon.com** (incelendi: ışıklı bir halkayla açılan oyuncak diorama, avatar olarak kırmızı araba, sahnenin içine çizilmiş "tıkla" oku):
+1. **Avatar ziyaretçinin piyonudur.** Tıkır tahtadaki piyondur; kaydırdıkça yol boyunca taş taş zıplar, her durakta ev sahibidir. *Nerede:* 3B tahta, Sıra sende, Katıl.
+2. **Her şey fizikseldir.** Zar atılır ve yuvarlanır, kupa kaldırılıp bırakılır, harfler fırlatılır; tepki elle dokunulmuş gibidir. *Nerede:* Masa oyunu gecesi, Turnuva, Katıl.
+3. **İpucu dünyanın içindedir, merak ödüllendirilir.** Talimat yazısı yerine Tıkır'ın ekranı soruyu sorar; ? kutusu, Konami dizisi, Tıkır'a çarpan harf gibi sırlar haritada küçük işaret olur. *Nerede:* Sıra sende, harita, Katıl.
+
+İki sitenin kodu, markası, düzeni ve varlıkları kopyalanmadı; yalnızca ilkeleri alındı.
+
+## 12. Yön: oynanan bir tahta evreni
+
+- **Omurga.** Gezegen bir oyun tahtasıdır. Filmden sonraki her bölüm tahtada bir duraktır: Sıra sende → Oyun geceleri (arena, masa, atölye) → Takvim → Oyun salonu → Katıl. Durakları hamur taşlarından bir yol bağlar; kaydırdıkça Tıkır bu yolda taş taş ilerler. Aynı yol ilerleme çizgisinin, haritanın ve yolculuk hissinin kaynağıdır. Üyelerin masasından durağı yok: kulüp üyelerinin masa oyunları bulunamadı, uydurulmadı.
+- **Işık.** Film akşamdan geceye götürür; gece sürer ve sabaha varır. Sıra sende yıldızlı gece (soğuk mavi), Turnuva arena ışığı (kırmızı), Masa sıcak lamba (sarı), Jam ekran ışığı (mavi), Takvim gecenin en sakin saati, Oyun salonu makine ışıltısı, Katıl şafak (ufukta sarı). Bir oyun gecesi sabaha kadar sürer; son davet sabah yapılır. Yeni renk yok: ışık beş değişkenden okunur.
+- **Kamera dili.** Tek yükseklik, tek ışık yönü: hafif yukarıdan (yaklaşık 25°), dar açı (minyatür hissi). Duraklar arasında kamera yavaş ve yumuşak kayar (pan, dolly, hafif eğim); durakta durur. Harita açılınca kamera tahtanın üstüne kalkar.
+- **Hareket ölçeği.** Durum değişimleri 200–600 ms, tek eğri (`power3.out`); kamera 900–1400 ms. Hareket azaltmada hepsi anında.
+- **Yazı.** Dev başlık yalnızca başlığın odak olduğu yerde (açılış, Katıl). Etkileşimli duraklarda başlık `clamp(3rem, 7vw, 7rem)` ya da daha küçük; bir durakta en çok bir başlık ve bir cümle. Sözcükler Bricolage, sayılar Space Mono.
+- **Malzeme.** Her şey hamur: yüksek pürüzlülük, tarayıcıda çizilen parmak izi dokusu, nesnenin altında yumuşak gölge.
+- **2.5B sürüm.** WebGL olmayan ya da zayıf cihazlarda ve hareket azaltmada aynı içerik, aynı eylemler. Nesneler Bauhaus biçimleriyle (kare, daire, üçgen) çizilir; Tıkır kesik görseliyle ve kendi ekranıyla kalır.
+
+## 13. Bölüm bölüm sanat yönetimi
+
+Her satır: hiyerarşi ve odak · malzeme ve ışık · etkileşim · sonraki bölüme geçiş.
+
+- **Filmden dünyaya.** Film değişmez. Son karedeki gece, 3B dünyada aynı kompozisyonla sürer: sağ önde sırtı dönük Tıkır, uzakta mavi ışıklı makineler. Film perdesi yukarı kayarken altında dünya açılır.
+- **Sıra sende.** Odak Tıkır; önünde yerde beş hamur nesne (masa oyunu kutusu, oyun kolu, kupa, bilgisayar, ? kutusu). Başlık küçük ve solda, ekranda en çok iki cümle. Yıldızlı gece; tek sıcak ışık Tıkır'ın ekranı. Nesneye dokununca Tıkır bakar, alır, ekranı değişir; üç seçimlik rol testi. Tıkır yola çıkar, kamera arenaya kayar.
+- **Turnuva (kırmızı kare).** Odak kırmızı kare kürsüdeki sarı kupa. Yukarıdan tek arena ışığı. Fiil: kaldır, yarış. Eşleşmeler solda, sayılar Space Mono. Kamera masaya iner.
+- **Masa oyunu gecesi (mavi daire).** Odak hafif yukarıdan görülen yuvarlak masa ve zar. Masanın üstünde sıcak sarı lamba. Fiil: at, çevir; yüzü kapalı kartlar masanın yanında. Kamera tezgâha döner.
+- **Game jam (sarı üçgen).** Odak monitör; ekranında bu sitenin gerçek oyun kodu akar. Ekrandan gelen soğuk ışık, sarı üçgen tezgâh. Fiil: kur; büyük kırmızı "Derle" tuşu. Kamera yükselir, takvime gider.
+- **Takvim.** Araç bölümü, odak takvimin kendisi. Dünya geride kısılır: kamera yüksekte, ışık en sakin. Kamera makinelerin ışığına doğru iner.
+- **Oyun salonu.** Odak seçili makine; arkada üç makinenin ışıltısı. Mevcut düzen korunur. Yol sona yaklaşır, ufuk aydınlanır.
+- **Katıl.** Odak KATIL harfleri (dev başlık burada kalır); şafak ışığı. Tek eylem: sıradaki buluşmayı takvime eklemek; rol seçildiyse Tıkır o rolü selamlar.
+- **Gezegen haritası.** Odak tahtanın tamamı; Tıkır'ın piyonu "buradasın" (sarı). Duraklar yolun üstünde; ziyaret edilenlerde küçük hamur damga, bulunan sırlar küçük işaret. Sayaç, rozet, yüzde yok.

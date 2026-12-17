@@ -104,3 +104,31 @@ Deneyimli bir sanat yönetmeni gibi davran ve övme. Ekteki ekran görüntüleri
 ```
 
 Çıkan promptlardan beğendiklerini Antigravity'ye **tek tek** ver.
+
+---
+
+## 4. Tahta nesnelerinin düz görselleri (Google Flow, Image modu)
+
+3B kurulamayan ziyaretçi (hareket azaltma, WebGL'siz ya da zayıf cihaz) Sıra sende'deki beş nesneyi, turnuvadaki kupayı, masadaki zarı, piyonu ve kart sırtını şimdilik CSS ile çizilmiş düz biçimler olarak görüyor. Bu görseller gelince o biçimlerin yerine geçer; 3B tahtadaki hamur modellerle aynı renkte oldukları için iki sürüm aynı hikâyeyi anlatır.
+
+- **Image** modu, oran **1:1**. Maskot eklenmez.
+- Zemin düz **krom yeşili**: nesnelerin koyu yerleri zeminle karışmasın, zemin tarayıcıda temiz kesilsin (Bug Avı böceklerinde olduğu gibi).
+- Günlük hak az harcansın diye dört nesne tek görselde 2×2 dizilir; sekiz nesne iki görselde biter.
+- Kesim: zemin tarayıcıda kesilir, her nesne ayrı şeffaf WebP olur. Kupa 512 px, diğerleri 256 px. Asılları `yedek/` klasörüne.
+- Dosya adları: `resimler/nesne-kutu.webp`, `resimler/nesne-kol.webp`, `resimler/kupa.webp` (hem Sıra sende'de hem turnuva kürsüsünde), `resimler/nesne-bilgisayar.webp`, `resimler/nesne-soru.webp`, `resimler/zar.webp`, `resimler/piyon.webp`, `resimler/kart-sirt.webp`.
+
+### 4.1 `nesneler-1` — 1:1, 2×2
+
+> Oyun hamurundan dört küçük nesne, 2×2 düzende; her biri kendi çeyreğinin tam ortasında, birbirine değmeden, aralarında bol boşluk. Sol üstte kırmızı, yassı bir masa oyunu kutusu; kapağında sarı bir daire ve mavi bir üçgen kabartması. Sağ üstte gri, retro bir oyun kolu; solunda koyu bir artı tuşu, sağında iki kırmızı düğme. Sol altta sarı, iki kulplu, kısa ayaklı bir kupa. Sağ altta krem renkli, köşeleri yuvarlak eski bir bilgisayar ekranı; koyu ekranında yalnızca sarı bir oynat üçgeni. Hepsi hafif yukarıdan, aynı ölçekte, aynı ışıkta. Düz, tek renk krom yeşili arka plan; gölge yok, nesnelerde yeşil yansıma yok. Yazı, harf, rakam olmasın. Oyun hamurundan stop motion sahne; parmak izi dokusu, canlı kırmızı, sarı, mavi, düz stüdyo ışığı.
+
+### 4.2 `nesneler-2` — 1:1, 2×2
+
+> Oyun hamurundan dört küçük nesne, 2×2 düzende; her biri kendi çeyreğinin tam ortasında, birbirine değmeden, aralarında bol boşluk. Sol üstte mavi, küp biçiminde bir gizem kutusu; ön yüzünde krem hamurdan kıvrık bir soru işareti biçimi. Sağ üstte krem renkli, köşeleri yuvarlak bir zar; yüzlerinde yalnızca koyu, yuvarlak noktalar. Sol altta sarı, tepesi yuvarlak klasik bir oyun piyonu. Sağ altta dik duran dikdörtgen bir oyun kartı, arka yüzü bize dönük; lacivert zeminin ortasında büyük mavi bir daire. Hepsi hafif yukarıdan, aynı ölçekte, aynı ışıkta. Düz, tek renk krom yeşili arka plan; gölge yok, nesnelerde yeşil yansıma yok. Soru işareti biçimi dışında yazı, harf, rakam olmasın. Oyun hamurundan stop motion sahne; parmak izi dokusu, canlı kırmızı, sarı, mavi, düz stüdyo ışığı.
+
+**Kontrol:** Renkler yalnızca kırmızı, sarı, mavi, krem ve gri mi; zarda rakam, kartta yazı var mı; nesneler çeyreklerin kenarına değiyor mu? Değiyorsa kesim zorlaşır, yeniden üret.
+
+### 4.3 Ajana — görseller gelince
+
+```
+AGENTS.md kurallarına uy. resimler/ klasörüne PROMPTLAR.md 4. bölümdeki sekiz görsel geldi. Yalnızca 2.5B sürümde (html.uc yokken) Sıra sende nesnelerinin, turnuva kupasının, masadaki zarın, piyonun ve kart sırtının CSS biçimlerini bu görsellerle değiştir. 3B sürüme, düğmelerin adlarına ve davranışına dokunma. Her img'de width ve height olsun, alt boş kalsın (ad düğmede yazılı). Bitince 1536 px ve 390 px'te, hareket azaltma açıkken de dene.
+```

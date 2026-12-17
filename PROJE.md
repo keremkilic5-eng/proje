@@ -73,9 +73,10 @@ Oyun karakterleri Flow'da düz krom yeşili zemin üzerinde üretildi; zemin tar
 ## Teknolojiler
 
 - **GSAP + ScrollTrigger:** Açılış videosunu kaydırmaya bağlar, bölümleri belirtir, Oyun geceleri sahnelerini sabitler.
-- **Lenis:** Kaydırmayı yumuşatır, böylece video ve sahneler film gibi akar.
 - **Matter.js:** KATIL harflerine fizik verir; ziyaretçi harfleri tutup fırlatabilir.
-- **Tarayıcının kendi araçları (kütüphane değil):** Böcek İstilası ve Ateşböceği canvas'a çizilir; oyun sesleri Web Audio ile sentezlenir, ses dosyası yok.
+- **three.js 0.187.0:** Filmden sonraki 3B gezegen tahtası: yol, piyon Tıkır, durakların hamur nesneleri, değişen ışık, kaydırmayla ilerleyen kamera.
+- **Tarayıcının kendi araçları (kütüphane değil):** Böcek İstilası ve Ateşböceği canvas'a çizilir; oyun sesleri Web Audio ile sentezlenir, ses dosyası yok. Kaydırma tarayıcının kendi kaydırmasıdır.
+- **Not (17 Aralık):** Lenis ilk sürümde vardı; three.js eklenince kütüphane sayısı üçte kalsın diye kullanıcının seçimiyle çıkarıldı.
 
 ---
 
@@ -149,6 +150,47 @@ Her adım tek bir iş yapar. İlk üç adım bitince site en küçük çalışan
 - [x] **Adım 8: Son kontrol ve yayın (17 Aralık; Hafta 10, 11 ve 12 ile karşılaştırma)**
   - Not: Filmin üzerine Hafta 10'un istediği üçüncü yazı geri geldi ve sabitlenen her sahne bir ekranlık kaydırma sürüyor. Dizüstü genişliğinde sekmelerin yanlış oyunu açması ve "Başla"ya klavyeyle basınca başka oyuna atlaması düzeltildi; hareket azaltma da tarayıcıda denendi.
 
+## Yapım planı 2: Oynanan bir tahta evreni (17 Aralık; kullanıcının "Creative Developer" promptu)
+
+Bu plan ilkini iptal etmez, genişletir. Açılış filmi, takvim programı, üç oyun ve kayıt anahtarları olduğu gibi kalır. Her adım tarayıcıda sınanır; çalışmayan adım işaretlenmez, eksiği yazılır.
+
+- [x] **Adım 9: Denetim**
+  - `AGENTS.md`, `PROJE.md`, `ELESTIRI.md`, `README.md`, `PROMPTLAR.md` ve bütün kod okundu; klasör listelendi; site 1536×730 ve 390 px'te açıldı.
+- [x] **Adım 10: AGENTS.md ve GitHub taraması**
+  - Not: KARAR 1 (three.js 0.187.0, import map) ve KARAR 2 (uydurma Instagram) `AGENTS.md`'ye yazıldı. Kütüphane üçte kalsın diye Lenis kullanıcının seçimiyle çıkarıldı. GitHub'da (`keremkilic5-eng`, 1 açık ve 4 özel depo, kuruluş yok, kod araması) Floralis, Hive ve "lamp" bulunamadı; Üyelerin masasından bu yüzden bekliyor.
+- [x] **Adım 11: Tanı**
+  - Not: `ELESTIRI.md` 10. ve 11. bölüm: dokuz madde ([N] ya da [Ö]) ve iki referanstan üçer teknik, nerede kullanıldıklarıyla.
+- [x] **Adım 12: Görsel yön ve 3B tahta**
+  - Yön ve bölüm bölüm sanat yönetimi `ELESTIRI.md` 12. ve 13. bölümde.
+  - three.js tembel yüklenir. Filmin son karesinden başlayan gezegen tahtası: hamur taşlarından yol, piyon Tıkır, yıldızlar, sis, duraktan durağa değişen ışık, kaydırmayla ilerleyen kamera.
+  - Kademeler (güçlü, telefon, 2.5B), bağlam kaybı, ekrandan çıkınca ve sekme gizlenince durma.
+  - Not: Tarayıcıda denendi. Film sürerken hiçbir şey çizilmiyor; tahta filmin son karesinden devralıyor. Güçlü kademe 1536×730'da durak başına 11–35, telefon kademesi 390 px'te 9–19 çizim çağrısı. Bağlam kaybı ve hareket azaltma 2.5B sürüme geçiyor. Yavaş cihaz ölçümü tarayıcının kendi kare sınırına göre yapılıyor (ilk sürüm 40 kare/sn'de kilitli bir tarayıcıda yanlış alarm verdi, düzeltildi).
+- [x] **Adım 13: Gezegen haritası (menü)**
+  - Menü düğmesi hamur bir zar ("Menü"). Açılınca kamera tahtanın üstüne kalkar; duraklar yol üstünde bağlantı, etkin durakta sarı piyon (`aria-current="location"`), ziyaret edilenlerde damga, bulunan sırlar küçük işaret.
+  - Masaüstünde yazılı bağlantılar üst şeritte kalır. Telefonda alttan açılan panel: dışına dokununca, aşağı kaydırınca, Esc'yle, geri hareketiyle kapanır.
+  - Not: Bağlantı, Esc, dışarı tıklama, tarayıcının geri düğmesi, telefonda aşağı çekme ve dışarı dokunma denendi; hepsinde odak Menü düğmesine ya da gidilen bölüme geçiyor, sayfa yeri korunuyor. Telefonda durak başına 52 px. Komşu durak adları çakışınca taşın öbür yanına geçiyor; harita açıkken sayfanın yazıları çekiliyor.
+- [x] **Adım 14: Sıra sende**
+  - Tıkır ve beş hamur nesne (masa oyunu, oyun kolu, kupa, bilgisayar, ? kutusu). Her biri kulübün bir yanını tek cümleyle söyler; Tıkır bakar, alır, ekranı değişir.
+  - "Masada sana hangi rol düşüyor?": nesne seçerek üç soru, sonuç Tıkır'ın ekranında; rol tarayıcıda saklanır, değiştirilebilir, silinebilir.
+  - Sonda Instagram (uydurma profil Tıkır'ın ekranında), sıradaki buluşma için "Takvimime ekle" ve takvime bağlantı.
+  - Not: Nesne seçme, ? kutusundaki 1947 güvesi, üç soruluk bulmaca, Katıl'daki selam, role uyan gecenin yanması, "Rolünü değiştir" ve "Rolü unut", Tıkır'ın ekranındaki profil 3B'de ve 2.5B'de denendi. Son seçilen nesne sonuçta yere konuyor, böylece rol ekranda okunuyor.
+- [x] **Adım 15: Oyun geceleri**
+  - Turnuva: ziyaretçinin üç oyundaki en iyi puanları, Tıkır ve hamur böceklerle eşleşmeler, kazanınca kupa ve hamur konfeti; kupa her zaman kaldırılıp bırakılabilir.
+  - Masa oyunu gecesi: yuvarlak masa, atılan zar, ilerleyen piyon, çevrilen kartlar; şansa bağlı olmayan "hepsini aç" yolu.
+  - Game jam: monitörde bu sitenin gerçek oyun kodu, "Derle" tuşu, parça parça kurulan ateşböceği, birkaç saniyelik oynanabilir ilk sürüm, "Oyna".
+  - Not: Kupa tıklayınca kalkıp kürsüye düşüyor; şampiyonluk geçici puanlarla denendi, sonra kayıtlar eski hâline getirildi (İstila'daki 2000 puan kullanıcınındır). Zar sürükleyip fırlatma ve klavye, piyonun kart karesinde kartı açması, "Hepsini aç/kapat", Derle, mini oyun (boşluk tuşuyla) ve "Oyna" denendi. Turnuvada Tıkır kürsünün yanına, masada ve game jam'de sahnenin kenarına alındı; kırmızı lamba kupanın rengini bozmasın diye kısıldı.
+- [ ] **Adım 16: Üyelerin masasından**
+  - Bekliyor: oyunlar GitHub'da bulunamadı. Bağlantılar gelince doğrulanıp (oynanır mı, kaç kişilik, köken) eklenecek; doğrulanmamış oyun eklenmez. Arama tablosu `README.md`'de.
+- [x] **Adım 17: Bütünlük**
+  - Takvim, Oyun salonu ve Katıl aynı tahtanın durakları olur; çalışan özellikleri korunur. Katıl'da Tıkır seçilen rolü selamlar.
+  - Üç-beş sır (? kutusundaki güve, Konami dizisi, Tıkır'a çarpan harf, Tıkır'ın üçüncü tıklaması); haritada işaret olurlar.
+  - Not: Dört sır da tarayıcıda bulundu ve haritada işaret oldu. Tıkır'ın konuşma kutusu Takvim'den sonra ekran dışına düşüyordu; düzeltildi.
+- [x] **Adım 18: Masaüstü ve telefon iyileştirme**
+  - Not: 900 px'te sağ kenara taşan bir 3B düğme sayfayı yana kaydırıyordu (`main` yanlardan kırpıldı); kareye yakın ekranlarda kamera ekran oranına göre geri çekiliyor. Game jam monitörü her karede baştan yazılmıyor (29'dan 45 kare/sn'ye).
+- [x] **Adım 19: Bütün etkileşimlerin, bağlantıların ve oyunların sınanması** (1536×730, 1920×1080, 900 ve 390 px; fare, dokunma, klavye; hareket azaltma; ekran okuyucu yoklaması)
+  - Not: Sonuç tablosu `README.md`'de. Yatay kaydırma yok, 390 px'te 44 px'ten küçük hedef yok, konsolda hata ve 404 yok, her "Oyna" kendi makinesini açıyor. Ekran okuyucu yoklaması Chrome'un erişilebilirlik ağacıyla yapıldı; 3B düğmelerin adsız kaldığı bulundu ve düzeltildi. Yapılamayanlar: gerçek ekran okuyucu (NVDA, TalkBack), gerçek Android telefon, bu bilgisayarda 60 kare/sn (tarayıcı 3B'siz de 55'te kalıyor). Dokunma olayları tarayıcıda üretilerek denendi.
+- [ ] **Adım 20: Konsol ve yayındaki adres** (kullanıcı yayınladıktan sonra; Lighthouse ölçümünü kullanıcı yapar)
+
 ---
 
 ## Yayına hazırlık (Hafta 11)
@@ -172,13 +214,13 @@ Yapım planı bittikten sonra, sırayla:
 - [x] Bütün düğmeler ve bağlantılar çalışıyor.
 - [x] Animasyonlar yormuyor; hareket azaltmada duruyorlar.
 - [ ] Görseller ve video gereğinden büyük değil; Lighthouse ile kontrol edildi.
-- [ ] GSAP, Lenis ve Matter.js'in sitede ne yaptığını birer cümleyle söyleyebiliyorum.
+- [ ] GSAP, Matter.js ve three.js'in sitede ne yaptığını birer cümleyle söyleyebiliyorum.
 - [ ] Bir arkadaşım siteyi kullandı ve geri bildirim verdi.
 - [ ] Link gizli pencerede açılıyor, paylaşım kartı var, proje sergiye eklendi.
 
 ## Rapor (Hafta 12, Seviye 7)
 
-Ajan, yayından sonra deponun köküne `README.md` yazar; bilmediği her şeyi bana sorar, hiçbir yer boş ya da "[BURAYI SİZ YAZIN]" olarak kalmaz. Bölümler: Başlık, Link, Hazırlayan · Fikir · İmza etkileşimi · Görsel dil (tarz, hex renkler, yazı tipleri, görsellerin Flow'da nasıl üretildiği) · Teknolojiler ve kütüphaneler · Yapay zekâ ile nasıl çalıştım (araçlar, en işe yarayan üç prompt, ajanın bir hatası ve düzeltmem, en önemli tasarım değişikliği, kabul etmediğim bir öneri) · Zorluklar ve öğrendiklerim · Kaynaklar ve lisanslar (GSAP, Lenis, Matter.js, Google Fonts, Google Flow).
+Ajan, yayından sonra deponun köküne `README.md` yazar; bilmediği her şeyi bana sorar, hiçbir yer boş ya da "[BURAYI SİZ YAZIN]" olarak kalmaz. Bölümler: Başlık, Link, Hazırlayan · Fikir · İmza etkileşimi · Görsel dil (tarz, hex renkler, yazı tipleri, görsellerin Flow'da nasıl üretildiği) · Teknolojiler ve kütüphaneler · Yapay zekâ ile nasıl çalıştım (araçlar, en işe yarayan üç prompt, ajanın bir hatası ve düzeltmem, en önemli tasarım değişikliği, kabul etmediğim bir öneri) · Zorluklar ve öğrendiklerim · Kaynaklar ve lisanslar (GSAP, three.js, Matter.js, Google Fonts, Google Flow).
 
 ## Sonra
 
